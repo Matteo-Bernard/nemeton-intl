@@ -45,18 +45,21 @@ Les sections *Brief quotidien* et *Articles* suivent le même principe : un fich
 
 ## Barre de navigation
 
-Chaque page contient le même bloc `<nav class="sections">` et le CSS associé dans sa balise `<style>`. Sur la page de la section courante, le lien porte l'attribut `aria-current="page"`, qui le met en surbrillance.
+Chaque page contient le même bloc `<nav class="sections">` et le CSS associé (variables `:root` comprises) dans sa balise `<style>`. Sur la page de la section courante, le lien porte l'attribut `aria-current="page"`, qui le met en surbrillance.
 
 Lors de la création d'une nouvelle page (ou si une page est générée par un script), il faut reprendre ce bloc et ce CSS, sinon la barre n'apparaîtra pas.
 
-Charte graphique :
+Charte graphique : les couleurs et l'arrondi sont déclarés une seule fois par page, sous forme de variables CSS dans le bloc `:root` en tête de `<style>`. Toutes les nuances de bleu partagent la teinte de la bannière (`#003366`, 210°). Pour modifier la charte, il faut changer ces variables dans les 4 pages.
 
-| Usage | Couleur |
-|---|---|
-| Titres, texte des liens, onglet actif | `#003366` |
-| Fond de la barre et des listes | `#DCECF5` |
-| Survol des onglets | `#C3DDEC` |
-| Texte courant | `#1D1D1B` |
+| Variable | Valeur | Usage |
+|---|---|---|
+| `--bleu` | `#003366` | Titres, liens, onglet actif, bouton |
+| `--bleu-survol` | `#1F4D7A` | Survol du bouton |
+| `--bleu-clair` | `#E3EDF7` | Fond de la barre, des listes et de l'encadré newsletter |
+| `--bleu-clair-survol` | `#C6D9EC` | Survol des onglets |
+| `--gris` | `#52616F` | Dates, mentions secondaires |
+| `--texte` | `#192129` | Texte courant |
+| `--rayon` | `8px` | Arrondi des angles (bannière, barre, onglets, listes, bouton) |
 
 ## Prévisualiser en local
 
