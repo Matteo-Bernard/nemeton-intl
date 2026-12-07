@@ -8,8 +8,14 @@ h1 { color: #003366; font-size: 1.6rem; } h2 { color: #003366; font-size: 1.2rem
 ul { list-style: none; padding: 0; }
 li { padding: .7rem .9rem; margin-bottom: .4rem; background: #DCECF5; }
 a { color: #003366; font-weight: 700; text-decoration: none; } span { color: #4A5A68; margin-left: .4rem; }
+nav.sections { display: flex; flex-wrap: wrap; gap: .3rem; background: #003366; padding: .35rem; margin: -.6rem 0 1.4rem; }
+nav.sections a { flex: 1 1 auto; text-align: center; color: #fff; padding: .55rem .9rem; font-size: .95rem; }
+nav.sections a:hover { background: #1A4F80; }
+nav.sections a[aria-current="page"] { background: #DCECF5; color: #003366; }
 </style></head>
-<body><a href="../"><img src="../banniere.png" alt="Nemeton Intl."></a><h1>Revue Hebdomadaire</h1>
+<body><a href="../"><img src="../banniere.png" alt="Nemeton Intl."></a>
+<nav class="sections" aria-label="Sections"><a href="../briefs/">Brief quotidien</a><a href="../revues/" aria-current="page">Revue hebdomadaire</a><a href="../articles/">Articles</a></nav>
+<h1>Revue Hebdomadaire</h1>
 <h2>2026</h2><ul>
 <li><a href="2026-49/Revue_Hebdomadaire_N49_2026-12-05.pdf">Revue Hebdomadaire N°49</a> <span>du 05/12/2026</span></li>
 <li><a href="2026-48b/Revue_Hebdomadaire_N48_2026-11-27.pdf">Revue Hebdomadaire N°48</a> <span>du 27/11/2026</span></li>
