@@ -1,36 +1,80 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nemeton Intl.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
-:root { --bleu: #003366; --bleu-survol: #1F4D7A; --bleu-clair: #E3EDF7; --bleu-clair-survol: #C6D9EC; --gris: #52616F; --texte: #192129; --rayon: 8px; }
-body { font-family: system-ui, sans-serif; max-width: 46rem; margin: 3rem auto; padding: 0 1rem; color: var(--texte); }
+:root { --bleu: #003366; --bleu-survol: #0083C1; --bleu-clair: #E3EDF7; --gris: #52616F; --texte: #192129; --rayon: 8px; --police-titre: 'Cormorant Garamond', Georgia, serif; --police-texte: 'Source Sans 3', system-ui, sans-serif; }
+body { font-family: var(--police-texte); max-width: 46rem; margin: 1rem auto; padding: 0 1rem; color: var(--texte); }
 img { width: 100%; display: block; border-radius: var(--rayon); margin-bottom: 1.2rem; }
-h1 { color: var(--bleu); font-size: 1.6rem; }
+h1 { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); font-size: 2.2rem; margin-bottom: .6rem; }
 p { line-height: 1.6; text-align: justify; hyphens: auto; }
-.sections-desc a { font-weight: 700; }
-.note { font-size: .85rem; color: var(--gris); border-top: 1px solid var(--bleu-clair); padding-top: .8rem; margin-top: 2rem; }
+.analyses a { font-family: var(--police-titre); font-weight: 700; font-size: 1.2rem; }
+.analyses a:hover { color: var(--bleu-survol); }
+ul { list-style: none; padding: 0; }
+li { padding: .6rem 0; border-bottom: 1px solid var(--bleu-clair); }
+li:last-child { border-bottom: 0; }
+li span { color: var(--gris); margin-left: .4rem; }
+li a:hover { color: var(--bleu-survol); }
+h2 { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); font-size: 1.6rem; margin: 1.6rem 0 .6rem; }
+hr.divider { border: 0; border-top: 2px solid var(--bleu-clair); margin: 2rem 0 0; }
 a { color: var(--bleu); font-weight: 700; text-decoration: none; }
-nav.sections { border-radius: var(--rayon); display: flex; flex-wrap: wrap; gap: .3rem; background: var(--bleu-clair); padding: .35rem; margin: -.6rem 0 1.4rem; }
-nav.sections a { border-radius: calc(var(--rayon) - 3px); flex: 1 1 auto; text-align: center; color: var(--bleu); padding: .55rem .9rem; font-size: .95rem; }
-nav.sections a:hover { background: var(--bleu-clair-survol); }
-nav.sections a[aria-current="page"] { background: var(--bleu); color: #fff; }
-.newsletter { border-radius: var(--rayon); text-align: center; background: var(--bleu-clair); padding: 1.2rem 1rem; margin: 1.8rem 0; }
+.top { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-bottom: 1.6rem; }
+.top img { width: 56px; height: auto; margin: 0; border-radius: 0; }
+nav.sections { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; }
+nav.sections a { color: var(--bleu); padding: .4rem .2rem; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+nav.sections a:hover { color: var(--bleu-survol); }
+nav.sections a[aria-current="page"] { border-bottom-color: var(--bleu); }
+.newsletter { text-align: center; padding: 0; margin: 1.8rem 0; }
 .newsletter p { text-align: center; margin: 0 0 .9rem; }
 a.btn { border-radius: var(--rayon); display: inline-block; background: var(--bleu); color: #fff; padding: .7rem 1.6rem; }
 a.btn:hover { background: var(--bleu-survol); }
+.menu-btn { display: none; margin-left: auto; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--bleu); cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0; }
+.menu-btn span { display: block; margin: 0; width: 18px; height: 2px; background: #fff; border-radius: 1px; }
+.menu-btn:hover { background: var(--bleu-survol); }
+.menu-btn:focus-visible { outline: 2px solid var(--bleu-survol); outline-offset: 3px; }
+@media (max-width: 800px) {
+  .menu-btn { display: flex; }
+  nav.sections { display: none; width: 100%; flex-direction: column; gap: 0; background: transparent; padding: .3rem 0 .8rem; border-bottom: 2px solid var(--bleu-clair); }
+  nav.sections.open { display: flex; }
+  nav.sections a { padding: .75rem .2rem; border-bottom: 0; background: transparent; }
+  nav.sections a[aria-current="page"] { border-left: 3px solid var(--bleu); padding-left: .6rem; }
+  nav.sections a:hover { background: transparent; }
+}
+.site-footer { font-size: .75rem; color: var(--gris); padding-top: .8rem; margin: 0; }
+.site-footer a { color: var(--bleu); font-weight: 400; text-decoration: underline; }
 </style></head>
-<body><a href="./"><img src="banniere.png" alt="Nemeton Intl."></a>
-<nav class="sections" aria-label="Sections"><a href="briefs/">Brief quotidien</a><a href="revues/">Revue hebdomadaire</a><a href="articles/">Articles</a></nav>
+<body><header class="top"><a href="./"><img src="logo.png" alt="Nemeton Intl."></a>
+<button class="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-principale"><span></span><span></span><span></span></button>
+<nav class="sections" id="nav-principale" aria-label="Sections"><a href="./" aria-current="page">À propos</a><a href="briefs/">Brief quotidien</a><a href="revues/">Revue hebdomadaire</a><a href="articles/">Articles</a></nav></header>
 <h1>À propos</h1>
 <p>Nemeton Intl. publie une recherche économique et financière indépendante, centrée sur les marchés européens et l'environnement macroéconomique mondial. <strong>L'objectif : vous donner, en quelques minutes de lecture, les clés pour comprendre ce qui fait bouger les marchés.</strong></p>
-<p class="sections-desc">Trois formats sont à votre disposition :</p>
-<p class="sections-desc">• <a href="briefs/">Brief quotidien</a> : l'essentiel de l'actualité des marchés, chaque jour.<br>
-• <a href="revues/">Revue hebdomadaire</a> : le bilan de la semaine et nos cas d'investissement.<br>
-• <a href="articles/">Articles</a> : des analyses de fond sur un thème, un secteur ou une valeur.</p>
+<hr class="divider">
+<h2>Les analyses</h2>
+<p>Trois formats sont à votre disposition :</p>
+<p class="analyses">• <a href="briefs/">Brief quotidien</a> : diffusé du lundi au vendredi à 7h, l'essentiel de l'actualité des marchés<br>
+• <a href="revues/">Revue hebdomadaire</a> : diffusé chaque samedi à 7h, le bilan de la semaine et nos cas d'investissement<br>
+• <a href="articles/">Articles</a> : diffusé le premier dimanche de chaque mois, l'analyse de fond d'un thème, secteur ou société</p>
 <div class="newsletter">
-<p>Recevez la Revue hebdomadaire directement dans votre boîte mail.</p>
-<a class="btn" href="https://f6d0ddeb.sibforms.com/serve/MUIFAIwvvavlMKpJPLo2-szRoSwDIbZeJkpgJGvxBc15Zr0pbtwCtNdCIWYP5y2QKV-526jhp9qNAuAU9T6tim9zAWFJiM6LVzY6IKAf4Y_r6FuZeHaBnceW_6fGYr-C-twaIhYaDfj3iY_CRxljNIvkL_feZruQWAzweTl-i-upPPWAU2KgR2GVhrBtQzCnGWN8EOUVoDucqckpKA==" target="_blank" rel="noopener">S'inscrire à la Revue hebdomadaire</a>
+<p><strong>Recevez les analyses directement dans votre boîte mail</strong></p>
+<a class="btn" href="https://f6d0ddeb.sibforms.com/serve/MUIFAIwvvavlMKpJPLo2-szRoSwDIbZeJkpgJGvxBc15Zr0pbtwCtNdCIWYP5y2QKV-526jhp9qNAuAU9T6tim9zAWFJiM6LVzY6IKAf4Y_r6FuZeHaBnceW_6fGYr-C-twaIhYaDfj3iY_CRxljNIvkL_feZruQWAzweTl-i-upPPWAU2KgR2GVhrBtQzCnGWN8EOUVoDucqckpKA==" target="_blank" rel="noopener">S'inscrire gratuitement</a>
 </div>
+<hr class="divider">
+<h2>Le projet</h2>
+<p>Nemeton Intl. est un projet de recherche économique et financière indépendante. Il est porté par Mattéo Bernard, diplômé de l'université Paris 1 Panthéon Sorbonne, auditeur dans le secteur bancaire français.</p>
 <p>Une question, une remarque ? Écrivez-nous à <a href="mailto:team@nemeton-intl.fr">team@nemeton-intl.fr</a>.</p>
-<p class="note">Les publications de Nemeton Intl. sont fournies à titre d'information uniquement et ne constituent pas un conseil en investissement.</p>
+<hr class="divider">
+<footer class="site-footer">
+<p>Les publications de Nemeton Intl. sont fournies à titre d'information uniquement et ne constituent pas un conseil en investissement.</p>
+<p>Nous travaillons avec Brevo pour collecter vos données et vous envoyer nos communications. Pour en savoir plus sur ce point, consultez <a href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noopener">Brevo's Privacy Policy</a>.</p>
+</footer>
+<script>
+(function () {
+  var btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav-principale');
+  btn.addEventListener('click', function () {
+    var ouvert = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+  });
+})();
+</script>
 </body></html>

@@ -15,7 +15,7 @@ Le site regroupe trois sections, accessibles depuis la barre de navigation prés
 ```
 .
 ├── index.html              # Page d'accueil
-├── banniere.png            # Bannière affichée en haut de chaque page
+├── logo.png                # Logo affiché en haut à gauche de chaque page
 ├── CNAME                   # Nom de domaine personnalisé (nemeton-intl.fr)
 ├── .nojekyll               # Désactive Jekyll : les fichiers sont servis tels quels
 ├── briefs/
@@ -45,21 +45,24 @@ Les sections *Brief quotidien* et *Articles* suivent le même principe : un fich
 
 ## Barre de navigation
 
-Chaque page contient le même bloc `<nav class="sections">` et le CSS associé (variables `:root` comprises) dans sa balise `<style>`. Sur la page de la section courante, le lien porte l'attribut `aria-current="page"`, qui le met en surbrillance.
+Chaque page contient le même bloc `<nav class="sections">` et le CSS associé (variables `:root` comprises) dans sa balise `<style>`. La barre n'a pas de fond : les onglets sont de simples liens en majuscules espacées. Sur la page de la section courante, le lien porte l'attribut `aria-current="page"`, qui le souligne.
 
 Lors de la création d'une nouvelle page (ou si une page est générée par un script), il faut reprendre ce bloc et ce CSS, sinon la barre n'apparaîtra pas.
 
-Charte graphique : les couleurs et l'arrondi sont déclarés une seule fois par page, sous forme de variables CSS dans le bloc `:root` en tête de `<style>`. Toutes les nuances de bleu partagent la teinte de la bannière (`#003366`, 210°). Pour modifier la charte, il faut changer ces variables dans les 4 pages.
+Charte graphique : les couleurs, l'arrondi et les polices sont déclarés une seule fois par page, sous forme de variables CSS dans le bloc `:root` en tête de `<style>`. Toutes les nuances de bleu partagent la teinte de la bannière (`#003366`, 210°). Pour modifier la charte, il faut changer ces variables dans les 4 pages.
 
 | Variable | Valeur | Usage |
 |---|---|---|
-| `--bleu` | `#003366` | Titres, liens, onglet actif, bouton |
-| `--bleu-survol` | `#1F4D7A` | Survol du bouton |
-| `--bleu-clair` | `#E3EDF7` | Fond de la barre, des listes et de l'encadré newsletter |
-| `--bleu-clair-survol` | `#C6D9EC` | Survol des onglets |
+| `--bleu` | `#003366` | Titres, liens et onglets, soulignement de l'onglet actif, bouton |
+| `--bleu-survol` | `#0083C1` | Survol de tous les boutons et liens d'accès (onglets, bouton newsletter, bouton du menu, analyses) |
+| `--bleu-clair` | `#E3EDF7` | Fond des listes et de l'encadré newsletter |
 | `--gris` | `#52616F` | Dates, mentions secondaires |
 | `--texte` | `#192129` | Texte courant |
-| `--rayon` | `8px` | Arrondi des angles (bannière, barre, onglets, listes, bouton) |
+| `--rayon` | `8px` | Arrondi des angles (bannière, listes, encadré, bouton) |
+| `--police-titre` | Cormorant Garamond | Titres (`h1`, `h2`) |
+| `--police-texte` | Source Sans 3 | Texte courant, barre de navigation, bouton |
+
+Les deux polices sont chargées depuis Google Fonts (balises `<link>` en tête de chaque page).
 
 ## Prévisualiser en local
 
