@@ -59,7 +59,7 @@ Charte graphique : les couleurs, l'arrondi et les polices sont déclarés une se
 | `--gris` | `#52616F` | Dates, mentions secondaires |
 | `--texte` | `#192129` | Texte courant |
 | `--rayon` | `8px` | Arrondi des angles (bannière, listes, encadré, bouton) |
-| `--police-titre` | Cormorant Garamond | Titres (`h1`, `h2`) |
+| `--police-titre` | Spectral | Titres (`h1`, `h2`) et noms des analyses |
 | `--police-texte` | Source Sans 3 | Texte courant, barre de navigation, bouton |
 
 Les deux polices sont chargées depuis Google Fonts (balises `<link>` en tête de chaque page).
