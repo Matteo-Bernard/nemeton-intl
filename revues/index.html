@@ -3,9 +3,21 @@
 <title>Revue Hebdomadaire · Nemeton Intl.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (t !== 'clair' && t !== 'sombre') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
 <style>
-:root { --bleu: #003366; --bleu-survol: #0083C1; --bleu-clair: #E3EDF7; --gris: #52616F; --texte: #192129; --rayon: 8px; --police-titre: 'Cormorant Garamond', Georgia, serif; --police-texte: 'Source Sans 3', system-ui, sans-serif; }
-body { font-family: var(--police-texte); max-width: 46rem; margin: 1rem auto; padding: 0 1rem; color: var(--texte); }
+:root { --bleu: #003366; --bleu-survol: #0083C1; --bleu-clair: #E3EDF7; --gris: #52616F; --texte: #192129; --rayon: 8px; --fond: #FFFFFF; --police-titre: 'Cormorant Garamond', Georgia, serif; --police-texte: 'Source Sans 3', system-ui, sans-serif; }
+:root[data-theme="sombre"] { --fond: #0B1822; --texte: #E4EDF5; --bleu: #0083C1; --bleu-survol: #FFFFFF; --bleu-clair: #1A2D3D; --gris: #9FB0BF; }
+a.btn:hover { color: var(--bleu); }
+:root[data-theme="sombre"] .menu-btn:hover span { background: var(--bleu); }
+:root[data-theme="sombre"] .theme-btn:hover { color: var(--bleu); }
+body { font-family: var(--police-texte); max-width: 46rem; margin: 1rem auto; padding: 0 1rem; color: var(--texte); background: var(--fond); }
 img { width: 100%; display: block; border-radius: var(--rayon); margin-bottom: 1.2rem; }
 h1 { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); font-size: 2.2rem; margin-bottom: .6rem; }
 p { line-height: 1.6; text-align: justify; hyphens: auto; }
@@ -19,9 +31,9 @@ li a:hover { color: var(--bleu-survol); }
 h2 { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); font-size: 1.6rem; margin: 1.6rem 0 .6rem; }
 hr.divider { border: 0; border-top: 2px solid var(--bleu-clair); margin: 2rem 0 0; }
 a { color: var(--bleu); font-weight: 700; text-decoration: none; }
-.top { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-bottom: 1.6rem; }
+.top { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.7rem; margin-bottom: 1.6rem; }
 .top img { width: 56px; height: auto; margin: 0; border-radius: 0; }
-nav.sections { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; }
+nav.sections { order: 1; margin-left: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; }
 nav.sections a { color: var(--bleu); padding: .4rem .2rem; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
 nav.sections a:hover { color: var(--bleu-survol); }
 nav.sections a[aria-current="page"] { border-bottom-color: var(--bleu); }
@@ -29,12 +41,22 @@ nav.sections a[aria-current="page"] { border-bottom-color: var(--bleu); }
 .newsletter p { text-align: center; margin: 0 0 .9rem; }
 a.btn { border-radius: var(--rayon); display: inline-block; background: var(--bleu); color: #fff; padding: .7rem 1.6rem; }
 a.btn:hover { background: var(--bleu-survol); }
-.menu-btn { display: none; margin-left: auto; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--bleu); cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0; }
+.menu-btn { display: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--bleu); cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0; }
 .menu-btn span { display: block; margin: 0; width: 18px; height: 2px; background: #fff; border-radius: 1px; }
 .menu-btn:hover { background: var(--bleu-survol); }
+.top-actions { order: 2; margin-left: auto; display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+.theme-btn { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--bleu); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+.theme-btn svg { width: 18px; height: 18px; display: block; }
+.theme-btn:hover { background: var(--bleu-survol); }
+.theme-btn:focus-visible { outline: 2px solid var(--bleu-survol); outline-offset: 3px; }
+.logo-nuit { display: none; }
+:root[data-theme="sombre"] .logo-jour { display: none; }
+:root[data-theme="sombre"] .logo-nuit { display: block; }
 .menu-btn:focus-visible { outline: 2px solid var(--bleu-survol); outline-offset: 3px; }
 @media (max-width: 800px) {
   .menu-btn { display: flex; }
+  .top-actions { order: 1; margin-left: auto; }
+  nav.sections { order: 2; margin-left: 0; }
   nav.sections { display: none; width: 100%; flex-direction: column; gap: 0; background: transparent; padding: .3rem 0 .8rem; border-bottom: 2px solid var(--bleu-clair); }
   nav.sections.open { display: flex; }
   nav.sections a { padding: .75rem .2rem; border-bottom: 0; background: transparent; }
@@ -44,8 +66,11 @@ a.btn:hover { background: var(--bleu-survol); }
 .site-footer { font-size: .75rem; color: var(--gris); padding-top: .8rem; margin: 0; }
 .site-footer a { color: var(--bleu); font-weight: 400; text-decoration: underline; }
 </style></head>
-<body><header class="top"><a href="../"><img src="../logo.png" alt="Nemeton Intl."></a>
+<body><header class="top"><a href="../"><img class="logo-jour" src="../logo.png" alt="Nemeton Intl."><img class="logo-nuit" src="../logo-nuit.png" alt="Nemeton Intl."></a>
+<div class="top-actions">
 <button class="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-principale"><span></span><span></span><span></span></button>
+<button class="theme-btn" type="button" aria-label="Activer le mode nuit" title="Activer le mode nuit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg></button>
+</div>
 <nav class="sections" id="nav-principale" aria-label="Sections"><a href="../">À propos</a><a href="../briefs/">Brief quotidien</a><a href="../revues/" aria-current="page">Revue hebdomadaire</a><a href="../articles/">Articles</a></nav></header>
 <h1>Revue hebdomadaire</h1>
 <h2>2026</h2><ul>
@@ -65,6 +90,30 @@ a.btn:hover { background: var(--bleu-survol); }
     var ouvert = nav.classList.toggle('open');
     btn.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
   });
+})();
+</script>
+<script>
+(function () {
+  var racine = document.documentElement, bouton = document.querySelector('.theme-btn');
+  function libelle() {
+    var nuit = racine.getAttribute('data-theme') === 'sombre';
+    var txt = nuit ? 'Activer le mode jour' : 'Activer le mode nuit';
+    bouton.setAttribute('aria-label', txt);
+    bouton.setAttribute('title', txt);
+  }
+  bouton.addEventListener('click', function () {
+    var suivant = racine.getAttribute('data-theme') === 'sombre' ? 'clair' : 'sombre';
+    racine.setAttribute('data-theme', suivant);
+    try { localStorage.setItem('theme', suivant); } catch (e) {}
+    libelle();
+  });
+  var media = window.matchMedia('(prefers-color-scheme: dark)');
+  media.addEventListener('change', function (e) {
+    var stocke = null;
+    try { stocke = localStorage.getItem('theme'); } catch (err) {}
+    if (stocke !== 'clair' && stocke !== 'sombre') { racine.setAttribute('data-theme', e.matches ? 'sombre' : 'clair'); libelle(); }
+  });
+  libelle();
 })();
 </script>
 </body></html>
