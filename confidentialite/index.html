@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique de confidentialité · Nemeton Intl.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (t !== 'clair' && t !== 'sombre') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+:root { --bleu: #003366; --bleu-survol: #0083C1; --bleu-clair: #E3EDF7; --gris: #52616F; --texte: #192129; --rayon: 8px; --fond: #FFFFFF; --police-titre: 'Spectral', Georgia, serif; --police-texte: 'Source Sans 3', system-ui, sans-serif; }
+:root[data-theme="sombre"] { --fond: #0B1822; --texte: #E4EDF5; --bleu: #0083C1; --bleu-survol: #FFFFFF; --bleu-clair: #1A2D3D; --gris: #9FB0BF; }
+:root[data-theme="sombre"] a.btn:hover { color: var(--bleu); }
+:root[data-theme="sombre"] .menu-btn:hover span { background: var(--bleu); }
+:root[data-theme="sombre"] .theme-btn:hover { color: var(--bleu); }
+body { font-family: var(--police-texte); max-width: 46rem; margin: 1rem auto; padding: 0 1rem; color: var(--texte); background: var(--fond); }
+img { width: 100%; display: block; border-radius: var(--rayon); margin-bottom: 1.2rem; }
+h1 { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); font-size: 2.2rem; margin-bottom: .6rem; }
+p { line-height: 1.6; text-align: justify; hyphens: auto; }
+.analyses a { font-family: var(--police-titre); font-weight: 700; font-size: 1.2rem; }
+.analyses a:hover { color: var(--bleu-survol); }
+ul { list-style: none; padding: 0; }
+li { padding: .6rem 0; border-bottom: 1px solid var(--bleu-clair); }
+li:last-child { border-bottom: 0; }
+li span { color: var(--gris); margin-left: .4rem; }
+li a:hover { color: var(--bleu-survol); }
+h2 { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); font-size: 1.6rem; margin: 1.6rem 0 .6rem; }
+hr.divider { border: 0; border-top: 2px solid var(--bleu-clair); margin: 2rem 0 0; }
+a { color: var(--bleu); font-weight: 700; text-decoration: none; }
+.top { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.7rem; margin-bottom: 1.6rem; }
+.top img { width: 56px; height: auto; margin: 0; border-radius: 0; }
+nav.sections { order: 1; margin-left: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; }
+nav.sections a { color: var(--bleu); padding: .4rem .2rem; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+nav.sections a:hover { color: var(--bleu-survol); }
+nav.sections a[aria-current="page"] { border-bottom-color: var(--bleu); }
+.newsletter { text-align: center; padding: 0; margin: 1.8rem 0; }
+.newsletter p { text-align: center; margin: 0 0 .9rem; }
+a.btn { border-radius: var(--rayon); display: inline-block; background: var(--bleu); color: #fff; padding: .7rem 1.6rem; }
+a.btn:hover { background: var(--bleu-survol); }
+.menu-btn { display: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--bleu); cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0; }
+.menu-btn span { display: block; margin: 0; width: 18px; height: 2px; background: #fff; border-radius: 1px; }
+.menu-btn:hover { background: var(--bleu-survol); }
+.top-actions { order: 2; margin-left: auto; display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+.theme-btn { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--bleu); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+.theme-btn svg { width: 18px; height: 18px; display: block; }
+.theme-btn:hover { background: var(--bleu-survol); }
+.theme-btn:focus-visible { outline: 2px solid var(--bleu-survol); outline-offset: 3px; }
+.logo-nuit { display: none; }
+:root[data-theme="sombre"] .logo-jour { display: none; }
+:root[data-theme="sombre"] .logo-nuit { display: block; }
+.menu-btn:focus-visible { outline: 2px solid var(--bleu-survol); outline-offset: 3px; }
+@media (max-width: 800px) {
+  .menu-btn { display: flex; }
+  .top-actions { order: 1; margin-left: auto; }
+  nav.sections { order: 2; margin-left: 0; }
+  nav.sections { display: none; width: 100%; flex-direction: column; gap: 0; background: transparent; padding: .3rem 0 .8rem; border-bottom: 2px solid var(--bleu-clair); }
+  nav.sections.open { display: flex; }
+  nav.sections a { padding: .75rem .2rem; border-bottom: 0; background: transparent; }
+  nav.sections a[aria-current="page"] { border-left: 3px solid var(--bleu); padding-left: .6rem; }
+  nav.sections a:hover { background: transparent; }
+}
+.site-footer { font-size: .75rem; color: var(--gris); padding-top: .8rem; margin: 0; }
+.site-footer a { color: var(--bleu); font-weight: 400; text-decoration: underline; }
+.site-footer p { text-align: center; margin: 0 0 .5rem; }
+.footer-liens a { color: #0083C1; text-decoration: none; }
+.maj { color: var(--gris); margin-top: 0; }
+.politique h3 { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); font-size: 1.15rem; margin: 1.3rem 0 .3rem; }
+.politique ul { list-style: disc; padding-left: 1.3rem; }
+.politique li { padding: .25rem 0; border-bottom: 0; line-height: 1.6; }
+.politique li a { font-weight: 400; text-decoration: underline; }
+</style></head>
+<body><header class="top"><a href="../"><img class="logo-jour" src="../logo.png" alt="Nemeton Intl."><img class="logo-nuit" src="../logo-nuit.png" alt="Nemeton Intl."></a>
+<div class="top-actions">
+<button class="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-principale"><span></span><span></span><span></span></button>
+<button class="theme-btn" type="button" aria-label="Activer le mode nuit" title="Activer le mode nuit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg></button>
+</div>
+<nav class="sections" id="nav-principale" aria-label="Sections"><a href="../">À propos</a><a href="../briefs/">Brief quotidien</a><a href="../revues/">Revue hebdomadaire</a><a href="../articles/">Articles</a></nav></header>
+<h1>Politique de confidentialité</h1>
+<p class="maj">Dernière mise à jour : 12 décembre 2026</p>
+<div class="politique">
+<p>Cette page explique quelles données personnelles sont traitées lorsque vous consultez le site nemeton-intl.fr, vous inscrivez à nos publications ou nous écrivez, pourquoi elles le sont, combien de temps elles sont conservées et comment exercer vos droits. Elle est établie conformément au Règlement général sur la protection des données (RGPD, règlement (UE) 2016/679) et à la loi n° 78-17 du 6 janvier 1978 dite « Informatique et Libertés ».</p>
+<hr class="divider">
+<h2>1. Responsable du traitement</h2>
+<p>Le responsable du traitement est Mattéo Bernard, éditeur de Nemeton Intl. Pour toute question relative à vos données personnelles : <a href="mailto:team@nemeton-intl.fr">team@nemeton-intl.fr</a>.</p>
+<hr class="divider">
+<h2>2. Données traitées, finalités et durées de conservation</h2>
+<h3>Inscription aux publications (newsletter)</h3>
+<ul>
+<li><strong>Données :</strong> adresse e-mail, publications choisies (brief quotidien, revue hebdomadaire, articles), date et preuve de votre consentement, données d'ouverture et de clic des e-mails (voir section 3).</li>
+<li><strong>Finalité :</strong> vous envoyer les publications auxquelles vous êtes inscrit et des informations sur Nemeton Intl.</li>
+<li><strong>Base légale :</strong> votre consentement (article 6.1.a du RGPD), recueilli par la case à cocher du formulaire d'inscription. Vous pouvez le retirer à tout moment grâce au lien de désinscription présent dans chaque e-mail.</li>
+<li><strong>Durée de conservation :</strong> jusqu'à votre désinscription ou, à défaut, trois ans après votre dernière interaction (ouverture ou clic dans un e-mail). Après une désinscription, votre adresse est conservée dans une liste d'opposition, uniquement pour garantir que vous ne recevrez plus d'e-mails.</li>
+</ul>
+<h3>Protection du formulaire contre les robots</h3>
+<ul>
+<li><strong>Données :</strong> adresse IP et informations techniques sur votre navigateur, analysées au moment de l'inscription.</li>
+<li><strong>Finalité :</strong> vérifier que l'inscription n'est pas faite par un robot, au moyen d'un service de vérification intégré au formulaire.</li>
+<li><strong>Base légale :</strong> notre intérêt légitime à protéger la liste d'abonnés contre les inscriptions abusives (article 6.1.f du RGPD).</li>
+<li><strong>Durée de conservation :</strong> le temps de la vérification ; ces données ne sont pas conservées par Nemeton Intl.</li>
+</ul>
+<h3>Échanges par e-mail</h3>
+<ul>
+<li><strong>Données :</strong> adresse e-mail, nom le cas échéant, contenu de vos messages.</li>
+<li><strong>Finalité :</strong> répondre à vos questions et remarques.</li>
+<li><strong>Base légale :</strong> notre intérêt légitime à répondre aux personnes qui nous contactent (article 6.1.f du RGPD).</li>
+<li><strong>Durée de conservation :</strong> le temps de l'échange, puis trois ans au plus après le dernier message.</li>
+</ul>
+<h3>Consultation du site</h3>
+<ul>
+<li><strong>Données :</strong> adresse IP, date et heure de la visite, page consultée, type de navigateur et d'appareil.</li>
+<li><strong>Finalités :</strong> afficher le site et en assurer la sécurité ; afficher les polices de caractères du site, chargées depuis un service tiers de fourniture de polices, qui reçoit à ce titre votre adresse IP et les informations techniques de votre navigateur.</li>
+<li><strong>Base légale :</strong> notre intérêt légitime à faire fonctionner le site de manière sûre et avec une présentation homogène (article 6.1.f du RGPD).</li>
+<li><strong>Durée de conservation :</strong> ces données sont conservées par l'hébergeur du site et par le fournisseur de polices, pour la durée nécessaire à la fourniture et à la sécurité de leur service. Nemeton Intl. n'y a pas accès.</li>
+</ul>
+<hr class="divider">
+<h2>3. Mesure de l'ouverture des e-mails</h2>
+<p>Les e-mails que nous envoyons contiennent une image invisible et des liens qui permettent de savoir si un e-mail a été ouvert et quels liens ont été cliqués. Ces informations, rattachées à votre adresse, servent à mesurer l'intérêt pour nos publications et à appliquer la durée de conservation décrite ci-dessus. Vous pouvez vous y opposer en bloquant l'affichage des images dans votre messagerie, ou en nous écrivant à <a href="mailto:team@nemeton-intl.fr">team@nemeton-intl.fr</a>.</p>
+<hr class="divider">
+<h2>4. Destinataires des données</h2>
+<p>Les données collectées seront communiquées aux seuls destinataires suivants :</p>
+<ul>
+<li>l'éditeur de Nemeton Intl. ;</li>
+<li>les prestataires techniques auxquels Nemeton Intl. fait appel, chacun pour la seule mission qui lui est confiée : hébergement du site, gestion de la liste d'abonnés et envoi des publications, hébergement de la messagerie, protection du formulaire d'inscription contre les robots et fourniture des polices de caractères.</li>
+</ul>
+<p>Vos données ne sont ni vendues ni louées, ni cédées à des tiers à des fins commerciales.</p>
+<hr class="divider">
+<h2>5. Transferts hors de l'Union européenne</h2>
+<p>Certains prestataires techniques (hébergement du site, protection du formulaire contre les robots, fourniture des polices de caractères) peuvent traiter des données aux États-Unis. Ils adhèrent au cadre de protection des données UE–États-Unis (<em>EU-U.S. Data Privacy Framework</em>), reconnu par la Commission européenne comme assurant un niveau de protection adéquat (décision du 10 juillet 2023), et recourent en complément aux clauses contractuelles types de la Commission européenne.</p>
+<hr class="divider">
+<h2>6. Cookies et stockage local</h2>
+<p>Le site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience ni de publicité. Il enregistre uniquement dans votre navigateur (stockage local) votre choix entre mode jour et mode nuit, pour le conserver d'une visite à l'autre. Cette information n'est jamais transmise à Nemeton Intl. ni à un tiers ; vous pouvez l'effacer à tout moment depuis les réglages de votre navigateur. Strictement nécessaire au service que vous demandez, elle ne requiert pas votre consentement.</p>
+<p>Le formulaire d'inscription est hébergé par notre prestataire d'envoi des publications, sur un site distinct ; des cookies nécessaires à son fonctionnement et à sa sécurité peuvent y être utilisés.</p>
+<hr class="divider">
+<h2>7. Vos droits</h2>
+<p>Vous disposez des droits suivants sur vos données :</p>
+<ul>
+<li>droit d'accès, de rectification et d'effacement ;</li>
+<li>droit à la limitation du traitement et droit d'opposition ;</li>
+<li>droit à la portabilité de vos données ;</li>
+<li>droit de retirer votre consentement à tout moment, sans remettre en cause les traitements effectués auparavant ;</li>
+<li>droit de définir des directives relatives au sort de vos données après votre décès.</li>
+</ul>
+<p>Pour les exercer, écrivez à <a href="mailto:team@nemeton-intl.fr">team@nemeton-intl.fr</a>. Une réponse vous sera apportée dans un délai d'un mois. Pour vous désinscrire, il suffit d'utiliser le lien présent en bas de chaque e-mail.</p>
+<p>Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez introduire une réclamation auprès de la Commission nationale de l'informatique et des libertés (CNIL), 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, ou sur <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener">cnil.fr</a>.</p>
+<hr class="divider">
+<h2>8. Modification de cette politique</h2>
+<p>Cette politique peut être mise à jour, notamment en cas de changement de prestataire ou d'évolution de la réglementation. La date de dernière mise à jour figure en haut de cette page.</p>
+</div>
+<hr class="divider">
+<footer class="site-footer">
+<p class="footer-liens"><a href="../">Nos publications</a> | <a href="./" aria-current="page">Politique de confidentialité</a></p>
+<p><em>Les publications de Nemeton Intl. sont fournies à titre d'information uniquement et ne constituent pas un conseil en investissement.</em></p>
+</footer>
+<script>
+(function () {
+  var btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav-principale');
+  btn.addEventListener('click', function () {
+    var ouvert = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+  });
+})();
+</script>
+<script>
+(function () {
+  var racine = document.documentElement, bouton = document.querySelector('.theme-btn');
+  function libelle() {
+    var nuit = racine.getAttribute('data-theme') === 'sombre';
+    var txt = nuit ? 'Activer le mode jour' : 'Activer le mode nuit';
+    bouton.setAttribute('aria-label', txt);
+    bouton.setAttribute('title', txt);
+  }
+  bouton.addEventListener('click', function () {
+    var suivant = racine.getAttribute('data-theme') === 'sombre' ? 'clair' : 'sombre';
+    racine.setAttribute('data-theme', suivant);
+    try { localStorage.setItem('theme', suivant); } catch (e) {}
+    libelle();
+  });
+  var media = window.matchMedia('(prefers-color-scheme: dark)');
+  media.addEventListener('change', function (e) {
+    var stocke = null;
+    try { stocke = localStorage.getItem('theme'); } catch (err) {}
+    if (stocke !== 'clair' && stocke !== 'sombre') { racine.setAttribute('data-theme', e.matches ? 'sombre' : 'clair'); libelle(); }
+  });
+  libelle();
+})();
+</script>
+</body></html>

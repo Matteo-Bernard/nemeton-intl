@@ -24,8 +24,10 @@ Le site regroupe trois sections, accessibles depuis la barre de navigation prés
 │   ├── index.html          # Liste des revues
 │   └── AAAA-SS/            # Un dossier par revue (année-semaine)
 │       └── Revue_Hebdomadaire_NSS_AAAA-MM-JJ.pdf
-└── articles/
-    └── index.html
+├── articles/
+│   └── index.html
+└── confidentialite/
+    └── index.html      # Politique de confidentialité (lien dans le pied de page)
 ```
 
 Le site est composé uniquement de pages HTML statiques, sans générateur ni dépendance.
