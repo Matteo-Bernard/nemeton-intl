@@ -34,14 +34,25 @@ Le site est composé uniquement de pages HTML statiques, sans générateur ni d�
 
 ## Publier une nouvelle revue hebdomadaire
 
-1. Créer un dossier `revues/AAAA-SS/` (par exemple `revues/2026-50/`).
-2. Y déposer le PDF, nommé `Revue_Hebdomadaire_NSS_AAAA-MM-JJ.pdf`.
-3. Dans [`revues/index.html`](revues/index.html), ajouter une ligne **en haut** de la liste de l'année :
-   ```html
-   <li><a href="2026-50/Revue_Hebdomadaire_N50_2026-12-12.pdf">Revue Hebdomadaire N°50</a> <span>du 12/12/2026</span></li>
-   ```
-   Pour une nouvelle année, ajouter un titre `<h2>AAAA</h2>` suivi d'une nouvelle liste `<ul>`.
-4. Commiter et pousser sur `main`.
+Le workflow `publication` du dépôt financial_brief le fait : PDF et page du numéro dans `revues/AAAA-SS/`
+(`index.html` : synthèse, l'essentiel, sommaire, cas d'investissement, bouton vers le PDF) et une ligne **en haut**
+de la liste de l'année dans [`revues/index.html`](revues/index.html) :
+```html
+<li><a href="2026-50/">Revue Hebdomadaire N°50</a> <span>du 12/12/2026</span></li>
+```
+Les briefs quotidiens sont publiés de même par le workflow `publication` du dépôt daily_brief.
+
+## Référencement
+
+Après chaque publication, les deux workflows lancent `python outils/referencement.py <site>` (sans dépendance), qui :
+- écrit dans `<head>` de chaque page un bloc entre `<!-- referencement … -->` et `<!-- /referencement -->` (description,
+  adresse canonique, balises Open Graph pour les aperçus de liens, données structurées `NewsArticle` pour un brief ou une
+  revue). Ne pas modifier ce bloc à la main : il est réécrit. La description d'une page se change dans `DESCRIPTIONS` du
+  script ; à défaut, c'est le chapeau de la page (`<p class="chapo">`) ;
+- ajoute au pied de page les liens « Qui sommes-nous », « Mentions légales » et « Plan du site » s'ils manquent (liste `PIED`) ;
+- réécrit `plan-du-site/index.html`, `sitemap.xml` et `llms.txt`.
+
+Après une modification à la main (nouvelle page, page retirée), relancer le script à la racine : `python outils/referencement.py .`
 
 Les sections *Brief quotidien* et *Articles* suivent le même principe : un fichier par publication dans le dossier de la section, et un lien dans son `index.html`.
 
