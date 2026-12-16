@@ -7,7 +7,7 @@ Usage :
 1. écrit la page « Plan du site » (plan-du-site/index.html, sur le modèle de revues/index.html) ;
 2. dans chaque page index.html : remplace le bloc <!-- referencement --> de <head> (canonical, description,
    Open Graph, et pour un brief ou une revue les données structurées NewsArticle) et ajoute au pied de page
-   les liens de PIED qui manquent (Qui sommes-nous, Mentions légales, Plan du site) ;
+   les liens de PIED qui manquent (Mentions légales, Plan du site) ;
 3. écrit sitemap.xml (plan pour les moteurs de recherche) et llms.txt (présentation pour les assistants IA).
 Description d'une page : DESCRIPTIONS ci-dessous, sinon son chapeau (<p class="chapo">).
 Date d'une page : <time datetime="AAAA-MM-JJ"> de la page, sinon la date de son dossier (briefs/AAAA-MM-JJ/).
@@ -33,15 +33,12 @@ DESCRIPTIONS = {
                  "chaque mois.",
     "confidentialite/": "Politique de confidentialité de Nemeton Intl. : données collectées, finalités, durées de "
                         "conservation et droits des lecteurs.",
-    "qui-sommes-nous/": "Qui sommes-nous : Nemeton Intl. publie une analyse indépendante des marchés financiers et de "
-                        "l'économie, en français. Nos publications, notre méthode et l'auteur.",
     "mentions-legales/": "Mentions légales du site nemeton-intl.fr : éditeur, directeur de la publication, hébergeur "
                          "et propriété intellectuelle.",
     "plan-du-site/": "Plan du site de Nemeton Intl. : toutes les pages, tous les briefs quotidiens et toutes les "
                      "revues hebdomadaires.",
 }
-PIED = [("qui-sommes-nous/", "Qui sommes-nous"), ("mentions-legales/", "Mentions légales"),
-        ("plan-du-site/", "Plan du site")]  # liens ajoutés au pied de page s'ils manquent
+PIED = [("mentions-legales/", "Mentions légales"), ("plan-du-site/", "Plan du site")]  # liens ajoutés au pied de page s'ils manquent
 SECTIONS = [("briefs/", "Brief quotidien"), ("revues/", "Revue hebdomadaire"), ("articles/", "Articles")]
 DEBUT, FIN = "<!-- referencement : écrit par outils/referencement.py -->", "<!-- /referencement -->"
 
