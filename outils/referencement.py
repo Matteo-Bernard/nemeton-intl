@@ -6,8 +6,8 @@ Usage :
 
 1. écrit la page « Plan du site » (plan-du-site/index.html, sur le modèle de revues/index.html) ;
 2. dans chaque page index.html : remplace le bloc <!-- referencement --> de <head> (canonical, description,
-   Open Graph, et pour un brief ou une revue les données structurées NewsArticle) et ajoute le lien
-   « Plan du site » au pied de page s'il manque ;
+   Open Graph, et pour un brief ou une revue les données structurées NewsArticle) et ajoute au pied de page
+   les liens de PIED qui manquent (Qui sommes-nous, Mentions légales, Plan du site) ;
 3. écrit sitemap.xml (plan pour les moteurs de recherche) et llms.txt (présentation pour les assistants IA).
 Description d'une page : DESCRIPTIONS ci-dessous, sinon son chapeau (<p class="chapo">).
 Date d'une page : <time datetime="AAAA-MM-JJ"> de la page, sinon la date de son dossier (briefs/AAAA-MM-JJ/).
@@ -33,9 +33,15 @@ DESCRIPTIONS = {
                  "chaque mois.",
     "confidentialite/": "Politique de confidentialité de Nemeton Intl. : données collectées, finalités, durées de "
                         "conservation et droits des lecteurs.",
+    "qui-sommes-nous/": "Qui sommes-nous : Nemeton Intl. publie une analyse indépendante des marchés financiers et de "
+                        "l'économie, en français. Nos publications, notre méthode et l'auteur.",
+    "mentions-legales/": "Mentions légales du site nemeton-intl.fr : éditeur, directeur de la publication, hébergeur "
+                         "et propriété intellectuelle.",
     "plan-du-site/": "Plan du site de Nemeton Intl. : toutes les pages, tous les briefs quotidiens et toutes les "
                      "revues hebdomadaires.",
 }
+PIED = [("qui-sommes-nous/", "Qui sommes-nous"), ("mentions-legales/", "Mentions légales"),
+        ("plan-du-site/", "Plan du site")]  # liens ajoutés au pied de page s'ils manquent
 SECTIONS = [("briefs/", "Brief quotidien"), ("revues/", "Revue hebdomadaire"), ("articles/", "Articles")]
 DEBUT, FIN = "<!-- referencement : écrit par outils/referencement.py -->", "<!-- /referencement -->"
 
@@ -79,15 +85,16 @@ def bloc(p: dict) -> str:
 
 
 def baliser(p: dict) -> None:
-    """Bloc de référencement dans <head> (remplacé, jamais dupliqué) et lien « Plan du site » au pied de page."""
+    """Bloc de référencement dans <head> (remplacé, jamais dupliqué) et liens de PIED au pied de page."""
     f = p["fichier"]
     page = f.read_text(encoding="utf-8")
     page = re.sub(re.escape(DEBUT) + r".*?" + re.escape(FIN) + r"\n?", "", page, flags=re.S)
     page = page.replace("</head>", bloc(p) + "\n</head>", 1)
     haut = "../" * p["chemin"].count("/")
     pied = re.search(r'<p class="footer-liens">.*?</p>', page, re.S)
-    if pied and "plan-du-site/" not in pied.group(0):
-        page = page[:pied.end() - 4] + f' | <a href="{haut}plan-du-site/">Plan du site</a>' + page[pied.end() - 4:]
+    if pied:
+        ajout = "".join(f' | <a href="{haut}{c}">{t}</a>' for c, t in PIED if f'"{haut}{c}"' not in pied.group(0))
+        page = page[:pied.end() - 4] + ajout + page[pied.end() - 4:]
     f.write_text(page, encoding="utf-8", newline="")
 
 
@@ -102,7 +109,7 @@ def plan(site: Path, pages: list[dict]) -> None:
     h = ["<h1>Plan du site</h1>", "<h2>Pages</h2><ul>", lien(par_chemin[""], "À propos")]
     h += [lien(par_chemin[c], t) for c, t in SECTIONS if c in par_chemin]
     h += [lien(par_chemin[c], par_chemin[c]["court"]) for c in sorted(par_chemin)
-          if c and c.count("/") == 1 and c not in dict(SECTIONS) and c != "plan-du-site/"]
+          if c and c.count("/") == 1 and c not in dict(SECTIONS) and c != "plan-du-site/"]  # par ordre alphabétique
     h.append("</ul>")
     for section, titre in SECTIONS:
         dedans = sorted((p for p in pages if p["chemin"].startswith(section) and p["chemin"] != section),

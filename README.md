@@ -49,7 +49,7 @@ Après chaque publication, les deux workflows lancent `python outils/referenceme
   adresse canonique, balises Open Graph pour les aperçus de liens, données structurées `NewsArticle` pour un brief ou une
   revue). Ne pas modifier ce bloc à la main : il est réécrit. La description d'une page se change dans `DESCRIPTIONS` du
   script ; à défaut, c'est le chapeau de la page (`<p class="chapo">`) ;
-- ajoute le lien « Plan du site » au pied de page s'il manque ;
+- ajoute au pied de page les liens « Qui sommes-nous », « Mentions légales » et « Plan du site » s'ils manquent (liste `PIED`) ;
 - réécrit `plan-du-site/index.html`, `sitemap.xml` et `llms.txt`.
 
 Après une modification à la main (nouvelle page, page retirée), relancer le script à la racine : `python outils/referencement.py .`
