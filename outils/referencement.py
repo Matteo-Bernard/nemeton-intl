@@ -111,8 +111,12 @@ def plan(site: Path, pages: list[dict]) -> None:
     for section, titre in SECTIONS:
         dedans = sorted((p for p in pages if p["chemin"].startswith(section) and p["chemin"] != section),
                         key=lambda p: p["date"] or "", reverse=True)
+        # nom de chaque publication tel que dans la liste de sa section (« Brief quotidien N°350 du 16/12/2026 »)
+        liste = (site / section / "index.html").read_text(encoding="utf-8") if (site / section / "index.html").exists() else ""
+        noms = {section + m[0]: texte(m[1] + " " + m[2]) for m in
+                re.findall(r'<li><a href="([^"]+/)">(.*?)</a>\s*(?:<span>(.*?)</span>)?', liste)}
         h.append(f"<h2>{titre}</h2>")
-        h += ["<ul>"] + [lien(p, p["court"]) for p in dedans] + ["</ul>"] if dedans else \
+        h += ["<ul>"] + [lien(p, noms.get(p["chemin"], p["court"])) for p in dedans] + ["</ul>"] if dedans else \
             ["<p>Aucune publication pour le moment.</p>"]
     (site / "plan-du-site").mkdir(exist_ok=True)
     (site / "plan-du-site" / "index.html").write_text(tete + "\n".join(h) + "\n" + modele[fin:], encoding="utf-8",
