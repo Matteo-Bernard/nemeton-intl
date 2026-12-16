@@ -4,11 +4,12 @@
 Usage :
     python outils/referencement.py <dossier du site>
 
-1. écrit la page « Plan du site » (plan-du-site/index.html, sur le modèle de revues/index.html) ;
+1. écrit la page « Plan du site » (plan-du-site/index.html, sur le modèle de revues/index.html : rubriques et
+   10 dernières publications de chacune) ;
 2. dans chaque page index.html : remplace le bloc <!-- referencement --> de <head> (canonical, description,
    Open Graph, et pour un brief ou une revue les données structurées NewsArticle) et ajoute au pied de page
    les liens de PIED qui manquent (Mentions légales, Plan du site) ;
-3. écrit sitemap.xml (plan pour les moteurs de recherche) et llms.txt (présentation pour les assistants IA).
+3. écrit sitemap.xml (plan pour les moteurs de recherche, toutes les pages) et llms.txt (présentation pour les assistants IA).
 Description d'une page : DESCRIPTIONS ci-dessous, sinon son chapeau (<p class="chapo">).
 Date d'une page : <time datetime="AAAA-MM-JJ"> de la page, sinon la date de son dossier (briefs/AAAA-MM-JJ/).
 """
@@ -39,6 +40,7 @@ DESCRIPTIONS = {
                      "revues hebdomadaires.",
 }
 PIED = [("mentions-legales/", "Mentions légales"), ("plan-du-site/", "Plan du site")]  # liens ajoutés au pied de page s'ils manquent
+DERNIERS = 10  # publications par section dans la page Plan du site (Mattéo, 16/12/2026) ; sitemap.xml les liste toutes
 SECTIONS = [("briefs/", "Brief quotidien"), ("revues/", "Revue hebdomadaire"), ("articles/", "Articles")]
 DEBUT, FIN = "<!-- referencement : écrit par outils/referencement.py -->", "<!-- /referencement -->"
 
@@ -116,7 +118,7 @@ def plan(site: Path, pages: list[dict]) -> None:
         noms = {section + m[0]: texte(m[1] + " " + m[2]) for m in
                 re.findall(r'<li><a href="([^"]+/)">(.*?)</a>\s*(?:<span>(.*?)</span>)?', liste)}
         h.append(f"<h2>{titre}</h2>")
-        h += ["<ul>"] + [lien(p, noms.get(p["chemin"], p["court"])) for p in dedans] + ["</ul>"] if dedans else \
+        h += ["<ul>"] + [lien(p, noms.get(p["chemin"], p["court"])) for p in dedans[:DERNIERS]] + ["</ul>"] if dedans else \
             ["<p>Aucune publication pour le moment.</p>"]
     (site / "plan-du-site").mkdir(exist_ok=True)
     (site / "plan-du-site" / "index.html").write_text(tete + "\n".join(h) + "\n" + modele[fin:], encoding="utf-8",
