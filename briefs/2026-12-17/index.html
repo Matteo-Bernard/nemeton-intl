@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le CAC 40 recule pour la cinquième séance, Wall Street rebondit avec les puces · Nemeton Intl.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (t !== 'clair' && t !== 'sombre') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+:root { --bleu: #003366; --bleu-survol: #0083C1; --bleu-clair: #E3EDF7; --gris: #52616F; --texte: #192129; --rayon: 8px; --fond: #FFFFFF; --police-titre: 'Spectral', Georgia, serif; --police-texte: 'Source Sans 3', system-ui, sans-serif; }
+:root[data-theme="sombre"] { --fond: #0B1822; --texte: #E4EDF5; --bleu: #0083C1; --bleu-survol: #FFFFFF; --bleu-clair: #1A2D3D; --gris: #9FB0BF; }
+:root[data-theme="sombre"] a.btn:hover { color: var(--bleu); }
+:root[data-theme="sombre"] .menu-btn:hover span { background: var(--bleu); }
+:root[data-theme="sombre"] .theme-btn:hover { color: var(--bleu); }
+body { font-family: var(--police-texte); max-width: 46rem; margin: 1rem auto; padding: 0 1rem; color: var(--texte); background: var(--fond); }
+img { width: 100%; display: block; border-radius: var(--rayon); margin-bottom: 1.2rem; }
+h1 { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); font-size: 2.2rem; margin-bottom: .6rem; }
+p { line-height: 1.6; text-align: justify; hyphens: auto; }
+.analyses a { font-family: var(--police-titre); font-weight: 700; font-size: 1.2rem; }
+.analyses a:hover { color: var(--bleu-survol); }
+ul { list-style: none; padding: 0; }
+li { padding: .6rem 0; border-bottom: 1px solid var(--bleu-clair); }
+li:last-child { border-bottom: 0; }
+li span { color: var(--gris); margin-left: .4rem; }
+li a:hover { color: var(--bleu-survol); }
+h2 { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); font-size: 1.6rem; margin: 1.6rem 0 .6rem; }
+hr.divider { border: 0; border-top: 2px solid var(--bleu-clair); margin: 2rem 0 0; }
+a { color: var(--bleu); font-weight: 700; text-decoration: none; }
+.top { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.7rem; margin-bottom: 1.6rem; }
+.top img { width: 56px; height: auto; margin: 0; border-radius: 0; }
+nav.sections { order: 1; margin-left: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; }
+nav.sections a { color: var(--bleu); padding: .4rem .2rem; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+nav.sections a:hover { color: var(--bleu-survol); }
+nav.sections a[aria-current="page"] { border-bottom-color: var(--bleu); }
+.newsletter { text-align: center; padding: 0; margin: 1.8rem 0; }
+.newsletter p { text-align: center; margin: 0 0 .9rem; }
+a.btn { border-radius: var(--rayon); display: inline-block; background: var(--bleu); color: #fff; padding: .7rem 1.6rem; }
+a.btn:hover { background: var(--bleu-survol); }
+.menu-btn { display: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--bleu); cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0; }
+.menu-btn span { display: block; margin: 0; width: 18px; height: 2px; background: #fff; border-radius: 1px; }
+.menu-btn:hover { background: var(--bleu-survol); }
+.top-actions { order: 2; margin-left: auto; display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+.theme-btn { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--bleu); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+.theme-btn svg { width: 18px; height: 18px; display: block; }
+.theme-btn:hover { background: var(--bleu-survol); }
+.theme-btn:focus-visible { outline: 2px solid var(--bleu-survol); outline-offset: 3px; }
+.logo-nuit { display: none; }
+:root[data-theme="sombre"] .logo-jour { display: none; }
+:root[data-theme="sombre"] .logo-nuit { display: block; }
+.menu-btn:focus-visible { outline: 2px solid var(--bleu-survol); outline-offset: 3px; }
+@media (max-width: 800px) {
+  .menu-btn { display: flex; }
+  .top-actions { order: 1; margin-left: auto; }
+  nav.sections { order: 2; margin-left: 0; }
+  nav.sections { display: none; width: 100%; flex-direction: column; gap: 0; background: transparent; padding: .3rem 0 .8rem; border-bottom: 2px solid var(--bleu-clair); }
+  nav.sections.open { display: flex; }
+  nav.sections a { padding: .75rem .2rem; border-bottom: 0; background: transparent; }
+  nav.sections a[aria-current="page"] { border-left: 3px solid var(--bleu); padding-left: .6rem; }
+  nav.sections a:hover { background: transparent; }
+}
+.site-footer { font-size: .75rem; color: var(--gris); padding-top: .8rem; margin: 0; }
+.site-footer a { color: var(--bleu); font-weight: 400; text-decoration: underline; }
+.site-footer p { text-align: center; margin: 0 0 .5rem; }
+.footer-liens a { color: #0083C1; text-decoration: none; }
+h3 { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); font-size: 1.25rem; margin: 1rem 0 .4rem; }
+</style><!-- referencement : écrit par outils/referencement.py -->
+<meta name="description" content="Le CAC 40 a cédé 1.37% à 8,012.95 points mercredi, plombé par le luxe et l&#x27;automobile, tandis que le S&amp;P 500 a gagné 1.17% grâce aux semi-conducteurs. La BCE devrait relever ses taux ce jeudi.">
+<link rel="canonical" href="https://nemeton-intl.fr/briefs/2026-12-17/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nemeton Intl.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le CAC 40 recule pour la cinquième séance, Wall Street rebondit avec les puces">
+<meta property="og:description" content="Le CAC 40 a cédé 1.37% à 8,012.95 points mercredi, plombé par le luxe et l&#x27;automobile, tandis que le S&amp;P 500 a gagné 1.17% grâce aux semi-conducteurs. La BCE devrait relever ses taux ce jeudi.">
+<meta property="og:url" content="https://nemeton-intl.fr/briefs/2026-12-17/">
+<meta property="og:image" content="https://nemeton-intl.fr/banniere.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Le CAC 40 recule pour la cinquième séance, Wall Street rebondit avec les puces", "description": "Le CAC 40 a cédé 1.37% à 8,012.95 points mercredi, plombé par le luxe et l'automobile, tandis que le S&P 500 a gagné 1.17% grâce aux semi-conducteurs. La BCE devrait relever ses taux ce jeudi.", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "fr", "mainEntityOfPage": "https://nemeton-intl.fr/briefs/2026-12-17/", "image": ["https://nemeton-intl.fr/banniere.png"], "author": {"@type": "Organization", "name": "Nemeton Intl.", "url": "https://nemeton-intl.fr/", "logo": {"@type": "ImageObject", "url": "https://nemeton-intl.fr/logo.png"}}, "publisher": {"@type": "Organization", "name": "Nemeton Intl.", "url": "https://nemeton-intl.fr/", "logo": {"@type": "ImageObject", "url": "https://nemeton-intl.fr/logo.png"}}}</script>
+<!-- /referencement -->
+</head>
+<body><header class="top"><a href="../../"><img class="logo-jour" src="../../logo.png" alt="Nemeton Intl."><img class="logo-nuit" src="../../logo-nuit.png" alt="Nemeton Intl."></a>
+<div class="top-actions">
+<button class="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-principale"><span></span><span></span><span></span></button>
+<button class="theme-btn" type="button" aria-label="Activer le mode nuit" title="Activer le mode nuit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg></button>
+</div>
+<nav class="sections" id="nav-principale" aria-label="Sections"><a href="../../">À propos</a><a href="../../briefs/" aria-current="page">Brief quotidien</a><a href="../../revues/">Revue hebdomadaire</a><a href="../../articles/">Articles</a></nav></header>
+<style>
+.brief .rubrique { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; font-weight: 700; color: var(--bleu-survol); margin: 0; }
+.brief h1 { font-size: 2.1rem; line-height: 1.2; margin: .3rem 0 .8rem; }
+.brief .chapo { font-size: 1.2rem; line-height: 1.5; font-weight: 600; text-align: left; margin: 0 0 .8rem; }
+.brief .signature { color: var(--gris); font-size: .9rem; border-bottom: 1px solid var(--bleu-clair); padding-bottom: .8rem; }
+.brief .drapeau { color: #B3261E; font-weight: 700; }
+.brief h2 { font-size: 1.35rem; margin: 1.8rem 0 .5rem; }
+.brief table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.brief th { text-align: right; color: var(--gris); font-weight: 600; font-size: .85rem; padding: .3rem .4rem; }
+.brief td { padding: .45rem .4rem; border-bottom: 1px solid var(--bleu-clair); text-align: right; }
+.brief td:first-child, .brief .agenda td { text-align: left; }
+.brief .agenda td.imp { text-align: right; color: var(--gris); white-space: nowrap; }
+.brief .agenda td.pays { font-weight: 700; width: 3rem; }
+.brief .note, .brief .manque { color: var(--gris); font-size: .85rem; }
+</style>
+<article class="brief">
+<p class="rubrique">Brief quotidien</p>
+<h1>Le CAC 40 recule pour la cinquième séance, Wall Street rebondit avec les puces</h1>
+<p class="chapo">Le CAC 40 a cédé 1.37% à 8,012.95 points mercredi, plombé par le luxe et l&#x27;automobile, tandis que le S&amp;P 500 a gagné 1.17% grâce aux semi-conducteurs. La BCE devrait relever ses taux ce jeudi.</p>
+<p class="signature">Nemeton Intl. · Publié le jeudi 17 décembre 2026 à 7h00</p>
+<h2>L'essentiel</h2>
+<p><strong>Actions.</strong> À Paris, Stellantis a chuté de 8.99% et Kering de 6.23%, le luxe européen touchant un plus bas de quatre ans ; STMicroelectronics a gagné 6.23% après un engagement pluriannuel avec AWS. À New York, le Nasdaq 100 a pris 2.04%, porté par Micron, qui a signé un accord de 8.5 milliards de dollars avec Apple, et par AMD. Cette nuit, le Nikkei et le Kospi progressaient d&#x27;environ 2%.</p>
+<p><strong>Taux.</strong> Le rendement américain à 10 ans a pris 5.6 pb à 4.90%, les investisseurs anticipant des hausses de taux de la Fed en 2027 ; l&#x27;outil FedWatch donne 82.7% de probabilité à un relèvement de 25 pb en janvier. En Europe, le Bund est resté stable à 3.17% et l&#x27;OAT a gagné 1 pb à 4.41%.</p>
+<p><strong>Macro.</strong> L&#x27;indice PMI composite flash de la zone euro est tombé à 51.3 en décembre, contre 51.9 en novembre, au plus bas depuis juin, avec un ralentissement marqué en France. Aux États-Unis, les ventes au détail ont stagné en novembre et la production industrielle a reculé de 0.1%.</p>
+<p><strong>Banques centrales.</strong> La BCE annonce sa décision ce jeudi : le marché anticipe largement une hausse de 25 pb, et Nomura attend un taux de dépôt porté à 2.75%. La Banque d&#x27;Angleterre se prononce le même jour, la Banque du Japon vendredi.</p>
+<p><strong>Matières premières.</strong> Le Brent a rebondi de plus de 2.5% mercredi, au-dessus de 85 dollars le baril, soutenu par une baisse surprise des stocks américains de brut et par des attaques contre des pétroliers dans le Golfe.</p>
+<h2>Les chiffres de la séance du mercredi 16 décembre 2026</h2>
+<table class="chiffres"><thead><tr><th></th><th>Clôture</th><th>Variation</th></tr></thead><tbody>
+<tr><td>CAC 40</td><td>8,012.95</td><td style="color:#B3261E">-1.37%</td></tr>
+<tr><td>Euro Stoxx 50</td><td>5,948.72</td><td style="color:#B3261E">-0.99%</td></tr>
+<tr><td>S&amp;P 500</td><td>6,974.08</td><td style="color:#1B7F4B">+1.17%</td></tr>
+<tr><td>Nasdaq 100</td><td>26,252.68</td><td style="color:#1B7F4B">+2.04%</td></tr>
+<tr><td>EUR/USD</td><td>1.0760</td><td style="color:#1B7F4B">+0.16%</td></tr>
+<tr><td>Brent ($/b) <span class="note">au 15/12</span></td><td>83.17</td><td style="color:#B3261E">-1.90%</td></tr>
+<tr><td>Or ($/once) <span class="note">au 15/12</span></td><td>3,738.10</td><td style="color:#1B7F4B">+1.31%</td></tr>
+<tr><td>OAT 10 ans (%)</td><td>4.41</td><td style="color:#1B7F4B">+1 bps</td></tr>
+<tr><td>Bund 10 ans (%)</td><td>3.17</td><td>+0 bps</td></tr>
+<tr><td>US 10 ans (%)</td><td>4.89</td><td style="color:#1B7F4B">+6 bps</td></tr>
+</tbody></table>
+<h2>Agenda du jour</h2>
+<table class="agenda"><tbody>
+<tr><td class="pays">EU</td><td>Décision de taux de la BCE <span class="note">(déc. 2026)</span></td><td class="imp">10/10</td></tr>
+<tr><td class="pays">GB</td><td>Décision de taux de la Banque d&#x27;Angleterre <span class="note">(déc. 2026)</span></td><td class="imp">10/10</td></tr>
+<tr><td class="pays">EU</td><td>Inflation (IPCH), chiffre définitif <span class="note">(nov. 2026)</span></td><td class="imp">9/10</td></tr>
+<tr><td class="pays">US</td><td>Mises en chantier <span class="note">(nov. 2026)</span></td><td class="imp">8/10</td></tr>
+<tr><td class="pays">US</td><td>Recession Indicators Series <span class="note">(déc. 2026)</span></td><td class="imp">7/10</td></tr>
+<tr><td class="pays">US</td><td>Estimation du PIB en temps réel (Fed d&#x27;Atlanta) <span class="note">(T4 26)</span></td><td class="imp">7/10</td></tr>
+</tbody></table>
+</article>
+<hr class="divider">
+<footer class="site-footer">
+<p class="footer-liens"><a href="../../confidentialite/">Politique de confidentialité</a> | <a href="../../mentions-legales/">Mentions légales</a> | <a href="../../plan-du-site/">Plan du site</a></p>
+<p><em>Les publications de Nemeton Intl. sont fournies à titre d'information uniquement et ne constituent pas un conseil en investissement.</em></p>
+</footer>
+<script>
+(function () {
+  var btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav-principale');
+  btn.addEventListener('click', function () {
+    var ouvert = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+  });
+})();
+</script>
+<script>
+(function () {
+  var racine = document.documentElement, bouton = document.querySelector('.theme-btn');
+  function libelle() {
+    var nuit = racine.getAttribute('data-theme') === 'sombre';
+    var txt = nuit ? 'Activer le mode jour' : 'Activer le mode nuit';
+    bouton.setAttribute('aria-label', txt);
+    bouton.setAttribute('title', txt);
+  }
+  bouton.addEventListener('click', function () {
+    var suivant = racine.getAttribute('data-theme') === 'sombre' ? 'clair' : 'sombre';
+    racine.setAttribute('data-theme', suivant);
+    try { localStorage.setItem('theme', suivant); } catch (e) {}
+    libelle();
+  });
+  var media = window.matchMedia('(prefers-color-scheme: dark)');
+  media.addEventListener('change', function (e) {
+    var stocke = null;
+    try { stocke = localStorage.getItem('theme'); } catch (err) {}
+    if (stocke !== 'clair' && stocke !== 'sombre') { racine.setAttribute('data-theme', e.matches ? 'sombre' : 'clair'); libelle(); }
+  });
+  libelle();
+})();
+</script>
+</body></html>
