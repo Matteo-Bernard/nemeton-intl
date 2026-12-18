@@ -7,7 +7,7 @@ Le site regroupe trois sections, accessibles depuis la barre de navigation prés
 | Section | Dossier | Contenu |
 |---|---|---|
 | Brief quotidien | [`briefs/`](briefs/) | Briefs publiés chaque jour |
-| Revue hebdomadaire | [`revues/`](revues/) | Revues de la semaine, au format PDF |
+| Revue hebdomadaire | [`revues/`](revues/) | Revues de la semaine, lisibles en entier sur le site, et leur PDF |
 | Articles | [`articles/`](articles/) | Articles de fond |
 
 ## Structure du dépôt
@@ -23,6 +23,8 @@ Le site regroupe trois sections, accessibles depuis la barre de navigation prés
 ├── revues/
 │   ├── index.html          # Liste des revues
 │   └── AAAA-SS/            # Un dossier par revue (année-semaine)
+│       ├── index.html      # La revue complète (depuis le N°50 ; résumé pour les N°47 à 49)
+│       ├── graphiques/     # Graphiques SVG de la revue
 │       └── Revue_Hebdomadaire_NSS_AAAA-MM-JJ.pdf
 ├── articles/
 │   └── index.html
@@ -34,12 +36,17 @@ Le site est composé uniquement de pages HTML statiques, sans générateur ni d�
 
 ## Publier une nouvelle revue hebdomadaire
 
-Le workflow `publication` du dépôt financial_brief le fait : PDF et page du numéro dans `revues/AAAA-SS/`
-(`index.html` : synthèse, l'essentiel, sommaire, cas d'investissement, bouton vers le PDF) et une ligne **en haut**
-de la liste de l'année dans [`revues/index.html`](revues/index.html) :
+Le workflow `publication` du dépôt financial_brief le fait (`moteur/publier.py`) : dans `revues/AAAA-SS/`, le PDF et
+la page du numéro (`index.html` et `graphiques/`), la revue complète lisible sur le site (depuis le N°50, 18/12/2026),
+générée avec le PDF à partir du même gabarit ; et une ligne **en haut** de la liste de l'année dans
+[`revues/index.html`](revues/index.html) :
 ```html
-<li><a href="2026-50/">Revue Hebdomadaire N°50</a> <span>du 12/12/2026</span></li>
+<li><a href="2026-50/">Revue Hebdomadaire N°50</a> <span>du 12/12/2026</span> · <a href="2026-50/Revue_Hebdomadaire_N50_2026-12-12.pdf">PDF</a></li>
 ```
+L'en-tête (bannière, navigation, mode nuit) et le pied de page de la page du numéro sont repris de `revues/index.html`
+à chaque publication : une modification de la barre de navigation s'applique aux revues publiées ensuite (les pages
+déjà en ligne gardent la leur). La mise en page de la revue vient de `gabarit/web.css` du dépôt financial_brief ; la
+page est plus large que les autres (60rem) et suit le mode nuit.
 Les briefs quotidiens sont publiés de même par le workflow `publication` du dépôt daily_brief.
 
 ## Référencement
