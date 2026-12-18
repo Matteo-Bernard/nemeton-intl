@@ -256,6 +256,8 @@ body { max-width: 60rem; }  /* page de revue plus large que les autres pages du 
   border-radius: var(--rayon); margin-bottom: 1rem; }
 
 /* ---------- Cas d'investissement ---------- */
+/* cas et actualités suivants d'une même section (titre masqué) : même écart qu'entre deux blocs, avant le bandeau */
+.revue .chapitre.cas + .chapitre.cas, .revue .chapitre[id^="actualites-"] { margin-top: 3rem; }
 .revue .cas-bandeau { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 0; color: #FFFFFF; padding: .8rem 1rem;
   border-radius: var(--rayon); font-size: .8rem; font-style: italic; line-height: 1.6; margin-bottom: 1rem; }
 .revue .cas-bandeau strong { font-style: normal; }
