@@ -89,54 +89,119 @@ h3 { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); fon
 </div>
 <nav class="sections" id="nav-principale" aria-label="Sections"><a href="../../">À propos</a><a href="../../briefs/" aria-current="page">Brief quotidien</a><a href="../../revues/">Revue hebdomadaire</a><a href="../../articles/">Articles</a></nav></header>
 <style>
-.brief .rubrique { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; font-weight: 700; color: var(--bleu-survol); margin: 0; }
-.brief h1 { font-size: 2.1rem; line-height: 1.2; margin: .3rem 0 .8rem; }
-.brief .chapo { font-size: 1.2rem; line-height: 1.5; font-weight: 600; text-align: left; margin: 0 0 .8rem; }
-.brief .signature { color: var(--gris); font-size: .9rem; border-bottom: 1px solid var(--bleu-clair); padding-bottom: .8rem; }
-.brief .drapeau { color: #B3261E; font-weight: 700; }
-.brief h2 { font-size: 1.35rem; margin: 1.8rem 0 .5rem; }
-.brief table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.brief th { text-align: right; color: var(--gris); font-weight: 600; font-size: .85rem; padding: .3rem .4rem; }
-.brief td { padding: .45rem .4rem; border-bottom: 1px solid var(--bleu-clair); text-align: right; }
-.brief td:first-child, .brief .agenda td { text-align: left; }
-.brief .agenda td.imp { text-align: right; color: var(--gris); white-space: nowrap; }
-.brief .agenda td.pays { font-weight: 700; width: 3rem; }
-.brief .note, .brief .manque { color: var(--gris); font-size: .85rem; }
+/* =====================================================================
+   PAGE DU BRIEF SUR LE SITE (Mattéo, 18/12/2026) : présentation alignée sur la version web de la revue.
+   Extrait de financial_brief/gabarit/web.css (mêmes sélecteurs, mêmes valeurs) : une correction faite là-bas se
+   reporte ici à la main. Seules les règles qu'emploie le brief sont reprises (couverture, bandeau de tuiles,
+   chapitres, agenda) ; inséré dans la page par moteur/rendre.py (article). S'appuie sur les variables du site
+   (--bleu, --gris, --texte, --fond, --bleu-clair, --rayon, polices) et suit son mode nuit.
+   ===================================================================== */
+
+body { max-width: 60rem; }  /* même largeur que la page de revue */
+
+.revue {
+  --r-titre: #0083C1;    /* titres des sections et sous-sections */
+  color: var(--texte);
+}
+
+/* ---------- Texte ---------- */
+.revue p { line-height: 1.6; text-align: justify; hyphens: auto; margin: 0 0 .9rem; }
+.revue a { font-weight: 600; }
+.revue li { padding: 0; border: 0; }
+.revue h1 { font-family: var(--police-titre); font-weight: 700; text-transform: uppercase; color: var(--r-titre);
+  font-size: 1.45rem; line-height: 1.2; letter-spacing: .02em; margin: 3rem 0 1.2rem; padding-top: 1.4rem;
+  border-top: 2px solid var(--bleu-clair); }
+.revue h2 { font-family: var(--police-titre); font-weight: 700; color: var(--r-titre); font-size: 1.2rem; margin: 1.8rem 0 .6rem; }
+.revue p.chapo { font-weight: 700; font-style: italic; }  /* synthèse */
+.revue .source, .revue .note { text-align: right; font-size: .75rem; font-style: italic; color: var(--gris); margin-top: .3rem; }
+.revue .note { text-align: left; }
+.revue .drapeau { display: inline-block; color: #C0392B; font-weight: 700; font-size: .8rem; border: 1px solid #C0392B;
+  padding: .1rem .5rem; margin-top: .4rem; }
+
+/* ---------- Couverture : en-tête de la page ---------- */
+.revue .cv-haut { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: .8rem 1.5rem;
+  margin-bottom: 1.2rem; }
+.revue .cv-titre { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); font-size: 2.2rem; line-height: 1.15; }
+.revue .cv-droite { display: flex; flex-direction: column; align-items: flex-end; gap: .4rem; }
+.revue .cv-date { color: var(--gris); }
+.revue .cv-bandeau { padding: 1.4rem 1.6rem 1.6rem; border-radius: var(--rayon); color: #FFFFFF;
+  background: linear-gradient(115deg, #003366 0%, #003366 46%, #0A4D85 100%); }
+.revue .cvb-gauche { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.2rem; margin-bottom: 1.2rem; }
+.revue .cvb-numero { font-size: 3rem; font-weight: 700; line-height: 1; }
+.revue .cvb-sous { font-size: 1.3rem; font-weight: 600; color: #7FCCED; }
+.revue .cvb-date { font-size: .9rem; color: #CFE3F2; }
+.revue .cvb-tuiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+.revue .cvb-tuile { border-top: 2px solid #0099DB; background: rgba(255, 255, 255, .07); padding: .7rem .8rem; }
+.revue .t-nom { font-size: .8rem; font-weight: 600; color: #CFE3F2; }
+.revue .t-val { font-size: 1.35rem; font-weight: 700; margin-top: .3rem; font-variant-numeric: tabular-nums; }
+.revue .t-var { font-size: .75rem; margin-top: .2rem; }
+.revue .t-var.hausse { color: #7FE3C4; }
+.revue .t-var.baisse { color: #F5A38E; }
+.revue .cv-bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; margin-top: .6rem; }
+.revue .cv-auteurs { font-size: .85rem; }
+.revue .cv-auteurs .auteur span { color: var(--gris); }
+
+/* ---------- Agenda ---------- */
+.revue .ag-nom { font-size: 1.05rem; font-weight: 600; color: var(--r-titre); border-bottom: 1px solid var(--r-titre); margin-bottom: .2rem; }
+.revue table.ag { width: 100%; border-collapse: collapse; font-size: .8rem; line-height: 1.3; font-variant-numeric: tabular-nums; table-layout: fixed; }
+.revue table.ag td { padding: .2rem .25rem; vertical-align: middle; }
+.revue table.ag td.p { font-weight: 700; }
+.revue table.ag td.id { font-size: .7rem; word-break: break-all; color: var(--gris); }
+.revue table.ag td.vide { font-style: italic; color: var(--gris); }
+.revue table.ag tr.ag-cols th { font-size: .7rem; font-weight: 600; color: var(--r-titre); text-align: left; padding: .1rem .25rem .2rem; }
+.revue table.ag.eco col.c-p { width: 7%; } .revue table.ag.eco col.c-id { width: 20%; } .revue table.ag.eco col.c-i { width: 43%; }
+.revue table.ag.eco col.c-d { width: 15%; } .revue table.ag.eco col.c-n { width: 15%; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+  .revue .cv-titre { font-size: 1.8rem; }
+  .revue .cv-droite { align-items: flex-start; }
+  .revue .cv-bandeau { padding: 1.2rem; }
+  .revue .cvb-numero { font-size: 2.4rem; }
+  .revue .cvb-tuiles { grid-template-columns: repeat(2, 1fr); }
+  .revue p { text-align: left; }
+  .revue table.ag { display: block; overflow-x: auto; table-layout: auto; }
+}
 </style>
-<article class="brief">
-<p class="rubrique">Brief quotidien</p>
-<h1>Le CAC 40 recule pour la cinquième séance, Wall Street rebondit avec les puces</h1>
+<article class="revue"><section class="couverture">
+<div class="cv-haut"><div class="cv-titre">Brief quotidien</div><div class="cv-droite"><div class="cv-date"><time datetime="2026-12-17">Séance du mercredi 16 décembre 2026</time></div></div></div>
+<div class="cv-bandeau"><div class="cvb-gauche"><div class="cvb-numero">N°243</div><div class="cvb-sous">La séance en chiffres</div></div><div class="cvb-tuiles">
+<div class="cvb-tuile"><div class="t-nom">CAC 40</div><div class="t-val">8,012.95</div><div class="t-var baisse">▼ -1.37%</div></div>
+<div class="cvb-tuile"><div class="t-nom">Euro Stoxx 50</div><div class="t-val">5,948.72</div><div class="t-var baisse">▼ -0.99%</div></div>
+<div class="cvb-tuile"><div class="t-nom">S&amp;P 500</div><div class="t-val">6,974.08</div><div class="t-var hausse">▲ +1.17%</div></div>
+<div class="cvb-tuile"><div class="t-nom">Nasdaq 100</div><div class="t-val">26,252.68</div><div class="t-var hausse">▲ +2.04%</div></div>
+<div class="cvb-tuile"><div class="t-nom">EUR/USD</div><div class="t-val">1.0760</div><div class="t-var hausse">▲ +0.16%</div></div>
+<div class="cvb-tuile"><div class="t-nom">Brent ($/b) · au 15/12</div><div class="t-val">83.17</div><div class="t-var baisse">▼ -1.90%</div></div>
+<div class="cvb-tuile"><div class="t-nom">Or ($/once) · au 15/12</div><div class="t-val">3,738.10</div><div class="t-var hausse">▲ +1.31%</div></div>
+<div class="cvb-tuile"><div class="t-nom">OAT 10 ans (%)</div><div class="t-val">4.41</div><div class="t-var hausse">▲ +1 bps</div></div>
+<div class="cvb-tuile"><div class="t-nom">Bund 10 ans (%)</div><div class="t-val">3.17</div><div class="t-var hausse">▲ +0 bps</div></div>
+<div class="cvb-tuile"><div class="t-nom">US 10 ans (%)</div><div class="t-val">4.89</div><div class="t-var hausse">▲ +6 bps</div></div>
+</div></div>
+<div class="cv-bas"><div class="cv-gauche"></div><div class="cv-auteurs"><div class="auteur"><strong>Mattéo Bernard – Analyste</strong><br><span>team@nemeton-intl.fr</span></div></div></div></section>
+<section class="chapitre" id="essentiel"><h1>L'essentiel du jour</h1>
+<h2>Le CAC 40 recule pour la cinquième séance, Wall Street rebondit avec les puces</h2>
 <p class="chapo">Le CAC 40 a cédé 1.37% à 8,012.95 points mercredi, plombé par le luxe et l&#x27;automobile, tandis que le S&amp;P 500 a gagné 1.17% grâce aux semi-conducteurs. La BCE devrait relever ses taux ce jeudi.</p>
-<p class="signature">Nemeton Intl. · Publié le jeudi 17 décembre 2026 à 7h00</p>
-<h2>L'essentiel</h2>
-<p><strong>Actions.</strong> À Paris, Stellantis a chuté de 8.99% et Kering de 6.23%, le luxe européen touchant un plus bas de quatre ans ; STMicroelectronics a gagné 6.23% après un engagement pluriannuel avec AWS. À New York, le Nasdaq 100 a pris 2.04%, porté par Micron, qui a signé un accord de 8.5 milliards de dollars avec Apple, et par AMD. Cette nuit, le Nikkei et le Kospi progressaient d&#x27;environ 2%.</p>
-<p><strong>Taux.</strong> Le rendement américain à 10 ans a pris 5.6 pb à 4.90%, les investisseurs anticipant des hausses de taux de la Fed en 2027 ; l&#x27;outil FedWatch donne 82.7% de probabilité à un relèvement de 25 pb en janvier. En Europe, le Bund est resté stable à 3.17% et l&#x27;OAT a gagné 1 pb à 4.41%.</p>
-<p><strong>Macro.</strong> L&#x27;indice PMI composite flash de la zone euro est tombé à 51.3 en décembre, contre 51.9 en novembre, au plus bas depuis juin, avec un ralentissement marqué en France. Aux États-Unis, les ventes au détail ont stagné en novembre et la production industrielle a reculé de 0.1%.</p>
-<p><strong>Banques centrales.</strong> La BCE annonce sa décision ce jeudi : le marché anticipe largement une hausse de 25 pb, et Nomura attend un taux de dépôt porté à 2.75%. La Banque d&#x27;Angleterre se prononce le même jour, la Banque du Japon vendredi.</p>
-<p><strong>Matières premières.</strong> Le Brent a rebondi de plus de 2.5% mercredi, au-dessus de 85 dollars le baril, soutenu par une baisse surprise des stocks américains de brut et par des attaques contre des pétroliers dans le Golfe.</p>
-<h2>Les chiffres de la séance du mercredi 16 décembre 2026</h2>
-<table class="chiffres"><thead><tr><th></th><th>Clôture</th><th>Variation</th></tr></thead><tbody>
-<tr><td>CAC 40</td><td>8,012.95</td><td style="color:#B3261E">-1.37%</td></tr>
-<tr><td>Euro Stoxx 50</td><td>5,948.72</td><td style="color:#B3261E">-0.99%</td></tr>
-<tr><td>S&amp;P 500</td><td>6,974.08</td><td style="color:#1B7F4B">+1.17%</td></tr>
-<tr><td>Nasdaq 100</td><td>26,252.68</td><td style="color:#1B7F4B">+2.04%</td></tr>
-<tr><td>EUR/USD</td><td>1.0760</td><td style="color:#1B7F4B">+0.16%</td></tr>
-<tr><td>Brent ($/b) <span class="note">au 15/12</span></td><td>83.17</td><td style="color:#B3261E">-1.90%</td></tr>
-<tr><td>Or ($/once) <span class="note">au 15/12</span></td><td>3,738.10</td><td style="color:#1B7F4B">+1.31%</td></tr>
-<tr><td>OAT 10 ans (%)</td><td>4.41</td><td style="color:#1B7F4B">+1 bps</td></tr>
-<tr><td>Bund 10 ans (%)</td><td>3.17</td><td>+0 bps</td></tr>
-<tr><td>US 10 ans (%)</td><td>4.89</td><td style="color:#1B7F4B">+6 bps</td></tr>
-</tbody></table>
-<h2>Agenda du jour</h2>
-<table class="agenda"><tbody>
-<tr><td class="pays">EU</td><td>Décision de taux de la BCE <span class="note">(déc. 2026)</span></td><td class="imp">10/10</td></tr>
-<tr><td class="pays">GB</td><td>Décision de taux de la Banque d&#x27;Angleterre <span class="note">(déc. 2026)</span></td><td class="imp">10/10</td></tr>
-<tr><td class="pays">EU</td><td>Inflation (IPCH), chiffre définitif <span class="note">(nov. 2026)</span></td><td class="imp">9/10</td></tr>
-<tr><td class="pays">US</td><td>Mises en chantier <span class="note">(nov. 2026)</span></td><td class="imp">8/10</td></tr>
-<tr><td class="pays">US</td><td>Recession Indicators Series <span class="note">(déc. 2026)</span></td><td class="imp">7/10</td></tr>
-<tr><td class="pays">US</td><td>Estimation du PIB en temps réel (Fed d&#x27;Atlanta) <span class="note">(T4 26)</span></td><td class="imp">7/10</td></tr>
-</tbody></table>
-</article>
+<h2>Actions</h2>
+<p>À Paris, Stellantis a chuté de 8.99% et Kering de 6.23%, le luxe européen touchant un plus bas de quatre ans ; STMicroelectronics a gagné 6.23% après un engagement pluriannuel avec AWS. À New York, le Nasdaq 100 a pris 2.04%, porté par Micron, qui a signé un accord de 8.5 milliards de dollars avec Apple, et par AMD. Cette nuit, le Nikkei et le Kospi progressaient d&#x27;environ 2%.</p>
+<h2>Taux</h2>
+<p>Le rendement américain à 10 ans a pris 5.6 pb à 4.90%, les investisseurs anticipant des hausses de taux de la Fed en 2027 ; l&#x27;outil FedWatch donne 82.7% de probabilité à un relèvement de 25 pb en janvier. En Europe, le Bund est resté stable à 3.17% et l&#x27;OAT a gagné 1 pb à 4.41%.</p>
+<h2>Macro</h2>
+<p>L&#x27;indice PMI composite flash de la zone euro est tombé à 51.3 en décembre, contre 51.9 en novembre, au plus bas depuis juin, avec un ralentissement marqué en France. Aux États-Unis, les ventes au détail ont stagné en novembre et la production industrielle a reculé de 0.1%.</p>
+<h2>Banques centrales</h2>
+<p>La BCE annonce sa décision ce jeudi : le marché anticipe largement une hausse de 25 pb, et Nomura attend un taux de dépôt porté à 2.75%. La Banque d&#x27;Angleterre se prononce le même jour, la Banque du Japon vendredi.</p>
+<h2>Matières premières</h2>
+<p>Le Brent a rebondi de plus de 2.5% mercredi, au-dessus de 85 dollars le baril, soutenu par une baisse surprise des stocks américains de brut et par des attaques contre des pétroliers dans le Golfe.</p>
+</section><section class="chapitre" id="agenda"><h1>Agenda du jour</h1>
+<div class="ag-nom">Jeudi 17 décembre 2026</div><table class="ag eco"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-d"><col class="c-n"></colgroup><tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Indicateur</th><th class="d">Période</th><th class="n">Importance</th></tr>
+<tr><td class="p">EU</td><td class="id">BCE</td><td class="i">Décision de taux de la BCE</td><td class="d">déc. 2026</td><td class="n">10/10</td></tr>
+<tr><td class="p">GB</td><td class="id">BOE</td><td class="i">Décision de taux de la Banque d&#x27;Angleterre</td><td class="d">déc. 2026</td><td class="n">10/10</td></tr>
+<tr><td class="p">EU</td><td class="id">prc_hicp_manr</td><td class="i">Inflation (IPCH), chiffre définitif</td><td class="d">nov. 2026</td><td class="n">9/10</td></tr>
+<tr><td class="p">US</td><td class="id">HOUST</td><td class="i">Mises en chantier</td><td class="d">nov. 2026</td><td class="n">8/10</td></tr>
+<tr><td class="p">US</td><td class="id">USREC</td><td class="i">Recession Indicators Series</td><td class="d">déc. 2026</td><td class="n">7/10</td></tr>
+<tr><td class="p">US</td><td class="id">GDPNOW</td><td class="i">Estimation du PIB en temps réel (Fed d&#x27;Atlanta)</td><td class="d">T4 26</td><td class="n">7/10</td></tr>
+</table>
+<div class="source">Source : FRED (US), Eurostat (EU), Insee (FR), Banque de France, Webstat (FR), banques centrales, calendriers officiels ; importance : popularité FRED de la série américaine (ou équivalente)</div>
+</section></article>
 <hr class="divider">
 <footer class="site-footer">
 <p class="footer-liens"><a href="../../confidentialite/">Politique de confidentialité</a> | <a href="../../mentions-legales/">Mentions légales</a> | <a href="../../plan-du-site/">Plan du site</a></p>
