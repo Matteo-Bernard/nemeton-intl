@@ -131,7 +131,7 @@ body { max-width: 60rem; }  /* page de revue plus large que les autres pages du 
 .revue p { line-height: 1.6; text-align: justify; hyphens: auto; margin: 0 0 .9rem; }
 .revue a { font-weight: 600; }
 .revue sup { font-size: 65%; vertical-align: super; line-height: 0; }
-.revue a.lien { color: inherit; text-decoration: underline; text-decoration-color: #0083C1; }
+.revue a.lien { color: #0083C1; text-decoration: underline; }
 .revue sup.appel { color: var(--r-titre); }
 .revue li { padding: 0; border: 0; }
 .revue h1 { font-family: var(--police-titre); font-weight: 700; text-transform: uppercase; color: var(--r-titre);
@@ -489,16 +489,16 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 12.0 % · Ra
       </div>
     </div>
     <h2>Anticipations de taux de la Fed</h2>
-    <div class="tt1 fw-entete">Fourchette actuelle : -<br>Prochaine réunion du FOMC : 27 janvier 2027</div>
+    <div class="tt1 fw-entete">Fourchette actuelle : 4.00 – 4.25 %<br>Prochaine réunion du FOMC : 27 janvier 2027</div>
     <div class="deux">
       <div class="col">
-        <table class="bande"><tr><td class="g">Taux cible</td><td class="d">18/12/2026</td></tr></table><p>Probabilités non disponibles.</p>        <div class="source">Source : contrats Fed Funds 30 jours (Yahoo Finance) et FRED ; calcul selon la méthode CME FedWatch</div>      </div>
+        <table class="bande"><tr><td class="g">Taux cible</td><td class="d">18/12/2026</td></tr></table><img class="graph" src="graphiques/fedwatch.svg" alt="">        <div class="source">Source : contrats Fed Funds 30 jours (Yahoo Finance) et FRED ; calcul selon la méthode CME FedWatch</div>      </div>
       <div class="col">
         <table class="bande"><tr><td class="g">Historique des anticipations</td><td class="d">18/12/2026</td></tr></table><img class="graph" src="graphiques/fedwatch_historique.svg" alt="">        <div class="source">Source : contrats Fed Funds 30 jours (Yahoo Finance) et FRED ; calcul selon la méthode CME FedWatch</div>      </div>
     </div>
   <div class="tt2 fw-titre">Taux cible par réunion</div>  <table class="data fw">
-    <thead><tr><th class="g">Réunion</th></tr></thead>
-    <tbody><tr><td class="g b">-</td><td>données indisponibles</td></tr>    </tbody>
+    <thead><tr><th class="g">Réunion</th><th>3.75 – 4.00</th><th>4.00 – 4.25</th><th>4.25 – 4.50</th><th>4.50 – 4.75</th><th>4.75 – 5.00</th><th>5.00 – 5.25</th><th>5.25 – 5.50</th></tr></thead>
+    <tbody>      <tr><td class="g b">27/01/2027</td><td class="">0.00%</td><td class="p2">15.04%</td><td class="p1">84.96%</td><td class="">0.00%</td><td class="">0.00%</td><td class="">0.00%</td><td class="">0.00%</td></tr>      <tr><td class="g b">17/03/2027</td><td class="">0.00%</td><td class="p2">4.07%</td><td class="p2">33.96%</td><td class="p1">61.97%</td><td class="">0.00%</td><td class="">0.00%</td><td class="">0.00%</td></tr>      <tr><td class="g b">28/04/2027</td><td class="">0.00%</td><td class="">2.76%</td><td class="p2">24.35%</td><td class="p1">52.97%</td><td class="p2">19.92%</td><td class="">0.00%</td><td class="">0.00%</td></tr>      <tr><td class="g b">09/06/2027</td><td class="">0.00%</td><td class="">1.81%</td><td class="p2">16.95%</td><td class="p1">43.16%</td><td class="p2">31.25%</td><td class="">6.83%</td><td class="">0.00%</td></tr>      <tr><td class="g b">28/07/2027</td><td class="">0.00%</td><td class="">1.69%</td><td class="p2">15.94%</td><td class="p1">41.42%</td><td class="p2">32.04%</td><td class="">8.45%</td><td class="">0.45%</td></tr>      <tr><td class="g b">15/09/2027</td><td class="">0.00%</td><td class="">1.69%</td><td class="p2">15.94%</td><td class="p1">41.42%</td><td class="p2">32.04%</td><td class="">8.45%</td><td class="">0.45%</td></tr>      <tr><td class="g b">17/11/2027</td><td class="">0.42%</td><td class="">5.21%</td><td class="p2">22.24%</td><td class="p1">39.10%</td><td class="p2">26.21%</td><td class="">6.48%</td><td class="">0.34%</td></tr>    </tbody>
   </table>
   <div class="source">Source : contrats Fed Funds 30 jours (Yahoo Finance) et FRED ; calcul selon la méthode CME FedWatch</div>  </section>
 </section><section class="chapitre" id="marches"><div class="notes-bas"></div>  <h1>Cours et valorisation des marchés</h1>  <div class="deux haut">
