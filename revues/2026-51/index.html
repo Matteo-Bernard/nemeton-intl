@@ -261,25 +261,25 @@ body { max-width: 60rem; }  /* page de revue plus large que les autres pages du 
 /* cas et actualités suivants d'une même section (titre masqué) : même écart qu'entre deux blocs, avant le bandeau */
 .revue .chapitre.cas + .chapitre.cas, .revue .chapitre[id^="actualites-"] { margin-top: 3rem; }
 /* grille fixe : mêmes colonnes d'un bandeau à l'autre, régime toujours à droite, seul le nombre de lignes du nom varie (Mattéo, 19/12/2026) */
-.revue .cas-bandeau { display: grid; grid-template-columns: minmax(0, 1fr) 10.25rem 14rem 8.75rem 8.2rem 6.75rem; align-items: center; gap: .6rem 0; color: #FFFFFF; padding: .8rem .8rem;
+.revue .cas-bandeau { display: grid; grid-template-columns: minmax(0, 1fr) 10.25rem 14rem 8.2rem 8rem; align-items: stretch; gap: .6rem 0; color: #FFFFFF; padding: .8rem .8rem;
   border-radius: var(--rayon); font-size: .7rem; font-style: italic; line-height: 1.6; margin-bottom: 1rem; }
 .revue .cas-bandeau strong { font-style: normal; }
-.revue .cas-bandeau .cb { padding: 0 .65rem; white-space: nowrap; }  /* largeurs = ligne la plus longue possible (secteur GICS le plus long) */
+.revue .cas-bandeau .cb { padding: 0 .65rem; white-space: nowrap; display: flex; flex-direction: column; justify-content: center; }  /* séparateurs de toute la hauteur */  /* largeurs = ligne la plus longue possible (secteur GICS le plus long) */
 .revue .cas-bandeau .c0 { padding-left: 0; white-space: normal; overflow-wrap: anywhere; font-size: 1.1rem; font-style: normal; font-weight: 700; line-height: 1.15; }
-.revue .cas-bandeau .badge { justify-self: end; padding-right: 0; }
-.revue .cas-bandeau .c1, .revue .cas-bandeau .c2, .revue .cas-bandeau .c3, .revue .cas-bandeau .c4 { border-left: 1px solid rgba(255, 255, 255, .55); }
-.revue .cas-bandeau .badge span { display: inline-block; background: #FFFFFF; border-radius: var(--rayon); padding: .5rem .9rem;
+.revue .cas-bandeau .badge { align-items: flex-end; padding-right: 0; }
+.revue .cas-bandeau .c1, .revue .cas-bandeau .c2, .revue .cas-bandeau .c4 { border-left: 1px solid rgba(255, 255, 255, .55); }
+.revue .cas-bandeau .badge span { display: inline-block; background: #FFFFFF; border-radius: var(--rayon); padding: .5rem 0; width: 7.25rem; text-align: center;  /* même taille pour tous les régimes */
   font-style: normal; font-weight: 700; font-size: .95rem; white-space: nowrap; }
 @media (max-width: 960px) {  /* bandeau trop étroit pour 5 colonnes : nom à gauche et régime à droite, puis 2 colonnes */
   .revue .cas-bandeau .cb { white-space: normal; }
   .revue .cas-bandeau { grid-template-columns: 1fr 1fr; }
   .revue .cas-bandeau .c0 { grid-column: 1; grid-row: 1; }
-  .revue .cas-bandeau .badge { grid-column: 2; grid-row: 1; justify-self: end; }
-  .revue .cas-bandeau .c1, .revue .cas-bandeau .c3 { border-left: 0; padding-left: 0; }
+  .revue .cas-bandeau .badge { grid-column: 2; grid-row: 1; }
+  .revue .cas-bandeau .c1, .revue .cas-bandeau .c4 { border-left: 0; padding-left: 0; }
 }
 @media (max-width: 600px) {  /* téléphone : nom et régime en tête, puis une colonne par bloc */
   .revue .cas-bandeau { grid-template-columns: 1fr auto; }
-  .revue .cas-bandeau .c1, .revue .cas-bandeau .c2, .revue .cas-bandeau .c3, .revue .cas-bandeau .c4 { grid-column: 1 / -1; border-left: 0; padding-left: 0; }
+  .revue .cas-bandeau .c1, .revue .cas-bandeau .c2, .revue .cas-bandeau .c4 { grid-column: 1 / -1; border-left: 0; padding-left: 0; }
 }
 /* couleurs du PDF (style.css) : opinion, puis régime GPS */
 .revue .cas-bandeau.op-positive { background: #2FD2A2; } .revue .cas-bandeau.op-positive .badge span { color: #2FD2A2; }
@@ -351,7 +351,7 @@ body { max-width: 60rem; }  /* page de revue plus large que les autres pages du 
     <div class="cv-titre">Revue Hebdomadaire</div>
     <div class="cv-droite">
       <div class="cv-mention"><strong>Revue hebdomadaire</strong> · <strong>Nemeton Intl.</strong></div>
-      <div class="cv-date"><time datetime="2026-12-19">19 Décembre 2026</time></div><a class="cv-pdf" href="Revue_Hebdomadaire_N51_2026-12-19.pdf?v=8f88af3c">Télécharger le PDF</a></div>
+      <div class="cv-date"><time datetime="2026-12-19">19 Décembre 2026</time></div><a class="cv-pdf" href="Revue_Hebdomadaire_N51_2026-12-19.pdf?v=2392325a">Télécharger le PDF</a></div>
   </div>
   <div class="cv-filet"></div>  <div class="cv-bandeau">
     <div class="cvb-gauche">
@@ -416,10 +416,10 @@ body { max-width: 60rem; }  /* page de revue plus large que les autres pages du 
 Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 12.0 % · Raphaël Glucksmann 11.5 % · Édouard Philippe 10.0 %.</p>
   <div class="deux sondages"><div class="col">
     <table class="bande"><tr><td class="g">Dernier sondage</td><td class="centre">Odoxa</td><td class="d">08/12/2026</td></tr></table>
-    <img class="graph" src="graphiques/sondages_barres.svg?v=8f88af3c" alt=""></div>
+    <img class="graph" src="graphiques/sondages_barres.svg?v=2392325a" alt=""></div>
     <div class="col">
     <table class="bande"><tr><td class="g">Historique des sondages</td><td class="centre">Médiane 45J</td><td class="d">11/12/2026</td></tr></table>
-    <img class="graph" src="graphiques/sondages_tendance.svg?v=8f88af3c" alt=""></div></div>
+    <img class="graph" src="graphiques/sondages_tendance.svg?v=2392325a" alt=""></div></div>
   <div class="leg-focus"><span><i style="background:#003366"></i>M. Le Pen</span><span><i style="background:#0099DB"></i>J.-L. Mélenchon</span><span><i style="background:#7FA9CF"></i>D. Lisnard</span><span><i style="background:#2C3F4F"></i>R. Glucksmann</span><span><i style="background:#A9CFE8"></i>É. Philippe</span><span><i style="background:#CACFD3"></i>Autres</span></div>
   <div class="source">Source : J&#39;le savais (notices de la Commission des sondages) et Swipe Your President (médiane), via data.gouv.fr. Dernière vague : Odoxa pour Public Sénat, la presse régionale et Le Nouvel Obs, publiée le 08/12/2026, terrain du 02/12/2026 au 03/12/2026, 1202 inscrits, notice n° 10419.</div></section><section class="chapitre" id="gps"><div class="notes-bas"></div>
   <h1>Signal GPS – valeurs extrêmes</h1>
@@ -474,29 +474,29 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 12.0 % · Ra
   <div class="deux">
     <div class="col">
       <table class="bande"><tr><td class="g">Brent (baril)</td><td class="mil">USD</td><td class="val">90.02</td><td class="d">18/12/2026</td></tr></table>
-      <img class="graph" src="graphiques/petrole.svg?v=8f88af3c" alt=""><div class="source">Source : Yahoo Finance (BZ=F), clôture quotidienne</div>    </div>
+      <img class="graph" src="graphiques/petrole.svg?v=2392325a" alt=""><div class="source">Source : Yahoo Finance (BZ=F), clôture quotidienne</div>    </div>
     <div class="col">
       <table class="bande"><tr><td class="g">EUR / USD</td><td class="mil"></td><td class="val">1.07</td><td class="d">18/12/2026</td></tr></table>
-      <img class="graph" src="graphiques/change.svg?v=8f88af3c" alt=""><div class="source">Source : Yahoo Finance (EURUSD=X), clôture quotidienne</div>    </div>
+      <img class="graph" src="graphiques/change.svg?v=2392325a" alt=""><div class="source">Source : Yahoo Finance (EURUSD=X), clôture quotidienne</div>    </div>
   </div>    <div class="deux">
       <div class="col">
-        <table class="bande"><tr><td class="g">Or (Once)</td><td class="mil">USD</td><td class="val">3,677.90</td><td class="d">18/12/2026</td></tr></table>        <img class="graph" src="graphiques/or.svg?v=8f88af3c" alt="">
+        <table class="bande"><tr><td class="g">Or (Once)</td><td class="mil">USD</td><td class="val">3,677.90</td><td class="d">18/12/2026</td></tr></table>        <img class="graph" src="graphiques/or.svg?v=2392325a" alt="">
         <div class="source">Source : Yahoo Finance (contrat à terme GC=F, clôtures quotidiennes) ; USD l'once</div>
       </div>
       <div class="col">        <table class="bande"><tr><td class="g">Taux directeurs</td><td class="centre">BCE 2.65 % · FED 4.14 %</td><td class="d">18/12/2026</td></tr></table>
-        <img class="graph" src="graphiques/differentiel.svg?v=8f88af3c" alt=""><div class="source">Source : FRED (DFEDTARU, ECBMRRFR)</div>      </div>
+        <img class="graph" src="graphiques/differentiel.svg?v=2392325a" alt=""><div class="source">Source : FRED (DFEDTARU, ECBMRRFR)</div>      </div>
     </div>  <section class="macro-suite">
-    <h1>Environnement macro-économique</h1>    <h2>Taux obligataires</h2>  <div class="deux">    <div class="col">      <table class="bande"><tr><td class="g">Courbe de taux français (OAT)</td><td class="d">18/12/2026</td></tr></table>      <img class="graph" src="graphiques/courbe_fr.svg?v=8f88af3c" alt="">
-      <div class="source">Source : Banque de France (taux de l&#39;échéance constante) ; taux en %, maturités en années</div>    </div>    <div class="col">      <table class="bande"><tr><td class="g">Courbe de taux américains (TBOND)</td><td class="d">18/12/2026</td></tr></table>      <img class="graph" src="graphiques/courbe_us.svg?v=8f88af3c" alt="">
+    <h1>Environnement macro-économique</h1>    <h2>Taux obligataires</h2>  <div class="deux">    <div class="col">      <table class="bande"><tr><td class="g">Courbe de taux français (OAT)</td><td class="d">18/12/2026</td></tr></table>      <img class="graph" src="graphiques/courbe_fr.svg?v=2392325a" alt="">
+      <div class="source">Source : Banque de France (taux de l&#39;échéance constante) ; taux en %, maturités en années</div>    </div>    <div class="col">      <table class="bande"><tr><td class="g">Courbe de taux américains (TBOND)</td><td class="d">18/12/2026</td></tr></table>      <img class="graph" src="graphiques/courbe_us.svg?v=2392325a" alt="">
       <div class="source">Source : FRED (Trésor américain, taux à échéance constante) ; taux en %, maturités en années</div>    </div>  </div>
     <div class="deux">
       <div class="col">
         <table class="bande"><tr><td class="g">Spread 10Y</td><td class="centre serre">FR 126.60 · ES 47.00 · IT 107.70 · PT 33.00</td><td class="d">18/12/2026</td></tr></table>
-        <img class="graph" src="graphiques/spread.svg?v=8f88af3c" alt="">
+        <img class="graph" src="graphiques/spread.svg?v=2392325a" alt="">
         <div class="source">Source : Banque de France, Bundesbank, Banco de España, Banque d'Italie, Banco de Portugal (rendements 10 ans) ; points de base ; Espagne : dernière valeur du 16/12/2026 ; Italie : dernière valeur du 30/11/2026 ; Portugal : dernière valeur du 11/12/2026</div>
       </div>
       <div class="col">        <table class="bande"><tr><td class="g">Taux 10Y</td><td class="centre">FR 4.52 · DE 3.25 · US 4.99</td><td class="d">18/12/2026</td></tr></table>
-        <img class="graph" src="graphiques/taux10.svg?v=8f88af3c" alt="">
+        <img class="graph" src="graphiques/taux10.svg?v=2392325a" alt="">
         <div class="source">Source : Banque de France (TEC 10 ans), Bundesbank (Bund 10 ans), FRED (DGS10) ; taux en %</div>
       </div>
     </div>
@@ -504,9 +504,9 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 12.0 % · Ra
     <div class="tt1 fw-entete">Fourchette actuelle : 4.00 – 4.25 %<br>Prochaine réunion du FOMC : 27 janvier 2027</div>
     <div class="deux">
       <div class="col">
-        <table class="bande"><tr><td class="g">Taux cible</td><td class="d">18/12/2026</td></tr></table><img class="graph" src="graphiques/fedwatch.svg?v=8f88af3c" alt="">        <div class="source">Source : contrats Fed Funds 30 jours (Yahoo Finance) et FRED ; calcul selon la méthode CME FedWatch</div>      </div>
+        <table class="bande"><tr><td class="g">Taux cible</td><td class="d">18/12/2026</td></tr></table><img class="graph" src="graphiques/fedwatch.svg?v=2392325a" alt="">        <div class="source">Source : contrats Fed Funds 30 jours (Yahoo Finance) et FRED ; calcul selon la méthode CME FedWatch</div>      </div>
       <div class="col">
-        <table class="bande"><tr><td class="g">Historique des anticipations</td><td class="d">18/12/2026</td></tr></table><img class="graph" src="graphiques/fedwatch_historique.svg?v=8f88af3c" alt="">        <div class="source">Source : contrats Fed Funds 30 jours (Yahoo Finance) et FRED ; calcul selon la méthode CME FedWatch</div>      </div>
+        <table class="bande"><tr><td class="g">Historique des anticipations</td><td class="d">18/12/2026</td></tr></table><img class="graph" src="graphiques/fedwatch_historique.svg?v=2392325a" alt="">        <div class="source">Source : contrats Fed Funds 30 jours (Yahoo Finance) et FRED ; calcul selon la méthode CME FedWatch</div>      </div>
     </div>
   <div class="tt2 fw-titre">Taux cible par réunion</div>  <table class="data fw">
     <thead><tr><th class="g">Réunion</th><th>3.75 – 4.00</th><th>4.00 – 4.25</th><th>4.25 – 4.50</th><th>4.50 – 4.75</th><th>4.75 – 5.00</th><th>5.00 – 5.25</th><th>5.25 – 5.50</th></tr></thead>
@@ -516,16 +516,16 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 12.0 % · Ra
 </section><section class="chapitre" id="marches"><div class="notes-bas"></div>  <h1>Cours et valorisation des marchés</h1>  <div class="deux haut">
     <div class="col">
       <h2>Europe</h2>      <table class="bande"><tr><td class="g">CAC 40</td><td class="d">8,154.3 points le 18/12/2026</td></tr></table>
-      <img class="graph" src="graphiques/indice_0.svg?v=8f88af3c" alt=""><div class="source">Source : Yahoo Finance (clôtures quotidiennes au 18/12/2026)</div>      <table class="bande"><tr><td class="g">EUROSTOXX 50</td><td class="d">6,120.6 points le 18/12/2026</td></tr></table>
-      <img class="graph" src="graphiques/indice_1.svg?v=8f88af3c" alt=""><div class="source">Source : Yahoo Finance (clôtures quotidiennes au 18/12/2026)</div>      <div class="tt2 espace">Variations sectorielles du STOXX Europe 600</div>
+      <img class="graph" src="graphiques/indice_0.svg?v=2392325a" alt=""><div class="source">Source : Yahoo Finance (clôtures quotidiennes au 18/12/2026)</div>      <table class="bande"><tr><td class="g">EUROSTOXX 50</td><td class="d">6,120.6 points le 18/12/2026</td></tr></table>
+      <img class="graph" src="graphiques/indice_1.svg?v=2392325a" alt=""><div class="source">Source : Yahoo Finance (clôtures quotidiennes au 18/12/2026)</div>      <div class="tt2 espace">Variations sectorielles du STOXX Europe 600</div>
       <table class="grand secteurs">
         <thead><tr><th class="g">Variation (%)</th><th>7D</th><th>1M</th><th>YTD</th><th>LTM</th></tr></thead>
         <tbody><tr class=""><td class="g">Technologie</td><td>5.1</td><td>2.6</td><td>17.1</td><td>18.5</td></tr><tr class=""><td class="g">Télécommunications</td><td>4.7</td><td>6.3</td><td>13.6</td><td>15.6</td></tr><tr class=""><td class="g">Énergie</td><td>2.5</td><td>-0.8</td><td>33.1</td><td>36.1</td></tr><tr class=""><td class="g">Immobilier</td><td>0.3</td><td>2.4</td><td>0.1</td><td>1.8</td></tr><tr class="ref"><td class="g">STOXX EUROPE 600</td><td>0.0</td><td>-0.1</td><td>8.7</td><td>10.0</td></tr><tr class=""><td class="g">Services aux collectivités</td><td>0.0</td><td>2.1</td><td>18.4</td><td>20.6</td></tr><tr class=""><td class="g">Matériaux de base</td><td>-1.2</td><td>-0.7</td><td>12.3</td><td>15.0</td></tr><tr class=""><td class="g">Finance</td><td>-1.4</td><td>-4.5</td><td>5.0</td><td>6.6</td></tr><tr class=""><td class="g">Santé</td><td>-1.6</td><td>1.2</td><td>11.4</td><td>13.5</td></tr><tr class=""><td class="g">Industrie</td><td>-1.9</td><td>0.6</td><td>3.9</td><td>4.7</td></tr><tr class=""><td class="g">Consommation de base</td><td>-2.1</td><td>-0.6</td><td>9.9</td><td>8.9</td></tr><tr class=""><td class="g">Consommation discrétionnaire</td><td>-2.8</td><td>-2.2</td><td>-9.8</td><td>-9.9</td></tr></tbody>
       </table><div class="source">Source : STOXX (indices de prix officiels des industries ICB, stoxx.com)</div>    </div>
     <div class="col">
       <h2>États-Unis</h2>      <table class="bande"><tr><td class="g">DOW 30</td><td class="d">49,574.6 points le 18/12/2026</td></tr></table>
-      <img class="graph" src="graphiques/indice_2.svg?v=8f88af3c" alt=""><div class="source">Source : Yahoo Finance (clôtures quotidiennes au 18/12/2026)</div>      <table class="bande"><tr><td class="g">NASDAQ 100</td><td class="d">27,826.8 points le 18/12/2026</td></tr></table>
-      <img class="graph" src="graphiques/indice_3.svg?v=8f88af3c" alt=""><div class="source">Source : Yahoo Finance (clôtures quotidiennes au 18/12/2026)</div>      <div class="tt2 espace">Variations sectorielles du S&amp;P 500</div>
+      <img class="graph" src="graphiques/indice_2.svg?v=2392325a" alt=""><div class="source">Source : Yahoo Finance (clôtures quotidiennes au 18/12/2026)</div>      <table class="bande"><tr><td class="g">NASDAQ 100</td><td class="d">27,826.8 points le 18/12/2026</td></tr></table>
+      <img class="graph" src="graphiques/indice_3.svg?v=2392325a" alt=""><div class="source">Source : Yahoo Finance (clôtures quotidiennes au 18/12/2026)</div>      <div class="tt2 espace">Variations sectorielles du S&amp;P 500</div>
       <table class="grand secteurs">
         <thead><tr><th class="g">Variation (%)</th><th>7D</th><th>1M</th><th>YTD</th><th>LTM</th></tr></thead>
         <tbody><tr class=""><td class="g">Technologies de l&#39;information</td><td>7.8</td><td>2.7</td><td>16.9</td><td>18.9</td></tr><tr class="ref"><td class="g">S&amp;P 500</td><td>3.1</td><td>-0.4</td><td>6.7</td><td>7.5</td></tr><tr class=""><td class="g">Services aux collectivités</td><td>2.8</td><td>-1.3</td><td>0.7</td><td>-0.5</td></tr><tr class=""><td class="g">Services de communication</td><td>2.7</td><td>8.0</td><td>-3.2</td><td>-2.1</td></tr><tr class=""><td class="g">Énergie</td><td>2.1</td><td>-2.0</td><td>34.3</td><td>36.1</td></tr><tr class=""><td class="g">Consommation discrétionnaire</td><td>2.1</td><td>-1.3</td><td>-1.5</td><td>-3.8</td></tr><tr class=""><td class="g">Immobilier</td><td>1.7</td><td>1.6</td><td>9.8</td><td>9.4</td></tr><tr class=""><td class="g">Industrie</td><td>1.5</td><td>0.8</td><td>7.0</td><td>7.4</td></tr><tr class=""><td class="g">Finance</td><td>1.1</td><td>-2.7</td><td>0.3</td><td>0.7</td></tr><tr class=""><td class="g">Consommation de base</td><td>-0.2</td><td>-2.2</td><td>14.8</td><td>12.6</td></tr><tr class=""><td class="g">Santé</td><td>-0.8</td><td>-1.7</td><td>15.0</td><td>15.7</td></tr><tr class=""><td class="g">Matériaux</td><td>-1.8</td><td>-3.0</td><td>8.0</td><td>8.4</td></tr></tbody>
@@ -556,7 +556,7 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 12.0 % · Ra
         <tbody><tr><td class="g b">Secteur</td><td>+5.1</td><td>+2.6</td><td>+17.1</td><td>+18.5</td></tr><tr><td class="g b">STOXX Europe 600</td><td>+0.0</td><td>-0.1</td><td>+8.7</td><td>+10.0</td></tr><tr><td class="g b">Performance relative</td><td>+5.1</td><td>+2.7</td><td>+8.4</td><td>+8.6</td></tr></tbody>
       </table>    </div>
     <div class="col">
-      <img class="graph" src="graphiques/secteur_0.svg?v=8f88af3c" alt=""><div class="source">Source : STOXX (indices de prix officiels des industries ICB, stoxx.com)</div>    </div>
+      <img class="graph" src="graphiques/secteur_0.svg?v=2392325a" alt=""><div class="source">Source : STOXX (indices de prix officiels des industries ICB, stoxx.com)</div>    </div>
   </div>  <h3 class="accroche">Technologie : les puces relancent le secteur</h3>
   <p class="corps"><strong>La technologie signe la plus forte hausse sectorielle de la semaine en Europe.</strong> Du 11/12 au 18/12, l'indice STOXX Europe 600 Technologie gagne 5.1%, quand le STOXX Europe 600 est stable ; sur un mois, il progresse de 2.6% et, depuis le 31/12, de 17.1%, soit 8.4 points de plus que le STOXX Europe 600 (+8.7%). Le mouvement vient des semi-conducteurs : <a class="lien" href="https://www.ideal-investisseur.fr/actions-b/laction-stmicroelectronics-signe-une-3e-seance-de-hausse-16-en-sept-jours/32079.html" title="Source : Idéal Investisseur" target="_blank" rel="noopener">STMicroelectronics a gagné 6.2% le 16/12 et 7.9% le 17/12</a>, après <a class="lien" href="https://www.boursorama.com/bourse/actualites/stmicroelectronics-bondit-en-bourse-apres-un-nouvel-accord-avec-le-cloud-d-amazon-3e844df8a04f4e3f0d774eb6b95e98ea" title="Source : AFP" target="_blank" rel="noopener">un engagement pluriannuel de plusieurs milliards de dollars d&#x27;Amazon Web Services</a> dans ses lasers pour centres de données et le rachat des capacités laser d'Almae. <strong>La poursuite du rebond dépendra de la confiance des investisseurs dans les dépenses d'infrastructure liées à l'intelligence artificielle.</strong></p><p class="corps">Capgemini est notre valeur préférée du secteur. Le titre gagne 2.4% sur la semaine, à 127.9 EUR, et 7.3% sur un mois, mais reste en baisse de 10.1% depuis le 31/12. Au troisième trimestre, <a class="lien" href="https://www.capgemini.com/news/press-releases/q3-2026-momentum-drives-upgrade-in-capgeminis-2026-outlook/" title="Source : Capgemini" target="_blank" rel="noopener">son chiffre d&#x27;affaires a atteint 6,073.0 M EUR</a>, en hausse de 11.7% à taux de change constants grâce aux acquisitions de WNS et de Cloud4C, et ses prises de commandes 5,401.0 M EUR. <strong>Le groupe a relevé son objectif de croissance 2026 à 9.0%-9.5% à taux de change constants</strong>, en maintenant une marge opérationnelle de 13.6% à 13.8% et un flux de trésorerie disponible organique de 1.8 à 1.9 Mds EUR. Le principal risque reste le ralentissement attendu au quatrième trimestre (+3.0% à +4.0%). <strong>Notre modèle GPS le classe en régime Accélération, avec un GRADE de 74.9.</strong></p><p class="corps">Dassault Systèmes gagne 4.0% sur la semaine, à 23.4 EUR. Au troisième trimestre, <a class="lien" href="https://www.3ds.com/newsroom/press-releases/dassault-systemes-strong-q3-performance-improved-fy26-objectives-and-step-change-life-sciences" title="Source : Dassault Systèmes" target="_blank" rel="noopener">son chiffre d&#x27;affaires a progressé de 5.0% à taux de change constants</a>, à 1.6 Mds EUR, porté par les logiciels 3DEXPERIENCE (+25.0%) et le cloud (+14.0%). <strong>Le groupe a relevé ses objectifs 2026 : un chiffre d'affaires de 6.4 à 6.5 Mds EUR et une marge opérationnelle de 32.5% à 32.7%</strong>, après avoir finalisé l'acquisition d'ArisGlobal dans les sciences de la vie. Le titre reste en baisse de 1.7% depuis le 31/12, mais sa tendance s'améliore : <strong>le modèle GPS le place en régime Accélération, avec un GRADE de 64.4.</strong></p><p class="corps">SAP est stable sur la semaine (+0.1%), à 183.3 EUR au 17/12, et recule de 5.5% sur un mois. Au troisième trimestre, son chiffre d'affaires a progressé de 13.0%, à 10,270.0 M EUR, <a class="lien" href="https://www.sec.gov/Archives/edgar/data/0001000184/000110465926118617/tm2628113d1_ex99-1.htm" title="Source : SEC" target="_blank" rel="noopener">dont 6,668.0 M EUR dans le cloud</a> (+26.0%), et son carnet de commandes cloud de 28.0%, à 24,144.0 M EUR. Le groupe vise le haut de sa fourchette de 25.8 à 26.2 Mds EUR de chiffre d'affaires cloud en 2026. Malgré ces résultats, le titre perd 12.0% depuis le 31/12 : <strong>le modèle GPS le place en régime Pause, avec un GRADE de 52.4.</strong></p>
 </section><section class="chapitre cas" id="cas"><div class="notes-bas"></div>
@@ -567,12 +567,7 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 12.0 % · Ra
       <div>Secteur <strong>Santé</strong></div>
       <div>Pays <strong>France</strong></div>
       <div>Capitalisation <strong>15.8 Mds EUR</strong></div>
-    </div>
-    <div class="cb c3">
-      <div>Régime GPS <strong>Accélération</strong></div>
-      <div>Grade GPS <strong>86.7</strong></div>
-    </div>
-    <div class="cb c4">
+    </div>    <div class="cb c4">
       <div>Bloomberg <strong>ERF FP</strong></div><div>Yahoo Finance <strong>ERF.PA</strong></div>      <div>ISIN <strong>FR0014000MR3</strong></div>
     </div>
     <div class="cb badge"><span>Accélération</span></div>  </div>  <div class="cas-chiffres">
@@ -583,7 +578,7 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 12.0 % · Ra
     </table>
     </div>
     <div class="cas-graph">
-      <img class="graph" src="graphiques/cas_0.svg?v=8f88af3c" alt="">
+      <img class="graph" src="graphiques/cas_0.svg?v=2392325a" alt="">
     </div>
   </div><div class="bloc-note"><div class="source">Source : Yahoo Finance, cours et capitalisation au 18/12/2026 : comptes publiés, consensus des analystes (CA, BPA), objectif de cours = moyenne de 14 analystes</div><div class="source">Avertissement : REX, RNpg, dividende, ROE, P/Actif net estimés calculés par l&#39;émetteur sur le consensus, faute de consensus publié</div>  </div>  <p class="cas-desc">Eurofins Scientific est un réseau mondial de laboratoires d'analyses organisé en quatre activités : 1) Life (alimentation, environnement), 42.0% du chiffre d'affaires des neuf premiers mois de 2026 ; 2) BioPharma, 28.0% ; 3) Diagnostics cliniques, 20.0% ; 4) Produits de consommation et technologie, 10.0%. Sur neuf mois, son chiffre d'affaires atteint 5.6 Mds EUR (+3.7%, +3.0% en organique), dont 52.0% en Europe.</p>
   <h3 class="accroche">« Le laboratoire qui accélère »</h3>
@@ -599,12 +594,7 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 12.0 % · Ra
       <div>Secteur <strong>Services de communication</strong></div>
       <div>Pays <strong>États-Unis</strong></div>
       <div>Capitalisation <strong>39.3 Mds USD</strong></div>
-    </div>
-    <div class="cb c3">
-      <div>Régime GPS <strong>Baisse</strong></div>
-      <div>Grade GPS <strong>32.5</strong></div>
-    </div>
-    <div class="cb c4">
+    </div>    <div class="cb c4">
       <div>Bloomberg <strong>TTWO US</strong></div><div>Yahoo Finance <strong>TTWO</strong></div>      <div>ISIN <strong>US8740541094</strong></div>
     </div>
     <div class="cb badge"><span>Baisse</span></div>  </div>  <div class="cas-chiffres">
@@ -615,7 +605,7 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 12.0 % · Ra
     </table>
     </div>
     <div class="cas-graph">
-      <img class="graph" src="graphiques/cas_1.svg?v=8f88af3c" alt="">
+      <img class="graph" src="graphiques/cas_1.svg?v=2392325a" alt="">
     </div>
   </div><div class="bloc-note"><div class="source">Source : Yahoo Finance, cours et capitalisation au 18/12/2026 : comptes publiés, consensus des analystes (CA, BPA), objectif de cours = moyenne de 28 analystes</div><div class="source">Avertissement : REX, RNpg, ROE, P/Actif net estimés calculés par l&#39;émetteur sur le consensus, faute de consensus publié</div>  </div>  <p class="cas-desc">Take-Two Interactive est un éditeur de jeux vidéo organisé autour de trois labels : Rockstar Games (Grand Theft Auto, Red Dead Redemption), 2K (NBA 2K, Borderlands) et Zynga (jeux mobiles). Sur l'exercice clos le 31/03/2026, son chiffre d'affaires atteint 6,656.4 M USD (+18.2%), dont 97.0% par des canaux numériques et 39.0% sur consoles.</p>
   <h3 class="accroche">« GTA VI, et après ? »</h3>
@@ -631,12 +621,7 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 12.0 % · Ra
       <div>Secteur <strong>Finance</strong></div>
       <div>Pays <strong>États-Unis</strong></div>
       <div>Capitalisation <strong>807.9 Mds USD</strong></div>
-    </div>
-    <div class="cb c3">
-      <div>Régime GPS <strong>Baisse</strong></div>
-      <div>Grade GPS <strong>4.9</strong></div>
-    </div>
-    <div class="cb c4">
+    </div>    <div class="cb c4">
       <div>Bloomberg <strong>JPM US</strong></div><div>Yahoo Finance <strong>JPM</strong></div>      <div>ISIN <strong>US46625H1005</strong></div>
     </div>
     <div class="cb badge"><span>Baisse</span></div>  </div>  <div class="cas-chiffres">
@@ -647,7 +632,7 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 12.0 % · Ra
     </table>
     </div>
     <div class="cas-graph">
-      <img class="graph" src="graphiques/cas_2.svg?v=8f88af3c" alt="">
+      <img class="graph" src="graphiques/cas_2.svg?v=2392325a" alt="">
     </div>
   </div><div class="bloc-note"><div class="source">Source : Yahoo Finance, cours et capitalisation au 18/12/2026 : comptes publiés, consensus des analystes (CA, BPA), objectif de cours = moyenne de 24 analystes ; Financial Modeling Prep, consensus des analystes (REX, RNpg estimés)</div><div class="source">Avertissement : dividende, ROE, P/Actif net estimés calculés par l&#39;émetteur sur le consensus, faute de consensus publié</div>  </div>  <p class="cas-desc">JPMorgan Chase est la première banque américaine, organisée en trois métiers : 1) banque de détail et des particuliers (Consumer &amp; Community Banking) ; 2) banque d'investissement et des entreprises (Commercial &amp; Investment Bank) ; 3) gestion d'actifs et de fortune. En 2025, ses revenus atteignent 182.4 Mds USD (+2.8%) et son résultat net 57.0 Mds USD.</p>
   <h3 class="accroche">« Le prix de l&#39;investissement »</h3>
