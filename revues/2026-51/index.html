@@ -307,6 +307,7 @@ body { max-width: 60rem; }  /* page de revue plus large que les autres pages du 
 .revue .ag-semaine { font-size: 1.2rem; font-weight: 700; color: var(--r-accent); margin: 0 0 1rem; }
 .revue .ag-tetes, .revue .ag-jour { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; margin-bottom: .9rem; }
 .revue .ag-col { min-width: 0; }
+.revue .ag-nom .soc { visibility: hidden; }
 .revue .ag-nom { font-size: 1.05rem; font-weight: 600; color: var(--r-titre); border-bottom: 1px solid var(--r-titre); margin-bottom: .2rem; }
 .revue table.ag { font-size: .8rem; table-layout: fixed; }
 .revue table.ag td { padding: .2rem .25rem; vertical-align: middle; }
@@ -333,10 +334,16 @@ body { max-width: 60rem; }  /* page de revue plus large que les autres pages du 
   .revue .cvb-numero { font-size: 2.4rem; }
   .revue .cvb-tuiles { grid-template-columns: repeat(2, 1fr); }
   .revue table.toc tbody { grid-template-columns: 1fr; }
-  .revue .deux, .revue .cas-chiffres, .revue .cas-recap, .revue .ag-jour { grid-template-columns: 1fr; }
-  .revue .ag-tetes { display: none; }
-  .revue .ag-jour .ag-col + .ag-col .ag-nom { display: none; }
-  .revue .ag-jour .ag-col + .ag-col { margin-top: .6rem; }
+  .revue .deux, .revue .cas-chiffres, .revue .cas-recap { grid-template-columns: 1fr; }
+  /* agenda : tout l'agenda économique, puis tout l'agenda des sociétés (Mattéo, 20/12/2026) */
+  .revue #agenda { display: flex; flex-direction: column; }
+  .revue .ag-tetes, .revue .ag-jour { display: contents; }
+  .revue .ag-tetes .tt2:first-child, .revue .ag-jour .ag-col:first-child { order: 1; }
+  .revue .ag-tetes .tt2 + .tt2, .revue .ag-jour .ag-col + .ag-col { order: 2; }
+  .revue .ag-tetes .tt2 + .tt2 { margin-top: 1.6rem; }
+  .revue .ag-col { margin-bottom: .9rem; }
+  .revue .ag-nom .soc { visibility: visible; }
+  .revue #agenda > .source { order: 3; }
   .revue table.data, .revue table.grand, .revue table.ag { display: block; overflow-x: auto; table-layout: auto; }
   .revue table.grand td, .revue table.data td { white-space: nowrap; }
   .revue table.grand td.g, .revue table.grand th.g { position: sticky; left: 0; z-index: 1; }  /* nom de la valeur toujours visible */
@@ -705,7 +712,7 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 12.0 % · Ra
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Indicateur</th><th class="d">Période</th><th class="n">Importance</th></tr><tr><td class="p">FR</td><td class="id">ANT_INF</td><td class="i">Anticipations d&#39;inflation</td><td class="d">T4 25</td><td class="n">7/10</td></tr><tr><td class="p">US</td><td class="id">CFNAI</td><td class="i">Activité nationale (Fed de Chicago)</td><td class="d">nov. 2026</td><td class="n">6/10</td></tr><tr><td class="p">US</td><td class="id">SNDR</td><td class="i">National Rates and Rate Caps - Monthly Update</td><td class="d">déc. 2026</td><td class="n">6/10</td></tr></table>
     </div>
     <div class="ag-col">
-      <div class="ag-nom">&nbsp;</div>
+      <div class="ag-nom"><span class="soc">Lundi</span></div>
       <table class="ag soc"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-e"><col class="c-d"></colgroup>
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Société</th><th class="e">Événement</th><th class="d">Détail</th></tr><tr><td class="vide" colspan="5">Aucun événement majeur</td></tr></table>
     </div>
@@ -716,7 +723,7 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 12.0 % · Ra
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Indicateur</th><th class="d">Période</th><th class="n">Importance</th></tr><tr><td class="p">US</td><td class="id">M2SL</td><td class="i">Masse monétaire (M2)</td><td class="d">nov. 2026</td><td class="n">9/10</td></tr></table>
     </div>
     <div class="ag-col">
-      <div class="ag-nom">&nbsp;</div>
+      <div class="ag-nom"><span class="soc">Mardi</span></div>
       <table class="ag soc"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-e"><col class="c-d"></colgroup>
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Société</th><th class="e">Événement</th><th class="d">Détail</th></tr><tr><td class="vide" colspan="5">Aucun événement majeur</td></tr></table>
     </div>
@@ -727,7 +734,7 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 12.0 % · Ra
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Indicateur</th><th class="d">Période</th><th class="n">Importance</th></tr><tr><td class="p">US</td><td class="id">GDPC1</td><td class="i">PIB</td><td class="d">T3 26</td><td class="n">9/10</td></tr><tr><td class="p">FR</td><td class="id">SIT_MEN_BDF</td><td class="i">Situation monétaire de la Banque de France</td><td class="d">nov. 2026</td><td class="n">9/10</td></tr><tr><td class="p">US</td><td class="id">MSPUS</td><td class="i">Ventes de logements neufs</td><td class="d">T3 26</td><td class="n">8/10</td></tr><tr><td class="p">US</td><td class="id">PCEPI</td><td class="i">Revenus et dépenses (PCE)</td><td class="d">nov. 2026</td><td class="n">8/10</td></tr></table>
     </div>
     <div class="ag-col">
-      <div class="ag-nom">&nbsp;</div>
+      <div class="ag-nom"><span class="soc">Mercredi</span></div>
       <table class="ag soc"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-e"><col class="c-d"></colgroup>
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Société</th><th class="e">Événement</th><th class="d">Détail</th></tr><tr><td class="vide" colspan="5">Aucun événement majeur</td></tr></table>
     </div>
@@ -738,7 +745,7 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 12.0 % · Ra
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Indicateur</th><th class="d">Période</th><th class="n">Importance</th></tr><tr><td class="vide" colspan="5">Aucune publication majeure</td></tr></table>
     </div>
     <div class="ag-col">
-      <div class="ag-nom">&nbsp;</div>
+      <div class="ag-nom"><span class="soc">Jeudi</span></div>
       <table class="ag soc"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-e"><col class="c-d"></colgroup>
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Société</th><th class="e">Événement</th><th class="d">Détail</th></tr><tr><td class="vide" colspan="5">Aucun événement majeur</td></tr></table>
     </div>
@@ -749,7 +756,7 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 12.0 % · Ra
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Indicateur</th><th class="d">Période</th><th class="n">Importance</th></tr><tr><td class="vide" colspan="5">Aucune publication majeure</td></tr></table>
     </div>
     <div class="ag-col">
-      <div class="ag-nom">&nbsp;</div>
+      <div class="ag-nom"><span class="soc">Vendredi</span></div>
       <table class="ag soc"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-e"><col class="c-d"></colgroup>
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Société</th><th class="e">Événement</th><th class="d">Détail</th></tr><tr><td class="vide" colspan="5">Aucun événement majeur</td></tr></table>
     </div>

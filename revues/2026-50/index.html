@@ -293,6 +293,7 @@ body { max-width: 60rem; }  /* page de revue plus large que les autres pages du 
 .revue .ag-semaine { font-size: 1.2rem; font-weight: 700; color: var(--r-accent); margin: 0 0 1rem; }
 .revue .ag-tetes, .revue .ag-jour { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; margin-bottom: .9rem; }
 .revue .ag-col { min-width: 0; }
+.revue .ag-nom .soc { visibility: hidden; }
 .revue .ag-nom { font-size: 1.05rem; font-weight: 600; color: var(--r-titre); border-bottom: 1px solid var(--r-titre); margin-bottom: .2rem; }
 .revue table.ag { font-size: .8rem; table-layout: fixed; }
 .revue table.ag td { padding: .2rem .25rem; vertical-align: middle; }
@@ -319,10 +320,16 @@ body { max-width: 60rem; }  /* page de revue plus large que les autres pages du 
   .revue .cvb-numero { font-size: 2.4rem; }
   .revue .cvb-tuiles { grid-template-columns: repeat(2, 1fr); }
   .revue table.toc tbody { grid-template-columns: 1fr; }
-  .revue .deux, .revue .cas-chiffres, .revue .cas-recap, .revue .ag-jour { grid-template-columns: 1fr; }
-  .revue .ag-tetes { display: none; }
-  .revue .ag-jour .ag-col + .ag-col .ag-nom { display: none; }
-  .revue .ag-jour .ag-col + .ag-col { margin-top: .6rem; }
+  .revue .deux, .revue .cas-chiffres, .revue .cas-recap { grid-template-columns: 1fr; }
+  /* agenda : tout l'agenda économique, puis tout l'agenda des sociétés (Mattéo, 20/12/2026) */
+  .revue #agenda { display: flex; flex-direction: column; }
+  .revue .ag-tetes, .revue .ag-jour { display: contents; }
+  .revue .ag-tetes .tt2:first-child, .revue .ag-jour .ag-col:first-child { order: 1; }
+  .revue .ag-tetes .tt2 + .tt2, .revue .ag-jour .ag-col + .ag-col { order: 2; }
+  .revue .ag-tetes .tt2 + .tt2 { margin-top: 1.6rem; }
+  .revue .ag-col { margin-bottom: .9rem; }
+  .revue .ag-nom .soc { visibility: visible; }
+  .revue #agenda > .source { order: 3; }
   .revue table.data, .revue table.grand, .revue table.ag { display: block; overflow-x: auto; table-layout: auto; }
   .revue table.grand td, .revue table.data td { white-space: nowrap; }
   .revue table.grand td.g, .revue table.grand th.g { position: sticky; left: 0; z-index: 1; }  /* nom de la valeur toujours visible */
@@ -715,7 +722,7 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 11.5 % · Ra
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Indicateur</th><th class="d">Période</th><th class="n">Importance</th></tr><tr><td class="vide" colspan="5">Aucune publication majeure</td></tr></table>
     </div>
     <div class="ag-col">
-      <div class="ag-nom">&nbsp;</div>
+      <div class="ag-nom"><span class="soc">Lundi</span></div>
       <table class="ag soc"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-e"><col class="c-d"></colgroup>
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Société</th><th class="e">Événement</th><th class="d">Détail</th></tr><tr><td class="p">US</td><td class="id">META</td><td class="i">Meta Platforms</td><td class="e">Dividende</td><td class="d">0.53 USD</td></tr><tr><td class="p">FR</td><td class="id">STMPA</td><td class="i">STMicroelectronics</td><td class="e">Dividende</td><td class="d">0.09 USD</td></tr><tr><td class="p">US</td><td class="id">ORCL</td><td class="i">Oracle Corp.</td><td class="e">Résultats</td><td class="d">T3 26 (clos nov.)</td></tr><tr><td class="p">US</td><td class="id">REG</td><td class="i">Regency Centers Corp.</td><td class="e">Dividende</td><td class="d">0.80 USD</td></tr><tr><td class="p">FR</td><td class="id">ARG</td><td class="i">Argan</td><td class="e">Dividende</td><td class="d">11.00 EUR</td></tr></table>
     </div>
@@ -726,7 +733,7 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 11.5 % · Ra
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Indicateur</th><th class="d">Période</th><th class="n">Importance</th></tr><tr><td class="p">EU</td><td class="id">sts_inpr_m</td><td class="i">Production industrielle</td><td class="d">oct. 2026</td><td class="n">8/10</td></tr><tr><td class="p">US</td><td class="id">PPIACO</td><td class="i">Prix à la production (PPI)</td><td class="d">nov. 2026</td><td class="n">8/10</td></tr><tr><td class="p">FR</td><td class="id">CRE_FIN_ENT</td><td class="i">Financement des entreprises</td><td class="d">oct. 2026</td><td class="n">6/10</td></tr><tr><td class="p">FR</td><td class="id">ICT-2020</td><td class="i">Coût du travail (ICT)</td><td class="d">T3 26</td><td class="n">5/10</td></tr><tr><td class="p">US</td><td class="id">FORTREASPOS41408</td><td class="i">Flux de capitaux étrangers (TIC)</td><td class="d">oct. 2026</td><td class="n">4/10</td></tr><tr><td class="p">US</td><td class="id">GACDISA066MSFRBNY</td><td class="i">Indice manufacturier Empire State (Fed de New York)</td><td class="d">déc. 2026</td><td class="n">3/10</td></tr></table>
     </div>
     <div class="ag-col">
-      <div class="ag-nom">&nbsp;</div>
+      <div class="ag-nom"><span class="soc">Mardi</span></div>
       <table class="ag soc"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-e"><col class="c-d"></colgroup>
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Société</th><th class="e">Événement</th><th class="d">Détail</th></tr><tr><td class="p">US</td><td class="id">GILD</td><td class="i">Gilead Sciences</td><td class="e">Dividende</td><td class="d">0.82 USD</td></tr><tr><td class="p">US</td><td class="id">NDSN</td><td class="i">Nordson Corp.</td><td class="e">Résultats</td><td class="d">T3 26 (clos oct.)</td></tr><tr><td class="p">US</td><td class="id">VRSK</td><td class="i">Verisk Analytics Inc.</td><td class="e">Dividende</td><td class="d">0.50 USD</td></tr></table>
     </div>
@@ -737,7 +744,7 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 11.5 % · Ra
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Indicateur</th><th class="d">Période</th><th class="n">Importance</th></tr><tr><td class="p">EU</td><td class="id">jvs_q_nace2</td><td class="i">Emplois vacants</td><td class="d">T3 26</td><td class="n">8/10</td></tr><tr><td class="p">US</td><td class="id">INDPRO</td><td class="i">Production industrielle</td><td class="d">nov. 2026</td><td class="n">8/10</td></tr><tr><td class="p">EU</td><td class="id">ext_st_eu27_2020sitc</td><td class="i">Balance commerciale</td><td class="d">oct. 2026</td><td class="n">7/10</td></tr><tr><td class="p">US</td><td class="id">RSAFS</td><td class="i">Ventes au détail</td><td class="d">nov. 2026</td><td class="n">7/10</td></tr><tr><td class="p">US</td><td class="id">GDPNOW</td><td class="i">Estimation du PIB en temps réel (Fed d&#39;Atlanta)</td><td class="d">T4 26</td><td class="n">7/10</td></tr></table>
     </div>
     <div class="ag-col">
-      <div class="ag-nom">&nbsp;</div>
+      <div class="ag-nom"><span class="soc">Mercredi</span></div>
       <table class="ag soc"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-e"><col class="c-d"></colgroup>
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Société</th><th class="e">Événement</th><th class="d">Détail</th></tr><tr><td class="p">US</td><td class="id">JBL</td><td class="i">Jabil Inc.</td><td class="e">Résultats</td><td class="d">T3 26 (clos nov.)</td></tr><tr><td class="p">US</td><td class="id">LEN</td><td class="i">Lennar Corp A</td><td class="e">Résultats</td><td class="d">T3 26 (clos nov.)</td></tr><tr><td class="p">US</td><td class="id">TROW</td><td class="i">T Rowe Price Group Inc.</td><td class="e">Dividende</td><td class="d">1.30 USD</td></tr></table>
     </div>
@@ -748,7 +755,7 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 11.5 % · Ra
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Indicateur</th><th class="d">Période</th><th class="n">Importance</th></tr><tr><td class="p">EU</td><td class="id">BCE</td><td class="i">Décision de taux de la BCE</td><td class="d">déc. 2026</td><td class="n">10/10</td></tr><tr><td class="p">GB</td><td class="id">BOE</td><td class="i">Décision de taux de la Banque d&#39;Angleterre</td><td class="d">déc. 2026</td><td class="n">10/10</td></tr><tr><td class="p">EU</td><td class="id">prc_hicp_manr</td><td class="i">Inflation (IPCH), chiffre définitif</td><td class="d">nov. 2026</td><td class="n">9/10</td></tr><tr><td class="p">US</td><td class="id">HOUST</td><td class="i">Mises en chantier</td><td class="d">nov. 2026</td><td class="n">8/10</td></tr><tr><td class="p">FR</td><td class="id">IPPMP</td><td class="i">Prix des matières premières importées</td><td class="d">nov. 2026</td><td class="n">5/10</td></tr><tr><td class="p">EU</td><td class="id">lc_lci_r2_q</td><td class="i">Coût de la main-d&#39;œuvre</td><td class="d">T3 26</td><td class="n">5/10</td></tr></table>
     </div>
     <div class="ag-col">
-      <div class="ag-nom">&nbsp;</div>
+      <div class="ag-nom"><span class="soc">Jeudi</span></div>
       <table class="ag soc"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-e"><col class="c-d"></colgroup>
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Société</th><th class="e">Événement</th><th class="d">Détail</th></tr><tr><td class="p">US</td><td class="id">MU</td><td class="i">Micron Technology</td><td class="e">Résultats</td><td class="d">T3 26 (clos nov.)</td></tr><tr><td class="p">US</td><td class="id">CTAS</td><td class="i">Cintas</td><td class="e">Résultats</td><td class="d">T3 26 (clos nov.)</td></tr><tr><td class="p">US</td><td class="id">NKE</td><td class="i">Nike</td><td class="e">Résultats</td><td class="d">T3 26 (clos nov.)</td></tr></table>
     </div>
@@ -759,7 +766,7 @@ Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.0 % · David Lisnard 11.5 % · Ra
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Indicateur</th><th class="d">Période</th><th class="n">Importance</th></tr><tr><td class="p">JP</td><td class="id">BOJ</td><td class="i">Décision de taux de la Banque du Japon</td><td class="d">déc. 2026</td><td class="n">10/10</td></tr><tr><td class="p">FR</td><td class="id">IPPI-2021</td><td class="i">Prix de production de l&#39;industrie</td><td class="d">nov. 2026</td><td class="n">8/10</td></tr><tr><td class="p">US</td><td class="id">UMCSENT</td><td class="i">Confiance des consommateurs (Université du Michigan)</td><td class="d">déc. 2026</td><td class="n">8/10</td></tr><tr><td class="p">FR</td><td class="id">DETTE-TRIM-APU-2020</td><td class="i">Dette publique (Maastricht)</td><td class="d">T3 26</td><td class="n">8/10</td></tr><tr><td class="p">FR</td><td class="id">VOV-2021-COMMERCE</td><td class="i">Ventes dans le commerce</td><td class="d">oct. 2026</td><td class="n">7/10</td></tr><tr><td class="p">EU</td><td class="id">sts_copr_m</td><td class="i">Production dans la construction</td><td class="d">oct. 2026</td><td class="n">6/10</td></tr></table>
     </div>
     <div class="ag-col">
-      <div class="ag-nom">&nbsp;</div>
+      <div class="ag-nom"><span class="soc">Vendredi</span></div>
       <table class="ag soc"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-e"><col class="c-d"></colgroup>
         <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Société</th><th class="e">Événement</th><th class="d">Détail</th></tr><tr><td class="p">US</td><td class="id">PCAR</td><td class="i">PACCAR</td><td class="e">Dividende</td><td class="d">1.80 USD</td></tr><tr><td class="p">US</td><td class="id">DRI</td><td class="i">Darden Restaurants Inc.</td><td class="e">Résultats</td><td class="d">T3 26 (clos nov.)</td></tr><tr><td class="p">US</td><td class="id">HBAN</td><td class="i">Huntington Bancshares Inc.</td><td class="e">Dividende</td><td class="d">0.15 USD</td></tr></table>
     </div>
