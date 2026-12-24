@@ -8,7 +8,7 @@ Le site regroupe trois sections, accessibles depuis la barre de navigation prés
 |---|---|---|
 | Brief quotidien | [`briefs/`](briefs/) | Briefs publiés chaque jour |
 | Revue hebdomadaire | [`revues/`](revues/) | Revues de la semaine, lisibles en entier sur le site, et leur PDF |
-| Articles | [`articles/`](articles/) | Articles de fond |
+| Articles | [`articles/`](articles/) | Articles de fond, dont les valorisations de sociétés (page, rapport PDF et classeur Excel) |
 
 ## Structure du dépôt
 
@@ -27,7 +27,14 @@ Le site regroupe trois sections, accessibles depuis la barre de navigation prés
 │       ├── graphiques/     # Graphiques SVG de la revue
 │       └── Revue_Hebdomadaire_NSS_AAAA-MM-JJ.pdf
 ├── articles/
-│   └── index.html
+│   ├── index.html          # Liste des articles
+│   └── valorisation-<société>-AAAA-MM-JJ/   # Un dossier par valorisation (date d'évaluation)
+│       ├── index.html      # Résumé de l'étude
+│       ├── Valorisation_<Société>_AAAA-MM-JJ.pdf
+│       └── Valorisation_<Société>_AAAA-MM-JJ.xlsx
+├── outils/                 # Scripts du site (non proposés aux moteurs de recherche)
+│   ├── publier_valorisation.py
+│   └── referencement.py
 └── confidentialite/
     └── index.html      # Politique de confidentialité (lien dans le pied de page)
 ```
@@ -48,6 +55,39 @@ L'en-tête (bannière, navigation, mode nuit) et le pied de page de la page du n
 déjà en ligne gardent la leur). La mise en page de la revue vient de `gabarit/web.css` du dépôt financial_brief ; la
 page est plus large que les autres (60rem) et suit le mode nuit.
 Les briefs quotidiens sont publiés de même par le workflow `publication` du dépôt daily_brief.
+
+## Publier une valorisation
+
+Une valorisation est un article : une page de résumé, le rapport PDF et le classeur Excel. Le dossier de la valorisation
+contient `rapport.json`, `Valorisation_<Société>_<date>.pdf` et le `.xlsx` du même nom, produits par le gabarit du dépôt
+financial_valorisation. À la racine de ce dépôt :
+
+```
+pip install pypdf
+python outils/publier_valorisation.py <dossier> --controle                # contrôle les fichiers, n'écrit rien
+python outils/publier_valorisation.py <dossier> --apercu <copie du site>  # montre la page, même s'il reste des fautes
+python outils/publier_valorisation.py <dossier>                           # écrit la page, copie les fichiers, met la liste à jour
+```
+
+**Ce dépôt est public : un fichier poussé, même sur une branche ou dans une pull request, est déjà diffusé, et il reste dans
+l'historique après suppression.** Ne pousser une valorisation qu'après relecture et accord de son auteur ; l'aperçu se
+regarde en local.
+
+Le contrôle refuse la publication dans ces cas ; la correction se fait dans la valorisation, pas sur le site :
+
+| Contrôle | Refusé |
+|---|---|
+| Mentions | « avant toute diffusion », chemins de fichiers (`tests/…`, `sources/…`), « scripts du projet », « kit du projet », texte à compléter |
+| Métadonnées | PDF sans titre, sans auteur ou sans le nom de la société ; classeur sans titre |
+| Classeur | feuille masquée, commentaire de cellule, liaison externe |
+| Données de marché | feuille de plus de 300 dates quotidiennes : les conditions de Yahoo interdisent de redistribuer ses cours (`--series-autorisees` pour passer outre, sur décision de l'auteur) |
+| Concordance | nombre de la page absent du PDF |
+| Taille | fichier de plus de 25 Mo |
+
+La page reprend de `rapport.json` les clés `fiche.paragraphes`, `fiche.contexte` et `couverture.listes`, aux conventions de nombres
+de la Revue. Relancer la commande après une correction remplace la page, les fichiers et la ligne de la liste, sans doublon ;
+donner alors `--publie "AAAA-MM-JJ HH:MM"` pour garder la date de première publication. L'adresse des fichiers porte un code
+(`?v=…`) qui change avec leur contenu, pour qu'un navigateur ne montre pas une ancienne version.
 
 ## Référencement
 
