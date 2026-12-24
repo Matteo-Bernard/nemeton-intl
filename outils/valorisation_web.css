@@ -1,0 +1,59 @@
+/* Compléments à la mise en page web de la Revue (feuille reprise de la dernière revue publiée) pour ce qui n'existe que dans une
+   valorisation. Mêmes variables, mêmes corps, même mode nuit. */
+.revue .cvb-societe { font-size: 3rem; font-weight: 700; line-height: 1; }
+.revue .t-var { color: #CFE3F2; }
+.revue .cv-auteurs .publie { color: var(--gris); margin-top: .3rem; }
+.revue .sommaire .cadre { margin-top: 1rem; font-size: .85rem; }
+.revue .sommaire .cadre h2 { font-size: 1rem; margin: 0 0 .4rem; }
+.revue .sommaire .cadre p { margin: 0 0 .5rem; line-height: 1.5; }
+.revue p.chapo { font-weight: 400; font-style: normal; }  /* premier paragraphe de la lecture : description de la page, sans mise en valeur */
+.revue h3.sous { font-size: 1rem; font-weight: 700; color: var(--r-accent); margin: 1.2rem 0 .5rem; }
+.revue .bloc { margin: 0 0 1.4rem; }
+.revue .bloc-note .source { text-align: right; }
+.revue p.empreinte { text-align: left; overflow-wrap: anywhere; }
+.revue ul.carres.liste { margin: 0 0 1rem; }
+.revue ul.tirets.chiffres { margin-top: .6rem; }
+.revue ul.tirets.chiffres li { text-align: left; }
+.revue .numeros { margin: 0 0 1rem; line-height: 1.6; }
+.revue .numeros .item { position: relative; padding-left: 1.6rem; margin-bottom: .5rem; }
+.revue .numeros .n { position: absolute; left: 0; color: var(--r-titre); font-weight: 700; }
+.revue pre.code { font-size: .8rem; line-height: 1.4; background: var(--r-cellule2); border-left: 3px solid var(--r-titre); padding: .8rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Bandeau de la fiche : bleu marine, sans opinion */
+.revue .cas-bandeau.valo { background: var(--r-fonce); grid-template-columns: minmax(0, 1fr) 11.5rem 13.5rem 11rem 6rem; }
+.revue .cas-bandeau.valo .badge span { color: #003366; width: 5rem; }
+@media (max-width: 960px) { .revue .cas-bandeau.valo { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .revue .cas-bandeau.valo { grid-template-columns: 1fr auto; } }
+
+/* Tableaux */
+.revue .titre-tableau { font-size: 1rem; font-weight: 600; margin: 0 0 .5rem; text-align: left; }
+.revue table.data td.t, .revue table.data th.t { text-align: left; }
+.revue table.data td.n { white-space: nowrap; }
+.revue table.data tbody tr:nth-child(even):not(.stat) td { background: var(--r-cellule2); }
+.revue table.data tbody tr.stat td, .revue table.data tbody tr.stat td a.lien { background: var(--r-fonce); color: #FFFFFF; font-weight: 700; }
+.revue table.data a.lien, .revue .source a.lien { font-weight: 400; }
+.revue table.data.fw tbody tr td, .revue table.data.fw tbody tr:nth-child(even):not(.stat) td { background: var(--fond); }
+.revue table.data.fw tbody tr td.p1, .revue table.data.fw tbody tr:nth-child(even):not(.stat) td.p1 { background: var(--r-p1); color: #FFFFFF; font-weight: 700; }
+.revue table.data.fw tbody tr td.p2, .revue table.data.fw tbody tr:nth-child(even):not(.stat) td.p2 { background: var(--r-p2); color: #FFFFFF; font-weight: 700; }
+.revue table.data.fw tbody td.t { font-weight: 700; }
+.revue table.contexte { margin-top: 1rem; table-layout: fixed; }
+.revue table.contexte th:nth-child(1) { width: 17%; }
+.revue table.contexte th:nth-child(3) { width: 34%; }
+.revue table.contexte td strong { color: var(--r-accent); }
+.revue .legende-grille { text-align: center; font-size: .8rem; margin: .5rem 0 0; }
+.revue .legende-grille .item { display: inline-block; margin: 0 .6rem; }
+.revue .legende-grille .pastille { display: inline-block; width: 1.2rem; height: .5rem; margin-right: .3rem; vertical-align: middle; }
+.revue .legende-grille .p1 { background: var(--r-p1); }
+.revue .legende-grille .p2 { background: var(--r-p2); }
+
+/* Téléphone : un tableau de texte garde des lignes lisibles et défile dans son cadre */
+@media (max-width: 800px) {
+  .revue table.data.texte td, .revue table.data.texte th { white-space: normal; min-width: 8rem; }
+  .revue table.data.texte td.t:not(.b) { min-width: 13rem; }
+  .revue table.data.texte td.n { white-space: nowrap; min-width: 0; }
+  .revue table.contexte { table-layout: auto; }
+  .revue table.data.contexte th { min-width: 0; width: auto; }
+  .revue table.data.contexte td.t:first-child { min-width: 6.5rem; }
+  .revue table.data.contexte td.t:not(:first-child) { min-width: 15rem; }
+  .revue table.fin { display: block; overflow-x: auto; white-space: nowrap; }
+}

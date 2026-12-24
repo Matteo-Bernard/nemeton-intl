@@ -3,16 +3,19 @@
 
 Usage, à la racine du site :
     pip install pypdf
+    python <gabarit>/rapport.py <dossier de la valorisation>                          # PDF, et version web dans _build/
     python outils/publier_valorisation.py <dossier de la valorisation> --controle     # contrôle seul, rien n'est écrit
     python outils/publier_valorisation.py <dossier de la valorisation> [--publie "AAAA-MM-JJ HH:MM"]
 
-Le dossier contient rapport.json et Valorisation_<Société>_<date>.pdf. Le PDF est publié seul (Mattéo, 24/12/2026) ; il ne
-renvoie donc à aucun classeur. --avec-classeur publie aussi le .xlsx du même nom. Le script :
+Le dossier contient rapport.json, Valorisation_<Société>_<date>.pdf et _build/rapport.html, écrit avec le PDF par le gabarit du
+dépôt financial_valorisation. Comme pour la Revue, la page donne l'étude entière, tirée du même gabarit que le PDF. Le PDF est
+publié seul (Mattéo, 24/12/2026) ; il ne renvoie donc à aucun classeur. --avec-classeur publie aussi le .xlsx du même nom. Le script :
 1. contrôle les fichiers : le dépôt est public, un fichier poussé, même sur une branche, est déjà diffusé. Une FAUTE
    interdit la publication ; elle se corrige dans la valorisation, pas ici ;
-2. écrit articles/valorisation-<société>-<date>/ : la page (résumé tiré de rapport.json) et le PDF ;
+2. écrit articles/valorisation-<société>-<date>/ : la page, ses graphiques et le PDF. Mise en page : feuille de style de la
+   dernière revue publiée, complétée par outils/valorisation_web.css ;
 3. ajoute, ou remplace, la ligne de l'étude dans articles/index.html, puis relance outils/referencement.py.
-Aucun chiffre n'est calculé : la page reprend ceux du rapport, et vérifie que chacun figure dans le PDF.
+Aucun chiffre n'est calculé : la page reprend ceux du rapport, et le contrôle vérifie qu'ils figurent dans le PDF.
 """
 from __future__ import annotations
 
@@ -26,6 +29,7 @@ import subprocess
 import sys
 import unicodedata
 import zipfile
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -41,41 +45,23 @@ INTERDITS = {
     "mention interne": r"scripts? (?:de Mattéo|du projet)|kit du projet|dossier de la valorisation",
     "texte à compléter": r"à compléter|\bTODO\b|\bXXX\b",
 }
-STYLE = """<style>.chapo { font-size: 1.1rem; } .signature { color: var(--gris); font-size: .85rem; text-align: left; } ul.resume { list-style: disc; padding-left: 1.2rem; } ul.resume li { border: 0; padding: .25rem 0; line-height: 1.5; } .fichiers { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin: 1.6rem 0; } .fichiers a.btn { text-align: center; } .fichiers small { display: block; font-weight: 400; } h3 { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); font-size: 1.15rem; margin: 1.3rem 0 .3rem; } h3 + p { margin-top: 0; } .effet { border-left: 3px solid var(--bleu); padding-left: .8rem; } .avis { color: var(--gris); font-size: .85rem; }</style>"""
+MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 
 
 # --- Texte ---------------------------------------------------------------------------------------------------------
-def convention(s: str) -> str:
-    """Conventions de la Revue, comme dans le PDF : « 45 746,9 M€ » devient « 45,746.9 M EUR ». Les valeurs ne changent pas."""
-    esp, nb = "[ \u00a0\u202f]", "\u00a0"
-    s = re.sub(r"(?<=\d),(?=\d)", ".", s)
-    s = re.sub(rf"(?<![\d.])\d{{1,3}}(?:{esp}\d{{3}})+(?!\d)", lambda m: re.sub(esp, ",", m[0]), s)
-    s = re.sub(rf"(?<=\d){esp}%", "%", s)
-    for signe, code in (("€", "EUR"), (r"\$", "USD")):
-        s = re.sub(rf"(?<=\d){esp}?Mds?{esp}?{signe}", f"{nb}Mds{nb}{code}", s)
-        s = re.sub(rf"(?<=\d){esp}?M{signe}", f"{nb}M{nb}{code}", s)
-        s = re.sub(rf"(?<=\d){esp}?{signe}", f"{nb}{code}", s)
-    return s
-
-
-def rendre(s: str) -> str:
-    """Texte de rapport.json en HTML : conventions de nombres, gras et italique."""
-    s = html.escape(convention(s), quote=False)
-    return re.sub(r"\*(.+?)\*", r"<em>\1</em>", re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s))
-
-
 def nombres(s: str) -> set[str]:
     return {x.rstrip(".,").replace(",", "") for x in re.findall(r"(?<![\w.])\d[\d,.]*", s)}
+
+
+def texte_seul(page: str) -> str:
+    """Texte d'une page HTML. Les balises placées dans une phrase disparaissent sans laisser d'espace."""
+    page = re.sub(r"</?(?:strong|em|u|sup|a|span|time)\b[^>]*>", "", page)
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", page)).split())
 
 
 def slug(s: str) -> str:
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
-
-
-def taille(f: Path) -> str:
-    o = f.stat().st_size
-    return f"{o / 1e6:.1f} Mo" if o >= 1e6 else f"{o / 1e3:.0f} Ko"
 
 
 # --- Contrôles -----------------------------------------------------------------------------------------------------
@@ -121,8 +107,8 @@ def feuilles(classeur: Path) -> tuple[dict[str, dict], list[str], str]:
         return sortie, fautes, lire("docProps/core.xml")
 
 
-def controler(J: dict, pdf: Path, classeur: Path | None, page: str, series: bool) -> tuple[list[str], str, int]:
-    """Fautes, texte du PDF et nombre de pages."""
+def controler(J: dict, pdf: Path, classeur: Path | None, page: str, series: bool) -> list[str]:
+    """Fautes qui interdisent la publication."""
     try:
         import pypdf
     except ImportError:
@@ -140,7 +126,7 @@ def controler(J: dict, pdf: Path, classeur: Path | None, page: str, series: bool
             fautes.append(f"PDF : {motif}, {len(t)} fois, par exemple « {t[0].strip()} »")
 
     if not classeur:
-        for ou, t in (("PDF", texte), ("Page (rapport.json)", html.unescape(re.sub(r"<[^>]+>", " ", page)))):
+        for ou, t in (("PDF", texte), ("Page", texte_seul(page))):
             if t := re.findall(r".{0,40}(?:\bclasseurs?\b|\bExcel\b|\bValorisation_\w[\w-]*\.xlsx).{0,30}", t, re.I):
                 fautes.append(f"{ou} : renvoi à un classeur qui n'est pas publié, {len(t)} fois, par exemple « {t[0].strip()} »")
     parfeuille, structure, proprietes = feuilles(classeur) if classeur else ({}, [], "")
@@ -155,30 +141,52 @@ def controler(J: dict, pdf: Path, classeur: Path | None, page: str, series: bool
             fautes.append(f"Excel, « {nom} » : série quotidienne de {f['dates']} dates ; les conditions de Yahoo interdisent "
                           "de redistribuer ses cours (--series-autorisees si Mattéo l'a décidé)")
 
-    texte_page = html.unescape(re.sub(r"<[^>]+>", " ", page))
+    texte_page = texte_seul(page)
     for motif, r in INTERDITS.items():
         if t := re.search(r, texte_page):
-            fautes.append(f"Page (rapport.json) : {motif}, « {t[0]} »")
+            fautes.append(f"Page : {motif}, « {t[0]} »")
     if absents := sorted(nombres(texte_page) - nombres(texte)):
-        fautes.append(f"Page : nombres absents du PDF ({', '.join(absents)}) ; rapport.json et le PDF ne concordent plus")
-    return fautes, texte, len(lecteur.pages)
+        fautes.append(f"Page : {len(absents)} nombres absents du PDF ({', '.join(absents[:12])}) ; _build/rapport.html et le PDF ne "
+                      "viennent pas de la même version")
+    mots = lambda t: Counter(re.findall(r"[a-zà-ÿœ]{4,}", t.lower()))  # noqa: E731
+    a, b = mots(texte), mots(texte_page)
+    if (ecart := ((a - b) + (b - a)).total()) > .05 * a.total():  # le PDF répète un en-tête et coupe quelques mots
+        fautes.append(f"Page : texte différent de celui du PDF ({ecart} mots d'écart sur {a.total()})")
+    return fautes
 
 
 # --- Page ----------------------------------------------------------------------------------------------------------
-def corps(J: dict) -> str:
-    """Résumé de l'étude, tiré de rapport.json."""
-    premier, *suite = J["fiche"]["paragraphes"]
-    h = [f'<p class="chapo">{re.sub("</?strong>", "", rendre(premier))}</p>', "@SIGNATURE@", "@FICHIERS@"]
-    for liste in J["couverture"]["listes"]:
-        h += [f'<h2>{rendre(liste["titre"])}</h2>', '<ul class="resume">'] + [f"<li>{rendre(p)}</li>" for p in liste["points"]] + ["</ul>"]
-    if suite:
-        h += ["<h2>Lecture de la valorisation</h2>"] + [f"<p>{rendre(p)}</p>" for p in suite]
-    if J["fiche"].get("contexte"):
-        h.append("<h2>Éléments de contexte</h2>")
-        for c in J["fiche"]["contexte"]:
-            h += [f'<h3>{rendre(c["titre"])}</h3>', f'<p>{rendre(c["situation"])}</p>',
-                  f'<p class="effet"><strong>Dans la valorisation.</strong> {rendre(c["valorisation"])}</p>']
-    return "\n".join(h)
+def lire_rapport(dossier: Path) -> tuple[str, list[Path]]:
+    """Corps de l'étude (_build/rapport.html), aux graphiques placés dans graphiques/, et fichiers de ces graphiques."""
+    f = dossier / "_build" / "rapport.html"
+    if not f.exists():
+        sys.exit(f"Fichier absent : {f} ; lancer rapport.py du gabarit sur ce dossier")
+    page = re.search(r"<body>(.*)</body>", f.read_text(encoding="utf-8"), re.S)[1].strip()
+    images = []
+
+    def placer(m):
+        image = dossier / "_build" / "graphiques" / Path(m[1]).name  # le dossier a pu être déplacé depuis
+        if not image.exists():
+            sys.exit(f"Graphique absent : {image}")
+        images.append(image)
+        return f'<img{m[0][4:m.start(1) - m.start(0)]}graphiques/{image.name}"'
+    page = re.sub(r'<img\b[^>]*?src="([^"]+)"', placer, page)
+    # texte de remplacement d'un graphique : le titre de son bandeau
+    page = re.sub(r'(<td class="g">([^<]*)</td><td class="centre">[^<]*</td><td class="d">[^<]*</td></tr></table><img\b[^>]*?alt=)""',
+                  r'\1"\2"', page)
+    page = re.sub(r'(<div class="cas-graph"><img) ([^>]*?alt=)""', r'\1 class="graph" \2"Cours et valeur par action"', page)
+    page = page.replace("« ", "«\u00a0").replace(" »", "\u00a0»")
+    return page, images
+
+
+def style(site: Path) -> str:
+    """Feuille web de la Revue, lue dans le dernier numéro publié en entier, puis compléments propres aux valorisations."""
+    for f in sorted(site.glob("revues/*/index.html"), reverse=True):
+        for css in re.findall(r"<style>(.*?)</style>", f.read_text(encoding="utf-8"), re.S):
+            if ".revue .cv-bandeau" in css:
+                complement = (SITE / "outils" / "valorisation_web.css").read_text(encoding="utf-8")
+                return f"<style>{css.rstrip()}\n\n{complement}</style>"
+    sys.exit("Aucune revue complète dans revues/ : feuille de style introuvable")
 
 
 def main() -> None:
@@ -201,8 +209,8 @@ def main() -> None:
     if manquants := [f.name for f in publies if not f.exists()]:
         sys.exit("Fichier absent : " + ", ".join(manquants))
 
-    contenu = corps(J)
-    fautes, _, pages = controler(J, pdf, classeur, contenu, o.series_autorisees)
+    contenu, images = lire_rapport(o.dossier)
+    fautes = controler(J, pdf, classeur, contenu, o.series_autorisees)
     for f in fautes:
         print("FAUTE ", f)
     print(f"Contrôle : {len(fautes)} faute(s)")
@@ -210,7 +218,6 @@ def main() -> None:
         sys.exit(1 if fautes else 0)
 
     quand = datetime.strptime(o.publie, "%Y-%m-%d %H:%M") if o.publie else datetime.now(ZoneInfo("Europe/Paris"))
-    evaluation = datetime.strptime(J["date"], "%Y-%m-%d").strftime("%d/%m/%Y")
     titre = f"{J['societe']} : valorisation intrinsèque"
     chemin = f"valorisation-{slug(J['societe'])}-{J['date']}/"
     cible = site / "articles" / chemin
@@ -218,19 +225,28 @@ def main() -> None:
     adresses = {}
     if not classeur:
         (cible / f"{nom}.xlsx").unlink(missing_ok=True)
+    shutil.rmtree(cible / "graphiques", ignore_errors=True)
+    (cible / "graphiques").mkdir()
+    for f in images:
+        shutil.copyfile(f, cible / "graphiques" / f.name)
     for f in publies:
         shutil.copyfile(f, cible / f.name)
         adresses[f] = f"{f.name}?v={hashlib.sha256(f.read_bytes()).hexdigest()[:8]}"  # une version corrigée n'est pas lue en cache
 
-    signature = (f'<p class="signature">{html.escape(pdf_auteur(pdf))} · Nemeton Intl. · Évaluation au {evaluation} · Publié le '
-                 f'<time datetime="{quand:%Y-%m-%d}">{quand:%d/%m/%Y}</time> à {quand.hour}h{quand:%M}</p>')
-    fichiers = (f'<p class="fichiers"><a class="btn" href="{adresses[pdf]}">Lire le rapport<small>PDF, {pages} pages, {taille(pdf)}</small></a>'
-                + (f'<a class="btn" href="{adresses[classeur]}">Télécharger le classeur<small>Excel, {taille(classeur)}</small></a>'
-                   if classeur else "") + "</p>")
-    avis = ('<p class="avis">Une valorisation est une estimation conditionnelle à ses hypothèses, à la date d\'évaluation. Elle ne '
-            "constitue ni une recommandation d'investissement, ni un objectif de cours. La méthode, les sources et les "
-            "avertissements complets figurent dans le rapport.</p>")
-    contenu = contenu.replace("@SIGNATURE@", signature).replace("@FICHIERS@", fichiers)
+    # Couverture : lien du PDF sous la date, comme la Revue, et date de publication sous l'auteur
+    def poser(motif, neuf):
+        nonlocal contenu
+        contenu, n = re.subn(motif, neuf, contenu, count=1, flags=re.S)
+        if n != 1:
+            sys.exit(f"Gabarit changé : « {motif} » introuvable dans _build/rapport.html")
+    liens = f'<a class="cv-pdf" href="{adresses[pdf]}">Télécharger le PDF</a>'
+    if classeur:
+        liens += f'<a class="cv-pdf" href="{adresses[classeur]}">Télécharger le classeur</a>'
+    publie = (f'<div class="publie">Publié le <time datetime="{quand:%Y-%m-%d}">{quand.day} {MOIS[quand.month - 1]} {quand.year}</time>'
+              f" à {quand.hour}h{quand:%M}</div>")
+    poser(r'<div class="cv-date">.*?</div>', lambda m: m[0] + liens)
+    poser(r'<div class="cv-auteurs">(?:<div class="auteur">.*?</div>)+', lambda m: m[0] + publie)
+    poser(r'<p class="corps">', lambda m: '<p class="chapo">')  # premier paragraphe de la lecture : description de la page
 
     # En-tête (bannière, navigation, mode nuit) et pied de page repris de articles/index.html, un niveau plus bas
     index = site / "articles" / "index.html"
@@ -238,7 +254,7 @@ def main() -> None:
     debut, fin = liste.index("<h1>"), liste.index('<hr class="divider">')
     un_niveau = lambda s: s.replace('href="../', 'href="../../').replace('src="../', 'src="../../')  # noqa: E731
     tete = re.sub(r"<title>.*?</title>", f"<title>{html.escape(titre)} · Nemeton Intl.</title>", un_niveau(liste[:debut]), count=1)
-    (cible / "index.html").write_text(f"{tete}{STYLE}\n<h1>{html.escape(titre)}</h1>\n{contenu}\n{avis}\n{un_niveau(liste[fin:])}",
+    (cible / "index.html").write_text(f'{tete}{style(site)}\n<article class="revue">{contenu}\n</article>\n{un_niveau(liste[fin:])}',
                                       encoding="utf-8", newline="")
 
     ligne = (f'<li><a href="{chemin}">{html.escape(titre)}</a> <span>du {quand:%d/%m/%Y}</span> · <a href="{chemin}{adresses[pdf]}">PDF</a>'
@@ -251,11 +267,6 @@ def main() -> None:
     index.write_text(liste[:debut] + milieu + liste[fin:], encoding="utf-8", newline="")
     subprocess.run([sys.executable, str(SITE / "outils" / "referencement.py"), str(site)], check=True)
     print(f"Écrit : articles/{chemin}")
-
-
-def pdf_auteur(pdf: Path) -> str:
-    import pypdf
-    return (pypdf.PdfReader(pdf).metadata or {}).get("/Author") or "Nemeton Intl."
 
 
 if __name__ == "__main__":

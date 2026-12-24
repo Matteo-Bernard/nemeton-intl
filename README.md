@@ -8,7 +8,7 @@ Le site regroupe trois sections, accessibles depuis la barre de navigation prés
 |---|---|---|
 | Brief quotidien | [`briefs/`](briefs/) | Briefs publiés chaque jour |
 | Revue hebdomadaire | [`revues/`](revues/) | Revues de la semaine, lisibles en entier sur le site, et leur PDF |
-| Articles | [`articles/`](articles/) | Articles de fond, dont les valorisations de sociétés (page de résumé et rapport PDF) |
+| Articles | [`articles/`](articles/) | Articles de fond, dont les valorisations de sociétés (étude complète lisible sur le site et rapport PDF) |
 
 ## Structure du dépôt
 
@@ -29,10 +29,12 @@ Le site regroupe trois sections, accessibles depuis la barre de navigation prés
 ├── articles/
 │   ├── index.html          # Liste des articles
 │   └── valorisation-<société>-AAAA-MM-JJ/   # Un dossier par valorisation (date d'évaluation)
-│       ├── index.html      # Résumé de l'étude
+│       ├── index.html      # L'étude complète
+│       ├── graphiques/     # Graphiques SVG de l'étude
 │       └── Valorisation_<Société>_AAAA-MM-JJ.pdf
 ├── outils/                 # Scripts du site (non proposés aux moteurs de recherche)
 │   ├── publier_valorisation.py
+│   ├── valorisation_web.css    # Compléments à la mise en page web de la Revue
 │   └── referencement.py
 └── confidentialite/
     └── index.html      # Politique de confidentialité (lien dans le pied de page)
@@ -57,13 +59,15 @@ Les briefs quotidiens sont publiés de même par le workflow `publication` du d�
 
 ## Publier une valorisation
 
-Une valorisation est un article : une page de résumé et le rapport PDF. Le classeur Excel n'est pas mis en ligne (Mattéo,
+Une valorisation est un article, présenté comme une revue : l'étude complète lisible sur le site, générée du même gabarit que le PDF,
+et le PDF à télécharger (Mattéo, 24/12/2026). Le classeur Excel n'est pas mis en ligne (Mattéo,
 24/12/2026) : le PDF publié ne doit donc pas y renvoyer. L'option `--avec-classeur` le publie malgré tout, si l'auteur le
-décide pour une étude. Le dossier de la valorisation contient `rapport.json` et `Valorisation_<Société>_<date>.pdf`, produits
-par le gabarit du dépôt financial_valorisation. À la racine de ce dépôt :
+décide pour une étude. `rapport.py`, le gabarit du dépôt financial_valorisation, écrit dans
+le dossier de la valorisation le PDF et `_build/` (la version web et ses graphiques), dont la page est tirée. À la racine de ce dépôt :
 
 ```
 pip install pypdf
+python <gabarit>/rapport.py <dossier>                                     # le PDF et _build/, produits ensemble
 python outils/publier_valorisation.py <dossier> --controle                # contrôle les fichiers, n'écrit rien
 python outils/publier_valorisation.py <dossier> --apercu <copie du site>  # montre la page, même s'il reste des fautes
 python outils/publier_valorisation.py <dossier>                           # écrit la page, copie les fichiers, met la liste à jour
@@ -82,11 +86,15 @@ Le contrôle refuse la publication dans ces cas ; la correction se fait dans la 
 | Renvois | PDF ou page qui cite un classeur, alors que seul le PDF est publié |
 | Classeur (`--avec-classeur`) | sans titre, feuille masquée, commentaire de cellule, liaison externe |
 | Données de marché (`--avec-classeur`) | feuille de plus de 300 dates quotidiennes : les conditions de Yahoo interdisent de redistribuer ses cours (`--series-autorisees` pour passer outre, sur décision de l'auteur) |
-| Concordance | nombre de la page absent du PDF |
+| Concordance | nombre de la page absent du PDF, ou texte différent : `_build/` et le PDF ne viennent pas de la même version |
 | Taille | fichier de plus de 25 Mo |
 
-La page reprend de `rapport.json` les clés `fiche.paragraphes`, `fiche.contexte` et `couverture.listes`, aux conventions de nombres
-de la Revue. Relancer la commande après une correction remplace la page, les fichiers et la ligne de la liste, sans doublon ;
+**Mise en page.** La page a la forme de la revue complète : titre et lien du PDF, bandeau de chiffres, sommaire, sections, largeur de
+60rem, mode nuit. L'en-tête et le pied de page viennent de `articles/index.html` ; la feuille de style est lue dans la dernière revue
+publiée en entier, pour que les deux restent identiques. `outils/valorisation_web.css` n'ajoute que ce que la Revue n'a pas (bandeau
+de la fiche, grilles de sensibilité, tableaux de texte). Une page déjà en ligne garde sa mise en page jusqu'à la publication suivante.
+
+Relancer la commande après une correction remplace la page, les fichiers et la ligne de la liste, sans doublon ;
 donner alors `--publie "AAAA-MM-JJ HH:MM"` pour garder la date de première publication. L'adresse des fichiers porte un code
 (`?v=…`) qui change avec leur contenu, pour qu'un navigateur ne montre pas une ancienne version.
 
