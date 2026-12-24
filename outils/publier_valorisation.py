@@ -6,10 +6,11 @@ Usage, à la racine du site :
     python outils/publier_valorisation.py <dossier de la valorisation> --controle     # contrôle seul, rien n'est écrit
     python outils/publier_valorisation.py <dossier de la valorisation> [--publie "AAAA-MM-JJ HH:MM"]
 
-Le dossier contient rapport.json, Valorisation_<Société>_<date>.pdf et le classeur .xlsx du même nom. Le script :
-1. contrôle les deux fichiers : le dépôt est public, un fichier poussé, même sur une branche, est déjà diffusé. Une FAUTE
+Le dossier contient rapport.json et Valorisation_<Société>_<date>.pdf. Le PDF est publié seul (Mattéo, 24/12/2026) ; il ne
+renvoie donc à aucun classeur. --avec-classeur publie aussi le .xlsx du même nom. Le script :
+1. contrôle les fichiers : le dépôt est public, un fichier poussé, même sur une branche, est déjà diffusé. Une FAUTE
    interdit la publication ; elle se corrige dans la valorisation, pas ici ;
-2. écrit articles/valorisation-<société>-<date>/ : la page (résumé tiré de rapport.json) et les deux fichiers ;
+2. écrit articles/valorisation-<société>-<date>/ : la page (résumé tiré de rapport.json) et le PDF ;
 3. ajoute, ou remplace, la ligne de l'étude dans articles/index.html, puis relance outils/referencement.py.
 Aucun chiffre n'est calculé : la page reprend ceux du rapport, et vérifie que chacun figure dans le PDF.
 """
@@ -120,13 +121,13 @@ def feuilles(classeur: Path) -> tuple[dict[str, dict], list[str], str]:
         return sortie, fautes, lire("docProps/core.xml")
 
 
-def controler(J: dict, pdf: Path, classeur: Path, page: str, series: bool) -> tuple[list[str], str, int]:
+def controler(J: dict, pdf: Path, classeur: Path | None, page: str, series: bool) -> tuple[list[str], str, int]:
     """Fautes, texte du PDF et nombre de pages."""
     try:
         import pypdf
     except ImportError:
         sys.exit("pypdf manque : pip install pypdf")
-    fautes = [f"{f.name} : plus de {TAILLE_MAX} Mo" for f in (pdf, classeur) if f.stat().st_size > TAILLE_MAX * 1e6]
+    fautes = [f"{f.name} : plus de {TAILLE_MAX} Mo" for f in (pdf, classeur) if f and f.stat().st_size > TAILLE_MAX * 1e6]
 
     lecteur = pypdf.PdfReader(pdf)
     meta = lecteur.metadata or {}
@@ -138,9 +139,13 @@ def controler(J: dict, pdf: Path, classeur: Path, page: str, series: bool) -> tu
         if t := re.findall(r".{0,40}(?:" + r + r").{0,30}", texte):
             fautes.append(f"PDF : {motif}, {len(t)} fois, par exemple « {t[0].strip()} »")
 
-    parfeuille, structure, proprietes = feuilles(classeur)
+    if not classeur:
+        for ou, t in (("PDF", texte), ("Page (rapport.json)", html.unescape(re.sub(r"<[^>]+>", " ", page)))):
+            if t := re.findall(r".{0,40}\b(?:classeurs?|Excel|xlsx)\b.{0,30}", t, re.I):
+                fautes.append(f"{ou} : renvoi à un classeur qui n'est pas publié, {len(t)} fois, par exemple « {t[0].strip()} »")
+    parfeuille, structure, proprietes = feuilles(classeur) if classeur else ({}, [], "")
     fautes += structure
-    if not re.search(r"<dc:title[^>]*>[^<]+<", proprietes):
+    if classeur and not re.search(r"<dc:title[^>]*>[^<]+<", proprietes):
         fautes.append("Excel : titre absent des propriétés du classeur")
     for nom, f in parfeuille.items():
         for motif, r in INTERDITS.items():
@@ -181,6 +186,7 @@ def main() -> None:
     a.add_argument("dossier", type=Path)
     a.add_argument("--controle", action="store_true", help="contrôler sans rien écrire")
     a.add_argument("--publie", help="date et heure de publication, heure de Paris (défaut : maintenant)")
+    a.add_argument("--avec-classeur", action="store_true", help="publier aussi le classeur Excel")
     a.add_argument("--series-autorisees", action="store_true", help="accepter les séries quotidiennes de cours dans le classeur")
     a.add_argument("--apercu", type=Path, help="copie du site où écrire malgré les fautes, pour voir la page ; jamais ce dépôt")
     o = a.parse_args()
@@ -190,8 +196,9 @@ def main() -> None:
 
     J = json.loads((o.dossier / "rapport.json").read_text(encoding="utf-8"))
     nom = f"Valorisation_{re.sub(r'\W+', '_', J['societe']).strip('_')}_{J['date']}"
-    pdf, classeur = o.dossier / f"{nom}.pdf", o.dossier / f"{nom}.xlsx"
-    if manquants := [f.name for f in (pdf, classeur) if not f.exists()]:
+    pdf, classeur = o.dossier / f"{nom}.pdf", o.dossier / f"{nom}.xlsx" if o.avec_classeur else None
+    publies = [f for f in (pdf, classeur) if f]
+    if manquants := [f.name for f in publies if not f.exists()]:
         sys.exit("Fichier absent : " + ", ".join(manquants))
 
     contenu = corps(J)
@@ -209,14 +216,17 @@ def main() -> None:
     cible = site / "articles" / chemin
     cible.mkdir(parents=True, exist_ok=True)
     adresses = {}
-    for f in (pdf, classeur):
+    if not classeur:
+        (cible / f"{nom}.xlsx").unlink(missing_ok=True)
+    for f in publies:
         shutil.copyfile(f, cible / f.name)
         adresses[f] = f"{f.name}?v={hashlib.sha256(f.read_bytes()).hexdigest()[:8]}"  # une version corrigée n'est pas lue en cache
 
     signature = (f'<p class="signature">{html.escape(pdf_auteur(pdf))} · Nemeton Intl. · Évaluation au {evaluation} · Publié le '
                  f'<time datetime="{quand:%Y-%m-%d}">{quand:%d/%m/%Y}</time> à {quand.hour}h{quand:%M}</p>')
     fichiers = (f'<p class="fichiers"><a class="btn" href="{adresses[pdf]}">Lire le rapport<small>PDF, {pages} pages, {taille(pdf)}</small></a>'
-                f'<a class="btn" href="{adresses[classeur]}">Télécharger le classeur<small>Excel, {taille(classeur)}</small></a></p>')
+                + (f'<a class="btn" href="{adresses[classeur]}">Télécharger le classeur<small>Excel, {taille(classeur)}</small></a>'
+                   if classeur else "") + "</p>")
     avis = ('<p class="avis">Une valorisation est une estimation conditionnelle à ses hypothèses, à la date d\'évaluation. Elle ne '
             "constitue ni une recommandation d'investissement, ni un objectif de cours. La méthode, les sources et les "
             "avertissements complets figurent dans le rapport.</p>")
@@ -232,7 +242,7 @@ def main() -> None:
                                       encoding="utf-8", newline="")
 
     ligne = (f'<li><a href="{chemin}">{html.escape(titre)}</a> <span>du {quand:%d/%m/%Y}</span> · <a href="{chemin}{adresses[pdf]}">PDF</a>'
-             f' · <a href="{chemin}{adresses[classeur]}">Excel</a></li>\n')
+             + (f' · <a href="{chemin}{adresses[classeur]}">Excel</a>' if classeur else "") + "</li>\n")
     milieu = re.sub(rf'<li><a href="{re.escape(chemin)}">.*?</li>\n', "", liste[debut:fin]).replace(VIDE + "\n", "")
     milieu = re.sub(r"<h2>\d{4}</h2><ul>\n</ul>\n", "", milieu)
     annee = f"<h2>{quand:%Y}</h2><ul>\n"

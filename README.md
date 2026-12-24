@@ -8,7 +8,7 @@ Le site regroupe trois sections, accessibles depuis la barre de navigation prés
 |---|---|---|
 | Brief quotidien | [`briefs/`](briefs/) | Briefs publiés chaque jour |
 | Revue hebdomadaire | [`revues/`](revues/) | Revues de la semaine, lisibles en entier sur le site, et leur PDF |
-| Articles | [`articles/`](articles/) | Articles de fond, dont les valorisations de sociétés (page, rapport PDF et classeur Excel) |
+| Articles | [`articles/`](articles/) | Articles de fond, dont les valorisations de sociétés (page de résumé et rapport PDF) |
 
 ## Structure du dépôt
 
@@ -30,8 +30,7 @@ Le site regroupe trois sections, accessibles depuis la barre de navigation prés
 │   ├── index.html          # Liste des articles
 │   └── valorisation-<société>-AAAA-MM-JJ/   # Un dossier par valorisation (date d'évaluation)
 │       ├── index.html      # Résumé de l'étude
-│       ├── Valorisation_<Société>_AAAA-MM-JJ.pdf
-│       └── Valorisation_<Société>_AAAA-MM-JJ.xlsx
+│       └── Valorisation_<Société>_AAAA-MM-JJ.pdf
 ├── outils/                 # Scripts du site (non proposés aux moteurs de recherche)
 │   ├── publier_valorisation.py
 │   └── referencement.py
@@ -58,9 +57,10 @@ Les briefs quotidiens sont publiés de même par le workflow `publication` du d�
 
 ## Publier une valorisation
 
-Une valorisation est un article : une page de résumé, le rapport PDF et le classeur Excel. Le dossier de la valorisation
-contient `rapport.json`, `Valorisation_<Société>_<date>.pdf` et le `.xlsx` du même nom, produits par le gabarit du dépôt
-financial_valorisation. À la racine de ce dépôt :
+Une valorisation est un article : une page de résumé et le rapport PDF. Le classeur Excel n'est pas mis en ligne (Mattéo,
+24/12/2026) : le PDF publié ne doit donc pas y renvoyer. L'option `--avec-classeur` le publie malgré tout, si l'auteur le
+décide pour une étude. Le dossier de la valorisation contient `rapport.json` et `Valorisation_<Société>_<date>.pdf`, produits
+par le gabarit du dépôt financial_valorisation. À la racine de ce dépôt :
 
 ```
 pip install pypdf
@@ -78,9 +78,10 @@ Le contrôle refuse la publication dans ces cas ; la correction se fait dans la 
 | Contrôle | Refusé |
 |---|---|
 | Mentions | « avant toute diffusion », chemins de fichiers (`tests/…`, `sources/…`), « scripts du projet », « kit du projet », texte à compléter |
-| Métadonnées | PDF sans titre, sans auteur ou sans le nom de la société ; classeur sans titre |
-| Classeur | feuille masquée, commentaire de cellule, liaison externe |
-| Données de marché | feuille de plus de 300 dates quotidiennes : les conditions de Yahoo interdisent de redistribuer ses cours (`--series-autorisees` pour passer outre, sur décision de l'auteur) |
+| Métadonnées | PDF sans titre, sans auteur ou sans le nom de la société |
+| Renvois | PDF ou page qui cite un classeur, alors que seul le PDF est publié |
+| Classeur (`--avec-classeur`) | sans titre, feuille masquée, commentaire de cellule, liaison externe |
+| Données de marché (`--avec-classeur`) | feuille de plus de 300 dates quotidiennes : les conditions de Yahoo interdisent de redistribuer ses cours (`--series-autorisees` pour passer outre, sur décision de l'auteur) |
 | Concordance | nombre de la page absent du PDF |
 | Taille | fichier de plus de 25 Mo |
 
