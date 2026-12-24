@@ -141,7 +141,7 @@ def controler(J: dict, pdf: Path, classeur: Path | None, page: str, series: bool
 
     if not classeur:
         for ou, t in (("PDF", texte), ("Page (rapport.json)", html.unescape(re.sub(r"<[^>]+>", " ", page)))):
-            if t := re.findall(r".{0,40}\b(?:classeurs?|Excel|xlsx)\b.{0,30}", t, re.I):
+            if t := re.findall(r".{0,40}(?:\bclasseurs?\b|\bExcel\b|\bValorisation_\w[\w-]*\.xlsx).{0,30}", t, re.I):
                 fautes.append(f"{ou} : renvoi à un classeur qui n'est pas publié, {len(t)} fois, par exemple « {t[0].strip()} »")
     parfeuille, structure, proprietes = feuilles(classeur) if classeur else ({}, [], "")
     fautes += structure
