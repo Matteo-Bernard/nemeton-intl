@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Washington bombarde le port de La Havane et menace Cuba de nouvelles frappes · Nemeton Intl.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (t !== 'clair' && t !== 'sombre') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+:root { --bleu: #003366; --bleu-survol: #0083C1; --bleu-clair: #E3EDF7; --gris: #52616F; --texte: #192129; --rayon: 8px; --fond: #FFFFFF; --police-titre: 'Spectral', Georgia, serif; --police-texte: 'Source Sans 3', system-ui, sans-serif; }
+:root[data-theme="sombre"] { --fond: #0B1822; --texte: #E4EDF5; --bleu: #0083C1; --bleu-survol: #FFFFFF; --bleu-clair: #1A2D3D; --gris: #9FB0BF; }
+:root[data-theme="sombre"] a.btn:hover { color: var(--bleu); }
+:root[data-theme="sombre"] .menu-btn:hover span { background: var(--bleu); }
+:root[data-theme="sombre"] .theme-btn:hover { color: var(--bleu); }
+body { font-family: var(--police-texte); max-width: 46rem; margin: 1rem auto; padding: 0 1rem; color: var(--texte); background: var(--fond); }
+img { width: 100%; display: block; border-radius: var(--rayon); margin-bottom: 1.2rem; }
+h1 { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); font-size: 2.2rem; margin-bottom: .6rem; }
+p { line-height: 1.6; text-align: justify; hyphens: auto; }
+.analyses a { font-family: var(--police-titre); font-weight: 700; font-size: 1.2rem; }
+.analyses a:hover { color: var(--bleu-survol); }
+ul { list-style: none; padding: 0; }
+li { padding: .6rem 0; border-bottom: 1px solid var(--bleu-clair); }
+li:last-child { border-bottom: 0; }
+li span { color: var(--gris); margin-left: .4rem; }
+li a:hover { color: var(--bleu-survol); }
+h2 { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); font-size: 1.6rem; margin: 1.6rem 0 .6rem; }
+hr.divider { border: 0; border-top: 2px solid var(--bleu-clair); margin: 2rem 0 0; }
+a { color: var(--bleu); font-weight: 700; text-decoration: none; }
+.top { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.7rem; margin-bottom: 1.6rem; }
+.top img { width: 56px; height: auto; margin: 0; border-radius: 0; }
+nav.sections { order: 1; margin-left: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; }
+nav.sections a { color: var(--bleu); padding: .4rem .2rem; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+nav.sections a:hover { color: var(--bleu-survol); }
+nav.sections a[aria-current="page"] { border-bottom-color: var(--bleu); }
+.newsletter { text-align: center; padding: 0; margin: 1.8rem 0; }
+.newsletter p { text-align: center; margin: 0 0 .9rem; }
+a.btn { border-radius: var(--rayon); display: inline-block; background: var(--bleu); color: #fff; padding: .7rem 1.6rem; }
+a.btn:hover { background: var(--bleu-survol); }
+.menu-btn { display: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--bleu); cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0; }
+.menu-btn span { display: block; margin: 0; width: 18px; height: 2px; background: #fff; border-radius: 1px; }
+.menu-btn:hover { background: var(--bleu-survol); }
+.top-actions { order: 2; margin-left: auto; display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+.theme-btn { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--bleu); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+.theme-btn svg { width: 18px; height: 18px; display: block; }
+.theme-btn:hover { background: var(--bleu-survol); }
+.theme-btn:focus-visible { outline: 2px solid var(--bleu-survol); outline-offset: 3px; }
+.logo-nuit { display: none; }
+:root[data-theme="sombre"] .logo-jour { display: none; }
+:root[data-theme="sombre"] .logo-nuit { display: block; }
+.menu-btn:focus-visible { outline: 2px solid var(--bleu-survol); outline-offset: 3px; }
+@media (max-width: 800px) {
+  .menu-btn { display: flex; }
+  .top-actions { order: 1; margin-left: auto; }
+  nav.sections { order: 2; margin-left: 0; }
+  nav.sections { display: none; width: 100%; flex-direction: column; gap: 0; background: transparent; padding: .3rem 0 .8rem; border-bottom: 2px solid var(--bleu-clair); }
+  nav.sections.open { display: flex; }
+  nav.sections a { padding: .75rem .2rem; border-bottom: 0; background: transparent; }
+  nav.sections a[aria-current="page"] { border-left: 3px solid var(--bleu); padding-left: .6rem; }
+  nav.sections a:hover { background: transparent; }
+}
+.site-footer { font-size: .75rem; color: var(--gris); padding-top: .8rem; margin: 0; }
+.site-footer a { color: var(--bleu); font-weight: 400; text-decoration: underline; }
+.site-footer p { text-align: center; margin: 0 0 .5rem; }
+.footer-liens a { color: #0083C1; text-decoration: none; }
+h3 { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); font-size: 1.25rem; margin: 1rem 0 .4rem; }
+</style><!-- referencement : écrit par outils/referencement.py -->
+<meta name="description" content="Cuba rompt ses relations diplomatiques avec les États-Unis et le Conseil de sécurité de l&#x27;ONU se réunit aujourd&#x27;hui en urgence. L&#x27;Iran refuse les pourparlers proposés par Washington, et les Bourses réagissent peu.">
+<link rel="canonical" href="https://nemeton-intl.fr/briefs/2026-12-29/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nemeton Intl.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Washington bombarde le port de La Havane et menace Cuba de nouvelles frappes">
+<meta property="og:description" content="Cuba rompt ses relations diplomatiques avec les États-Unis et le Conseil de sécurité de l&#x27;ONU se réunit aujourd&#x27;hui en urgence. L&#x27;Iran refuse les pourparlers proposés par Washington, et les Bourses réagissent peu.">
+<meta property="og:url" content="https://nemeton-intl.fr/briefs/2026-12-29/">
+<meta property="og:image" content="https://nemeton-intl.fr/banniere.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Washington bombarde le port de La Havane et menace Cuba de nouvelles frappes", "description": "Cuba rompt ses relations diplomatiques avec les États-Unis et le Conseil de sécurité de l'ONU se réunit aujourd'hui en urgence. L'Iran refuse les pourparlers proposés par Washington, et les Bourses réagissent peu.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "fr", "mainEntityOfPage": "https://nemeton-intl.fr/briefs/2026-12-29/", "image": ["https://nemeton-intl.fr/banniere.png"], "author": {"@type": "Organization", "name": "Nemeton Intl.", "url": "https://nemeton-intl.fr/", "logo": {"@type": "ImageObject", "url": "https://nemeton-intl.fr/logo.png"}}, "publisher": {"@type": "Organization", "name": "Nemeton Intl.", "url": "https://nemeton-intl.fr/", "logo": {"@type": "ImageObject", "url": "https://nemeton-intl.fr/logo.png"}}}</script>
+<!-- /referencement -->
+</head>
+<body><header class="top"><a href="../../"><img class="logo-jour" src="../../logo.png" alt="Nemeton Intl."><img class="logo-nuit" src="../../logo-nuit.png" alt="Nemeton Intl."></a>
+<div class="top-actions">
+<button class="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-principale"><span></span><span></span><span></span></button>
+<button class="theme-btn" type="button" aria-label="Activer le mode nuit" title="Activer le mode nuit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg></button>
+</div>
+<nav class="sections" id="nav-principale" aria-label="Sections"><a href="../../">À propos</a><a href="../../briefs/" aria-current="page">Brief quotidien</a><a href="../../revues/">Revue hebdomadaire</a><a href="../../articles/">Articles</a></nav></header>
+<style>
+/* =====================================================================
+   PAGE DU BRIEF SUR LE SITE (Mattéo, 18/12/2026) : présentation alignée sur la version web de la revue.
+   Extrait de financial_brief/gabarit/web.css (mêmes sélecteurs, mêmes valeurs) : une correction faite là-bas se
+   reporte ici à la main. Seules les règles qu'emploie le brief sont reprises (couverture, bandeau de tuiles,
+   chapitres, agenda) ; inséré dans la page par moteur/rendre.py (article). S'appuie sur les variables du site
+   (--bleu, --gris, --texte, --fond, --bleu-clair, --rayon, polices) et suit son mode nuit.
+   ===================================================================== */
+
+body { max-width: 60rem; }  /* même largeur que la page de revue */
+
+.revue {
+  --r-titre: #0083C1;    /* titres des sections et sous-sections */
+  color: var(--texte);
+}
+
+/* ---------- Texte ---------- */
+.revue p { line-height: 1.6; text-align: justify; hyphens: auto; margin: 0 0 .9rem; }
+.revue a { font-weight: 600; }
+.revue li { padding: 0; border: 0; }
+.revue h1 { font-family: var(--police-titre); font-weight: 700; text-transform: uppercase; color: var(--r-titre);
+  font-size: 1.45rem; line-height: 1.2; letter-spacing: .02em; margin: 3rem 0 1.2rem; padding-top: 1.4rem;
+  border-top: 2px solid var(--bleu-clair); }
+.revue h2 { font-family: var(--police-titre); font-weight: 700; color: var(--r-titre); font-size: 1.2rem; margin: 1.8rem 0 .6rem; }
+.revue p.chapo { font-weight: 700; font-style: italic; }  /* synthèse */
+.revue .source, .revue .note { text-align: right; font-size: .75rem; font-style: italic; color: var(--gris); margin-top: .3rem; }
+.revue .note { text-align: left; }
+.revue .drapeau { display: inline-block; color: #C0392B; font-weight: 700; font-size: .8rem; border: 1px solid #C0392B;
+  padding: .1rem .5rem; margin-top: .4rem; }
+
+/* ---------- Couverture : en-tête de la page ---------- */
+.revue .cv-haut { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: .8rem 1.5rem;
+  margin-bottom: 1.2rem; }
+.revue .cv-titre { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); font-size: 2.2rem; line-height: 1.15; }
+.revue .cv-droite { display: flex; flex-direction: column; align-items: flex-end; gap: .4rem; }
+.revue .cv-date { color: var(--gris); }
+.revue .cv-bandeau { padding: 1.4rem 1.6rem 1.6rem; border-radius: var(--rayon); color: #FFFFFF;
+  background: linear-gradient(115deg, #003366 0%, #003366 46%, #0A4D85 100%); }
+.revue .cvb-gauche { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.2rem; margin-bottom: 1.2rem; }
+.revue .cvb-numero { font-size: 3rem; font-weight: 700; line-height: 1; }
+.revue .cvb-sous { font-size: 1.3rem; font-weight: 600; color: #7FCCED; }
+.revue .cvb-date { font-size: .9rem; color: #CFE3F2; }
+.revue .cvb-tuiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+.revue .cvb-tuile { border-top: 2px solid #0099DB; background: rgba(255, 255, 255, .07); padding: .7rem .8rem; }
+.revue .t-nom { font-size: .8rem; font-weight: 600; color: #CFE3F2; }
+.revue .t-val { font-size: 1.35rem; font-weight: 700; margin-top: .3rem; font-variant-numeric: tabular-nums; }
+.revue .t-var { font-size: .75rem; margin-top: .2rem; }
+.revue .t-var.hausse { color: #7FE3C4; }
+.revue .t-var.baisse { color: #F5A38E; }
+.revue .cv-bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; margin-top: .6rem; }
+.revue .cv-auteurs { font-size: .85rem; }
+.revue .cv-auteurs .auteur span { color: var(--gris); }
+
+/* ---------- Agenda ---------- */
+.revue .ag-nom { font-size: 1.05rem; font-weight: 600; color: var(--r-titre); border-bottom: 1px solid var(--r-titre); margin-bottom: .2rem; }
+.revue table.ag { width: 100%; border-collapse: collapse; font-size: .8rem; line-height: 1.3; font-variant-numeric: tabular-nums; table-layout: fixed; }
+.revue table.ag td { padding: .2rem .25rem; vertical-align: middle; }
+.revue table.ag td.p { font-weight: 700; }
+.revue table.ag td.id { font-size: .7rem; word-break: break-all; color: var(--gris); }
+.revue table.ag td.vide { font-style: italic; color: var(--gris); }
+.revue table.ag tr.ag-cols th { font-size: .7rem; font-weight: 600; color: var(--r-titre); text-align: left; padding: .1rem .25rem .2rem; }
+.revue table.ag.eco col.c-p { width: 7%; } .revue table.ag.eco col.c-id { width: 20%; } .revue table.ag.eco col.c-i { width: 35%; }
+.revue table.ag.eco col.c-d { width: 15%; } .revue table.ag.eco col.c-n { width: 15%; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+  .revue .cv-titre { font-size: 1.8rem; }
+  .revue .cv-droite { align-items: flex-start; }
+  .revue .cv-bandeau { padding: 1.2rem; }
+  .revue .cvb-numero { font-size: 2.4rem; }
+  .revue .cvb-tuiles { grid-template-columns: repeat(2, 1fr); }
+  .revue table.ag { display: block; overflow-x: auto; table-layout: auto; }
+}
+
+/* ---------- Sommaire (comme la revue), heure de publication, briefs précédent et suivant (Mattéo, 19/12/2026) ---------- */
+.revue .sommaire { background: var(--bleu-clair); border-radius: var(--rayon); padding: .2rem 1.4rem 1rem; margin-top: 2rem; }
+.revue .sommaire h1 { border-top: 0; margin: .8rem 0 .6rem; padding-top: 0; font-size: 1.2rem; }
+.revue table.toc { display: block; }
+.revue table.toc tbody { display: grid; grid-template-columns: 1fr 1fr; gap: .15rem 2rem; }
+.revue table.toc tr, .revue table.toc td { display: block; }
+.revue table.toc a { font-weight: 600; }
+.revue .publie { font-size: .85rem; color: var(--gris); margin: -.3rem 0 .8rem; }
+.revue table.ag td.h { font-weight: 600; white-space: nowrap; }
+.revue table.ag.eco col.c-h { width: 8%; }
+.revue nav.voisins { display: flex; justify-content: space-between; gap: 1rem; margin: 2.4rem 0 1rem; padding-top: .8rem;
+  border-top: 1px solid var(--bleu-clair); font-weight: 600; }
+@media (max-width: 640px) { .revue table.toc tbody { grid-template-columns: 1fr; } }
+</style>
+<article class="revue"><section class="couverture">
+<div class="cv-haut"><div class="cv-titre">Brief quotidien</div><div class="cv-droite"><div class="cv-date"><time datetime="2026-12-29">Séance du lundi 28 décembre 2026</time></div></div></div>
+<div class="cv-bandeau"><div class="cvb-gauche"><div class="cvb-numero">N°250</div><div class="cvb-sous">La séance en chiffres</div></div><div class="cvb-tuiles">
+<div class="cvb-tuile"><div class="t-nom">CAC 40</div><div class="t-val">8,401.16</div><div class="t-var hausse">▲ +0.23%</div></div>
+<div class="cvb-tuile"><div class="t-nom">EUROSTOXX 50</div><div class="t-val">6,290.64</div><div class="t-var hausse">▲ +0.79%</div></div>
+<div class="cvb-tuile"><div class="t-nom">DOW 30</div><div class="t-val">50,481.92</div><div class="t-var baisse">▼ -0.11%</div></div>
+<div class="cvb-tuile"><div class="t-nom">NASDAQ 100</div><div class="t-val">27,924.63</div><div class="t-var baisse">▼ -0.28%</div></div>
+<div class="cvb-tuile"><div class="t-nom">Brent (baril) (USD)</div><div class="t-val">90.15</div><div class="t-var baisse">▼ -0.72%</div></div>
+<div class="cvb-tuile"><div class="t-nom">EUR / USD</div><div class="t-val">1.0698</div><div class="t-var hausse">▲ +0.22%</div></div>
+<div class="cvb-tuile"><div class="t-nom">Or (once) (USD)</div><div class="t-val">3,603.10</div><div class="t-var baisse">▼ -1.20%</div></div>
+<div class="cvb-tuile"><div class="t-nom">Spread France 10 ans (bps)</div><div class="t-val">135.10</div><div class="t-var hausse">▲ +1.50 bps</div></div>
+</div></div>
+<div class="cv-bas"><div class="cv-gauche"></div><div class="cv-auteurs"><div class="auteur"><strong>Mattéo Bernard – Analyste</strong><br><span>team@nemeton-intl.fr</span></div></div></div></section>
+<section class="sommaire"><h1>Sommaire</h1><table class="toc"><tr><td><a href="#essentiel-1">États-Unis</a></td></tr><tr><td><a href="#essentiel-2">Géopolitique</a></td></tr><tr><td><a href="#essentiel-3">Économie</a></td></tr><tr><td><a href="#essentiel-4">Europe</a></td></tr><tr><td><a href="#essentiel-5">Politique française</a></td></tr><tr><td><a href="#essentiel-6">Marchés</a></td></tr><tr><td><a href="#agenda">Agenda du jour</a></td></tr></table></section>
+<section class="chapitre" id="essentiel"><h1>L'essentiel du jour</h1>
+<h2>Washington bombarde le port de La Havane et menace Cuba de nouvelles frappes</h2>
+<p class="publie">Publié le <time datetime="2026-12-29T07:00">mardi 29 décembre 2026 à 7h00</time></p>
+<p class="chapo">Cuba rompt ses relations diplomatiques avec les États-Unis et le Conseil de sécurité de l&#x27;ONU se réunit aujourd&#x27;hui en urgence. L&#x27;Iran refuse les pourparlers proposés par Washington, et les Bourses réagissent peu.</p>
+<h2 id="essentiel-1">États-Unis</h2>
+<p>Les États-Unis ont bombardé dans la nuit de dimanche à lundi le port de La Havane, leur première intervention militaire à Cuba depuis 1961. Des F-35 ont largué <a href="https://www.franceinfo.fr/monde/cuba/une-installation-militaire-et-un-chantier-naval-vises-par-des-chasseurs-f-35-ce-que-l-on-sait-des-frappes-americaines-menees-sur-cuba_8346770.html" title="Source : Franceinfo" target="_blank" rel="noopener">32 bombes</a> sur une installation militaire et un chantier naval où, selon Donald Trump, le régime assemblait des drones d&#x27;attaque. La Havane dément, fait état d&#x27;un blessé et rompt ses relations diplomatiques avec Washington. Le président américain se dit prêt à négocier « <a href="https://www.boursorama.com/actualite-economique/actualites/cuba-sous-la-menace-de-nouvelles-frappes-americaines-3dc87fae27e0882156db8a8447754743" title="Source : AFP via Boursorama" target="_blank" rel="noopener">pendant une courte période</a> », sinon à aller « jusqu&#x27;au bout » ; son homologue Miguel Diaz-Canel refuse tout dialogue sous la contrainte. Les démocrates, bientôt majoritaires au Congrès, veulent <a href="https://www.boursorama.com/actualite-economique/actualites/usa-congres-et-maison-blanche-vers-un-bras-de-fer-sur-cuba-2ea38e7192d5b346345e913418c2bc28" title="Source : Reuters via Boursorama" target="_blank" rel="noopener">bloquer le financement des opérations</a>. Le Conseil de sécurité de l&#x27;ONU se réunit aujourd&#x27;hui à 16h, heure de Paris.</p>
+<h2 id="essentiel-2">Géopolitique</h2>
+<p>L&#x27;Iran refuse de négocier avec les États-Unis tant que les sanctions et le blocus naval ne sont pas levés. Le porte-parole de sa diplomatie, Esmaeil Baghaei, l&#x27;a déclaré lundi, après une offre américaine de pourparlers directs qui excluait ces deux sujets : « <a href="https://www.spokesman.com/stories/2026/dec/28/iran-says-no-talks-with-us-unless-sanctions-lifted/" title="Source : Reuters via The Spokesman-Review" target="_blank" rel="noopener">Ce n&#x27;est pas de la diplomatie</a>. » Selon Axios, le vice-président JD Vance et le secrétaire au Trésor Scott Bessent avaient transmis cette proposition par écrit en décembre. Téhéran lie la réouverture du détroit d&#x27;Ormuz à sept conditions, dont l&#x27;arrêt des combats sur tous les fronts et la restitution de ses avoirs gelés. <a href="https://finance.yahoo.com/markets/articles/asia-shares-gain-hopes-cuba-004821572.html" title="Source : Reuters via Yahoo Finance" target="_blank" rel="noopener">Deux pétroliers de plus</a> ont été touchés dans le détroit.</p>
+<h2 id="essentiel-3">Économie</h2>
+<p>Le déficit commercial américain de biens a atteint <a href="https://www.boursorama.com/actualite-economique/actualites/le-deficit-commercial-americain-de-biens-atteint-un-niveau-record-sous-l-effet-de-la-forte-hausse-des-importations-liee-a-l-ia-0e1131ef93d472f8f003034de8edc1ae" title="Source : Reuters via Boursorama" target="_blank" rel="noopener">un record en novembre</a> : 162.7 milliards de dollars, soit 8.7% de plus qu&#x27;en octobre, a annoncé lundi le Bureau du recensement. Le précédent sommet, 161.5 milliards, datait de mars 2025, quand les importateurs devançaient les droits de douane. Cette fois, l&#x27;intelligence artificielle est en cause : les importations de biens d&#x27;équipement ont augmenté de 5.2%, portant le total des achats à l&#x27;étranger à 373.6 milliards, un record aussi. Les exportations ont reculé de 3%. Le commerce devrait donc freiner encore la croissance au quatrième trimestre, que la Réserve fédérale d&#x27;Atlanta estimait, avant cette publication, à 0.8% en rythme annualisé, après 4.3% au troisième. Prochaine estimation le 4 janvier.</p>
+<h2 id="essentiel-4">Europe</h2>
+<p>Les frappes russes ont tué <a href="https://www.lapresse.ca/international/europe/2026-12-28/guerre-en-ukraine/des-frappes-russes-font-quatre-morts-et-coupent-l-electricite.php" title="Source : Associated Press via La Presse" target="_blank" rel="noopener">quatre personnes</a> en Ukraine, trois à Zaporijjia et une dans la région de Jytomyr, ont annoncé lundi les autorités. Kiev a subi de nouvelles coupures d&#x27;électricité. L&#x27;armée russe affirme avoir abattu 198 drones ukrainiens dans la nuit ; neuf personnes ont été blessées dans le sud de la Russie. La prochaine trêve est prévue du 31 décembre au 2 janvier. Vladimir Poutine a par ailleurs exprimé lundi <a href="https://www.boursorama.com/actualite-economique/actualites/vladimir-poutine-dit-regretter-la-violation-de-l-espace-aerien-finlandais-par-un-missile-russe-18e522e5530c7112d5f9af438e20c933" title="Source : Reuters via Boursorama" target="_blank" rel="noopener">ses regrets</a> au président finlandais, Alexander Stubb, après l&#x27;entrée la semaine dernière d&#x27;un missile de croisière russe Kh-101 dans l&#x27;espace aérien de la Finlande, membre de l&#x27;Otan. Il invoque une défaillance technique et promet une enquête. Helsinki juge la situation « <a href="https://www.boursorama.com/actualite-economique/actualites/missile-russe-abattu-en-finlande-le-president-stubb-a-briefe-zelensky-et-l-ukraine-sur-l-enquete-en-cours-01e31e63ab23c472f901e60f94750486" title="Source : Boursorama avec Media Services" target="_blank" rel="noopener">très grave</a> ».</p>
+<h2 id="essentiel-5">Politique française</h2>
+<p>Emmanuel Macron « déplore » une action américaine « <a href="https://lcp.fr/actualites/cuba-emmanuel-macron-deplore-une-attaque-americaine-menee-en-violation-du-droit" title="Source : LCP" target="_blank" rel="noopener">menée en violation du droit international</a> » à Cuba et appelle Washington à la retenue. L&#x27;opposition juge sa réaction trop faible : l&#x27;écologiste Marine Tondelier regrette l&#x27;absence du mot « condamnation », et Dominique de Villepin demande un Conseil européen extraordinaire. Sur les finances publiques, Bercy a confié lundi <a href="https://www.boursorama.com/actualite-economique/actualites/finances-publiques-bercy-confie-une-nouvelle-mission-a-quatre-economistes-7bed7d7bed420fd4b2189c4105c4d62c" title="Source : Boursorama avec Media Services" target="_blank" rel="noopener">une nouvelle mission à quatre économistes</a>, Xavier Ragot, Jean-Luc Tavernier, Xavier Jaravel et Natacha Valla. Ils étudieront les réformes étrangères transposables en France et concluront en février. En juillet, ils avaient recommandé quelque 126 milliards d&#x27;euros d&#x27;efforts d&#x27;ici 2032. Le gouvernement vise un déficit de 5% du PIB en 2027, après 5.4% en 2026.</p>
+<h2 id="essentiel-6">Marchés</h2>
+<p>Les marchés ont peu réagi aux frappes sur Cuba. Wall Street a <a href="https://www.boursorama.com/bourse/actualites/wall-street-finit-en-baisse-plombee-par-la-tech-et-cuba-ccfbd8190215b3d5e890d21033980cca" title="Source : Reuters via Boursorama" target="_blank" rel="noopener">fini en léger repli</a> lundi, freinée par les valeurs technologiques, pénalisées par la loi qui restreint les ventes de puces à la Chine. Les croisiéristes américains ont cédé de 2% à 4%. À Paris, dans des échanges réduits, Thales a signé <a href="https://www.boursorama.com/bourse/actualites/la-bourse-de-paris-termine-en-legere-hausse-1f99f6ae157e60fb633d67ba09249daa" title="Source : AFP via Boursorama" target="_blank" rel="noopener">la plus forte hausse du CAC 40</a>, à +1.10%. Ce matin, l&#x27;Asie progresse, soulagée par l&#x27;absence de riposte cubaine : <a href="https://finance.yahoo.com/markets/articles/asia-shares-gain-hopes-cuba-004821572.html" title="Source : Reuters via Yahoo Finance" target="_blank" rel="noopener">le Nikkei gagnait 0.8%</a> et la Bourse de Séoul 1.1%. Le dollar atteint 162.65 yens. La Réserve fédérale publie mercredi le compte rendu de sa réunion de décembre, où elle a relevé ses taux.</p>
+</section><section class="chapitre" id="agenda"><h1>Agenda du jour</h1>
+<div class="ag-nom">Mardi 29 décembre 2026</div><table class="ag eco"><colgroup><col class="c-h"><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-d"><col class="c-n"></colgroup><tr class="ag-cols"><th class="h">Heure</th><th class="p">Pays</th><th class="id">ID</th><th class="i">Indicateur</th><th class="d">Période</th><th class="n">Importance</th></tr>
+<tr><td class="h">15h00</td><td class="p">US</td><td class="id">CSUSHPINSA</td><td class="i">Prix des logements (Case-Shiller)</td><td class="d">oct. 2026</td><td class="n">8/10</td></tr>
+<tr><td class="h">15h00</td><td class="p">US</td><td class="id">USSTHPI</td><td class="i">Prix des logements (FHFA)</td><td class="d">T3 26</td><td class="n">7/10</td></tr>
+<tr><td class="h">n.d.</td><td class="p">US</td><td class="id">USREC</td><td class="i">Recession Indicators Series</td><td class="d">déc. 2026</td><td class="n">7/10</td></tr>
+</table>
+<div class="source">Source : FRED (US), Eurostat (EU), Insee (FR), Banque de France, Webstat (FR), banques centrales, calendriers officiels ; importance : popularité FRED de la série américaine (ou équivalente) ; heures de Paris</div>
+</section>
+<nav class="voisins"><span><a href="/briefs/2026-12-28/">← Brief quotidien N°249 du 28/12/2026</a></span><span></span></nav>
+</article>
+<hr class="divider">
+<footer class="site-footer">
+<p class="footer-liens"><a href="../../confidentialite/">Politique de confidentialité</a> | <a href="../../mentions-legales/">Mentions légales</a> | <a href="../../plan-du-site/">Plan du site</a></p>
+<p><em>Les publications de Nemeton Intl. sont fournies à titre d'information uniquement et ne constituent pas un conseil en investissement.</em></p>
+</footer>
+<script>
+(function () {
+  var btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav-principale');
+  btn.addEventListener('click', function () {
+    var ouvert = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+  });
+})();
+</script>
+<script>
+(function () {
+  var racine = document.documentElement, bouton = document.querySelector('.theme-btn');
+  function libelle() {
+    var nuit = racine.getAttribute('data-theme') === 'sombre';
+    var txt = nuit ? 'Activer le mode jour' : 'Activer le mode nuit';
+    bouton.setAttribute('aria-label', txt);
+    bouton.setAttribute('title', txt);
+  }
+  bouton.addEventListener('click', function () {
+    var suivant = racine.getAttribute('data-theme') === 'sombre' ? 'clair' : 'sombre';
+    racine.setAttribute('data-theme', suivant);
+    try { localStorage.setItem('theme', suivant); } catch (e) {}
+    libelle();
+  });
+  var media = window.matchMedia('(prefers-color-scheme: dark)');
+  media.addEventListener('change', function (e) {
+    var stocke = null;
+    try { stocke = localStorage.getItem('theme'); } catch (err) {}
+    if (stocke !== 'clair' && stocke !== 'sombre') { racine.setAttribute('data-theme', e.matches ? 'sombre' : 'clair'); libelle(); }
+  });
+  libelle();
+})();
+</script>
+</body></html>
