@@ -15,6 +15,7 @@ Le site regroupe trois sections, accessibles depuis la barre de navigation prés
 ```
 .
 ├── index.html              # Page d'accueil
+├── favicon.ico             # Icône des onglets et des favoris : logo sur fond blanc (16 à 256 px), trouvée seule par les navigateurs
 ├── logo.png                # Logo affiché en haut à gauche de chaque page
 ├── CNAME                   # Nom de domaine personnalisé (nemeton-intl.fr)
 ├── .nojekyll               # Désactive Jekyll : les fichiers sont servis tels quels
