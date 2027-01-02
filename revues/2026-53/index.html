@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revue Hebdomadaire N°53 du 02/01/2027 · Nemeton Intl.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (t !== 'clair' && t !== 'sombre') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+:root { --bleu: #003366; --bleu-survol: #0083C1; --bleu-clair: #E3EDF7; --gris: #52616F; --texte: #192129; --rayon: 8px; --fond: #FFFFFF; --police-titre: 'Spectral', Georgia, serif; --police-texte: 'Source Sans 3', system-ui, sans-serif; }
+:root[data-theme="sombre"] { --fond: #0B1822; --texte: #E4EDF5; --bleu: #0083C1; --bleu-survol: #FFFFFF; --bleu-clair: #1A2D3D; --gris: #9FB0BF; }
+:root[data-theme="sombre"] a.btn:hover { color: var(--bleu); }
+:root[data-theme="sombre"] .menu-btn:hover span { background: var(--bleu); }
+:root[data-theme="sombre"] .theme-btn:hover { color: var(--bleu); }
+body { font-family: var(--police-texte); max-width: 46rem; margin: 1rem auto; padding: 0 1rem; color: var(--texte); background: var(--fond); }
+img { width: 100%; display: block; border-radius: var(--rayon); margin-bottom: 1.2rem; }
+h1 { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); font-size: 2.2rem; margin-bottom: .6rem; }
+p { line-height: 1.6; text-align: justify; hyphens: auto; }
+.analyses a { font-family: var(--police-titre); font-weight: 700; font-size: 1.2rem; }
+.analyses a:hover { color: var(--bleu-survol); }
+ul { list-style: none; padding: 0; }
+li { padding: .6rem 0; border-bottom: 1px solid var(--bleu-clair); }
+li:last-child { border-bottom: 0; }
+li span { color: var(--gris); margin-left: .4rem; }
+li a:hover { color: var(--bleu-survol); }
+h2 { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); font-size: 1.6rem; margin: 1.6rem 0 .6rem; }
+hr.divider { border: 0; border-top: 2px solid var(--bleu-clair); margin: 2rem 0 0; }
+a { color: var(--bleu); font-weight: 700; text-decoration: none; }
+.top { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.7rem; margin-bottom: 1.6rem; }
+.top img { width: 56px; height: auto; margin: 0; border-radius: 0; }
+nav.sections { order: 1; margin-left: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; }
+nav.sections a { color: var(--bleu); padding: .4rem .2rem; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+nav.sections a:hover { color: var(--bleu-survol); }
+nav.sections a[aria-current="page"] { border-bottom-color: var(--bleu); }
+.newsletter { text-align: center; padding: 0; margin: 1.8rem 0; }
+.newsletter p { text-align: center; margin: 0 0 .9rem; }
+a.btn { border-radius: var(--rayon); display: inline-block; background: var(--bleu); color: #fff; padding: .7rem 1.6rem; }
+a.btn:hover { background: var(--bleu-survol); }
+.menu-btn { display: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--bleu); cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0; }
+.menu-btn span { display: block; margin: 0; width: 18px; height: 2px; background: #fff; border-radius: 1px; }
+.menu-btn:hover { background: var(--bleu-survol); }
+.top-actions { order: 2; margin-left: auto; display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+.theme-btn { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--bleu); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+.theme-btn svg { width: 18px; height: 18px; display: block; }
+.theme-btn:hover { background: var(--bleu-survol); }
+.theme-btn:focus-visible { outline: 2px solid var(--bleu-survol); outline-offset: 3px; }
+.logo-nuit { display: none; }
+:root[data-theme="sombre"] .logo-jour { display: none; }
+:root[data-theme="sombre"] .logo-nuit { display: block; }
+.menu-btn:focus-visible { outline: 2px solid var(--bleu-survol); outline-offset: 3px; }
+@media (max-width: 800px) {
+  .menu-btn { display: flex; }
+  .top-actions { order: 1; margin-left: auto; }
+  nav.sections { order: 2; margin-left: 0; }
+  nav.sections { display: none; width: 100%; flex-direction: column; gap: 0; background: transparent; padding: .3rem 0 .8rem; border-bottom: 2px solid var(--bleu-clair); }
+  nav.sections.open { display: flex; }
+  nav.sections a { padding: .75rem .2rem; border-bottom: 0; background: transparent; }
+  nav.sections a[aria-current="page"] { border-left: 3px solid var(--bleu); padding-left: .6rem; }
+  nav.sections a:hover { background: transparent; }
+}
+.site-footer { font-size: .75rem; color: var(--gris); padding-top: .8rem; margin: 0; }
+.site-footer a { color: var(--bleu); font-weight: 400; text-decoration: underline; }
+.site-footer p { text-align: center; margin: 0 0 .5rem; }
+.footer-liens a { color: #0083C1; text-decoration: none; }
+</style><!-- referencement : écrit par outils/referencement.py -->
+<meta name="description" content="Cette semaine, nous revenons sur la reprise des frappes américaines et israéliennes contre l&#x27;Iran, lancées alors que les marchés étaient fermés, et sur ses conséquences pour le pétrole. Nous nous intéressons ensuite au bilan boursier de 2026, favorable à l&#x27;Europe malgré le retard de Paris, et aux nouveaux droits de douane américains. Enfin, nous abordons les taux d&#x27;intérêt, que la Fed s&#x27;apprête à relever encore et qui pèsent sur la dette française.">
+<link rel="canonical" href="https://nemeton-intl.fr/revues/2026-53/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nemeton Intl.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Revue Hebdomadaire N°53 du 02/01/2027">
+<meta property="og:description" content="Cette semaine, nous revenons sur la reprise des frappes américaines et israéliennes contre l&#x27;Iran, lancées alors que les marchés étaient fermés, et sur ses conséquences pour le pétrole. Nous nous intéressons ensuite au bilan boursier de 2026, favorable à l&#x27;Europe malgré le retard de Paris, et aux nouveaux droits de douane américains. Enfin, nous abordons les taux d&#x27;intérêt, que la Fed s&#x27;apprête à relever encore et qui pèsent sur la dette française.">
+<meta property="og:url" content="https://nemeton-intl.fr/revues/2026-53/">
+<meta property="og:image" content="https://nemeton-intl.fr/banniere.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Revue Hebdomadaire N°53 du 02/01/2027", "description": "Cette semaine, nous revenons sur la reprise des frappes américaines et israéliennes contre l'Iran, lancées alors que les marchés étaient fermés, et sur ses conséquences pour le pétrole. Nous nous intéressons ensuite au bilan boursier de 2026, favorable à l'Europe malgré le retard de Paris, et aux nouveaux droits de douane américains. Enfin, nous abordons les taux d'intérêt, que la Fed s'apprête à relever encore et qui pèsent sur la dette française.", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "inLanguage": "fr", "mainEntityOfPage": "https://nemeton-intl.fr/revues/2026-53/", "image": ["https://nemeton-intl.fr/banniere.png"], "author": {"@type": "Organization", "name": "Nemeton Intl.", "url": "https://nemeton-intl.fr/", "logo": {"@type": "ImageObject", "url": "https://nemeton-intl.fr/logo.png"}}, "publisher": {"@type": "Organization", "name": "Nemeton Intl.", "url": "https://nemeton-intl.fr/", "logo": {"@type": "ImageObject", "url": "https://nemeton-intl.fr/logo.png"}}}</script>
+<!-- /referencement -->
+</head>
+<body><header class="top"><a href="../../"><img class="logo-jour" src="../../logo.png" alt="Nemeton Intl."><img class="logo-nuit" src="../../logo-nuit.png" alt="Nemeton Intl."></a>
+<div class="top-actions">
+<button class="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-principale"><span></span><span></span><span></span></button>
+<button class="theme-btn" type="button" aria-label="Activer le mode nuit" title="Activer le mode nuit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg></button>
+</div>
+<nav class="sections" id="nav-principale" aria-label="Sections"><a href="../../">À propos</a><a href="../../briefs/">Brief quotidien</a><a href="../../revues/" aria-current="page">Revue hebdomadaire</a><a href="../../articles/">Articles</a></nav></header>
+<style>
+/* =====================================================================
+   VERSION WEB DE LA REVUE (Mattéo, 18/12/2026)
+   Page revues/<AAAA-SS>/ du site : même gabarit que le PDF (modele.html.j2, variable `web`), mise en page écran.
+   S'appuie sur les variables du site (--bleu, --gris, --texte, --fond, --bleu-clair, --rayon, polices), déclarées
+   dans l'en-tête de chaque page du site, et suit son mode nuit (:root[data-theme="sombre"]).
+   Les graphiques (SVG à fond transparent, textes sombres) sont posés sur un cadre clair en mode nuit.
+   ===================================================================== */
+
+body { max-width: 60rem; }  /* page de revue plus large que les autres pages du site : tableaux à 11 colonnes */
+
+.revue {
+  --r-titre: #0083C1;    /* titres des sections et sous-sections */
+  --r-accent: #002A5E;   /* description des cas, semaine de l'agenda */
+  --r-fonce: #003366;    /* en-têtes de tableaux, bandeaux, lignes de statistiques */
+  --r-cellule: #DCECF5;  /* fond des cellules */
+  --r-cellule2: #EEF5FA; /* une ligne sur deux (guide des valeurs) */
+  --r-trait: #FFFFFF;    /* traits entre cellules */
+  --r-filet: #1D1D1B;    /* filet sous les tableaux */
+  --r-ligne: #CACFD3;    /* filets gris */
+  --r-p1: #003366; --r-p2: #0099DB;  /* probabilités FedWatch : première, deuxième et troisième */
+  --r-opp: #F5FDFA; --r-ris: #FDF6F5;  /* fonds des encadrés opportunités / risques */
+  color: var(--texte);
+}
+:root[data-theme="sombre"] .revue {
+  --r-accent: #9FC9E8;
+  --r-fonce: #0F3D66;
+  --r-cellule: #1A2D3D;
+  --r-cellule2: #142536;
+  --r-trait: #0B1822;
+  --r-filet: #9FB0BF;
+  --r-ligne: #2E4459;
+  --r-p1: #0083C1; --r-p2: #1F5B87;
+  --r-opp: transparent; --r-ris: transparent;
+}
+
+/* ---------- Éléments propres au PDF, masqués ---------- */
+.revue .entete, .revue .cv-filet, .revue .cv-mention, .revue .cv-numero, .revue table.toc td.pg,
+.revue .macro-suite > h1, .revue .chapitre.cas + .chapitre.cas > h1, .revue .notes-bas:empty { display: none; }
+
+/* ---------- Texte ---------- */
+.revue p { line-height: 1.6; text-align: justify; hyphens: auto; margin: 0 0 .9rem; }
+.revue a { font-weight: 600; }
+.revue sup { font-size: 65%; vertical-align: super; line-height: 0; }
+.revue a.lien { color: var(--bleu); font-weight: 700; text-decoration: none; }  /* comme le brief quotidien */
+.revue a.lien:hover { color: var(--bleu-survol); }
+.revue sup.appel { color: var(--r-titre); }
+.revue li { padding: 0; border: 0; }
+.revue h1 { font-family: var(--police-titre); font-weight: 700; text-transform: uppercase; color: var(--r-titre);
+  font-size: 1.45rem; line-height: 1.2; letter-spacing: .02em; margin: 3rem 0 1.2rem; padding-top: 1.4rem;
+  border-top: 2px solid var(--bleu-clair); }
+.revue h2 { font-family: var(--police-titre); font-weight: 700; color: var(--r-titre); font-size: 1.2rem; margin: 1.8rem 0 .6rem; }
+.revue h3.accroche { font-size: 1.1rem; font-weight: 700; color: var(--r-titre); margin: 1.6rem 0 .8rem; }
+.revue .tt1 { font-size: 1.1rem; font-weight: 600; margin: 1rem 0 .5rem; }
+.revue .tt2 { font-size: 1rem; font-weight: 600; margin: 0 0 .5rem; }
+.revue p.chapo { font-weight: 700; font-style: italic; }  /* synthèse de « La tendance » */
+.revue p.cas-desc { font-weight: 700; font-style: italic; color: var(--r-accent); }
+.revue p.signal { font-size: .85rem; font-style: italic; color: var(--gris); }
+.revue ul.tirets { margin: 0 0 .9rem; }
+.revue ul.tirets li { line-height: 1.6; text-align: justify; }
+.revue ul.tirets li::before { content: "- "; }
+.revue .source, .revue .note { text-align: right; font-size: .75rem; font-style: italic; color: var(--gris); margin-top: .3rem; }
+.revue .note { text-align: left; }
+.revue .bloc-note { margin: -.6rem 0 1rem; }
+.revue .bloc-note .source { text-align: left; }
+.revue .notes-bas { font-size: .8rem; line-height: 1.5; color: var(--gris); margin: 1rem 0 0; padding-top: .6rem;
+  border-top: 1px solid var(--bleu-clair); }
+.revue .notes-bas .note { display: inline-block; margin: 0 1.2rem 0 0; font-style: normal; }
+.revue .notes-bas a { font-weight: 400; }
+.revue .drapeau { display: inline-block; color: #C0392B; font-weight: 700; font-size: .8rem; border: 1px solid #C0392B;
+  padding: .1rem .5rem; margin-top: .4rem; }
+
+/* ---------- Couverture : en-tête de la page ---------- */
+.revue .cv-haut { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: .8rem 1.5rem;
+  margin-bottom: 1.2rem; }
+.revue .cv-titre { font-family: var(--police-titre); font-weight: 600; color: var(--bleu); font-size: 2.2rem; line-height: 1.15; }
+.revue .cv-droite { display: flex; flex-direction: column; align-items: flex-end; gap: .4rem; }
+.revue .cv-date { color: var(--gris); }
+.revue a.cv-pdf { border: 2px solid var(--bleu); border-radius: var(--rayon); padding: .35rem .9rem; font-size: .9rem; font-weight: 700; }
+.revue a.cv-pdf:hover { color: var(--bleu-survol); border-color: var(--bleu-survol); }
+.revue .cv-image { height: 18rem; border-radius: var(--rayon); background-size: cover; background-position: center; position: relative; }
+.revue .cv-mention-image { position: absolute; right: .8rem; bottom: .5rem; font-size: .75rem; font-style: italic; color: #FFFFFF; }
+.revue .cv-bandeau { padding: 1.4rem 1.6rem 1.6rem; border-radius: var(--rayon); color: #FFFFFF;
+  background: linear-gradient(115deg, #003366 0%, #003366 46%, #0A4D85 100%); }
+.revue .cvb-gauche { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.2rem; margin-bottom: 1.2rem; }
+.revue .cvb-numero { font-size: 3rem; font-weight: 700; line-height: 1; }
+.revue .cvb-sous { font-size: 1.3rem; font-weight: 600; color: #7FCCED; }
+.revue .cvb-date { font-size: .9rem; color: #CFE3F2; }
+.revue .cvb-tuiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+.revue .cvb-tuile { border-top: 2px solid #0099DB; background: rgba(255, 255, 255, .07); padding: .7rem .8rem; }
+.revue .t-nom { font-size: .8rem; font-weight: 600; color: #CFE3F2; }
+.revue .t-val { font-size: 1.35rem; font-weight: 700; margin-top: .3rem; font-variant-numeric: tabular-nums; }
+.revue .t-var { font-size: .75rem; margin-top: .2rem; }
+.revue .t-var.hausse { color: #7FE3C4; }
+.revue .t-var.baisse { color: #F5A38E; }
+.revue .cv-bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; margin-top: .6rem; }
+.revue h3.cv-rubrique { font-size: 1.15rem; font-weight: 700; color: var(--r-titre); margin: 1.2rem 0 .5rem; }
+.revue ul.carres li { position: relative; padding-left: 1rem; margin-bottom: .35rem; line-height: 1.5; }
+.revue ul.carres li::before { content: ""; position: absolute; left: 0; top: .55em; width: .4rem; height: .4rem; background: var(--r-titre); }
+.revue .cv-auteurs { font-size: .85rem; }
+.revue .cv-auteurs .auteur span { color: var(--gris); }
+
+/* ---------- Sommaire ---------- */
+.revue .sommaire { background: var(--bleu-clair); border-radius: var(--rayon); padding: .2rem 1.4rem 1rem; margin-top: 2rem; }
+.revue .sommaire h1 { border-top: 0; margin: .8rem 0 .6rem; padding-top: 0; font-size: 1.2rem; }
+.revue table.toc { display: block; }
+.revue table.toc tbody { display: grid; grid-template-columns: 1fr 1fr; gap: .15rem 2rem; }
+.revue table.toc tr, .revue table.toc td { display: block; }
+.revue table.toc a { font-weight: 600; }
+.revue table.toc a:hover { color: var(--bleu-survol); }
+
+/* ---------- Mise en page à deux colonnes ---------- */
+.revue .deux, .revue .cas-chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 2rem; margin-bottom: 1.6rem; align-items: start; }
+.revue .deux .col, .revue .cas-fin, .revue .cas-graph { min-width: 0; }  /* les tableaux larges défilent dans leur colonne */
+.revue img.graph { width: 100%; display: block; margin: 0; border-radius: 0; }
+:root[data-theme="sombre"] .revue img.graph { background: #FFFFFF; border-radius: var(--rayon); padding: .4rem; box-sizing: border-box; }
+.revue .gps-legende { font-size: .95rem; line-height: 1.6; }
+.revue p.gps-attente { font-style: italic; }
+.revue .leg-focus { text-align: center; font-size: .8rem; margin: .5rem 0 0; }
+.revue .leg-focus span { display: inline-block; margin: 0 .6rem; }
+.revue .leg-focus i { display: inline-block; width: 1.2rem; height: .5rem; margin-right: .3rem; vertical-align: middle; }
+
+/* ---------- Tableaux ---------- */
+.revue table.data, .revue table.grand, .revue table.bande, .revue table.fin, .revue table.ag {
+  width: 100%; border-collapse: collapse; font-size: .82rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.revue table.data th, .revue table.grand th { background: var(--r-fonce); color: #FFFFFF; font-weight: 700; padding: .3rem .45rem;
+  text-align: center; vertical-align: middle; border: 1px solid var(--r-trait); border-top: 0; }
+.revue table.data td, .revue table.grand td { background: var(--r-cellule); color: var(--texte); padding: .22rem .45rem; text-align: center;
+  border: 1px solid var(--r-trait); }
+.revue table.data th:first-child, .revue table.data td:first-child, .revue table.grand th:first-child, .revue table.grand td:first-child { border-left: 0; }
+.revue table.data th:last-child, .revue table.data td:last-child, .revue table.grand th:last-child, .revue table.grand td:last-child { border-right: 0; }
+.revue table th.g, .revue table td.g { text-align: left; }
+.revue table td.d { text-align: right; }
+.revue table td.b { font-weight: 700; }
+.revue table td.it { font-style: italic; }
+.revue table td.ind { padding-left: 1rem; }
+.revue table.data, .revue table.grand.secteurs, .revue table.grand.var-ind { border-bottom: 2px solid var(--r-filet); }
+.revue table.grand.gps, .revue table.grand.profil, .revue table.grand.var-ind, .revue table.grand.actu { table-layout: fixed; }
+.revue table.grand.gps col.c-val { width: 21%; } .revue table.grand.gps col.c-ind { width: 17%; }
+.revue table.grand.gps col.c-cours { width: 8%; } .revue table.grand.gps col.c-var { width: 6.75%; }
+.revue table.grand.profil col.c-val { width: 22%; } .revue table.grand.profil col.c-cours { width: 8%; }
+.revue table.grand.profil col.c-var { width: 6.5%; } .revue table.grand.profil col.c-ratio { width: 8.5%; }
+.revue table.grand.profil col.c-dd { width: 10%; }
+.revue table.grand.var-ind th.g, .revue table.grand.actu th.g { width: 44%; }
+.revue table.grand.gps tr.groupe td { text-align: center; }
+.revue table.grand.gps td.reg, .revue table.guide td.op { font-weight: 600; }
+.revue table.grand td.reg-B { color: #F66D67; } .revue table.grand td.reg-C { color: #FFA153; }
+.revue table.grand td.reg-A { color: #00D2A4; } .revue table.grand td.reg-P { color: #3FB0F3; }
+.revue table.grand tr.stat td { background: var(--r-fonce); color: #FFFFFF; font-weight: 700; }
+.revue table.grand.guide tbody tr:nth-child(even):not(.stat) td { background: var(--r-cellule2); }
+.revue table.grand.secteurs tr.ref td { font-weight: 700; }
+.revue table.grand.actu { margin-bottom: 1.2rem; }
+.revue table.data.valo td.nw { white-space: nowrap; }
+.revue table.data.fw tbody td { background: var(--fond); }
+.revue table.data.fw tbody td.p1 { background: var(--r-p1); color: #FFFFFF; font-weight: 700; }
+.revue table.data.fw tbody td.p2 { background: var(--r-p2); color: #FFFFFF; font-weight: 700; }
+.revue .tt2.fw-titre { margin-top: 1.4rem; }
+.revue .tt1.fw-entete { line-height: 1.5; }
+.revue .tt1.indice-titre { margin-top: 0; }
+.revue .tt2.espace { margin-top: 1.2rem; }
+.revue table.bande { background: var(--r-fonce); color: #FFFFFF; font-weight: 700; font-size: .88rem; margin: 0 0 .6rem; }
+.revue table.bande td { padding: .3rem .5rem; }
+.revue table.bande td.d, .revue table.bande td.mil { text-align: right; }
+.revue table.bande td.centre { text-align: center; }
+.revue #marches h2 { margin-top: 0; }
+.revue #marches .col > table.bande { margin-top: 1rem; }
+.revue #marches h2 + table.bande { margin-top: 0; }
+.revue .boite-secteur { background: var(--r-fonce); color: #FFFFFF; font-weight: 700; font-size: 1.1rem; padding: .4rem .7rem;
+  border-radius: var(--rayon); margin-bottom: 1rem; }
+
+/* ---------- Cas d'investissement ---------- */
+/* cas et actualités suivants d'une même section (titre masqué) : même écart qu'entre deux blocs, avant le bandeau */
+.revue .chapitre.cas + .chapitre.cas, .revue .chapitre[id^="actualites-"] { margin-top: 3rem; }
+/* grille fixe : mêmes colonnes d'un bandeau à l'autre, régime toujours à droite, seul le nombre de lignes du nom varie (Mattéo, 19/12/2026) */
+.revue .cas-bandeau { display: grid; grid-template-columns: minmax(0, 1fr) 10.25rem 14rem 8.2rem 8rem; align-items: stretch; gap: .6rem 0; color: #FFFFFF; padding: .8rem .8rem;
+  border-radius: var(--rayon); font-size: .7rem; font-style: italic; line-height: 1.6; margin-bottom: 1rem; }
+.revue .cas-bandeau strong { font-style: normal; }
+.revue .cas-bandeau .cb { padding: 0 .65rem; white-space: nowrap; display: flex; flex-direction: column; justify-content: center; }  /* séparateurs de toute la hauteur */  /* largeurs = ligne la plus longue possible (secteur GICS le plus long) */
+.revue .cas-bandeau .c0 { padding-left: 0; white-space: normal; overflow-wrap: anywhere; font-size: 1.1rem; font-style: normal; font-weight: 700; line-height: 1.15; }
+.revue .cas-bandeau .badge { align-items: flex-end; padding-right: 0; }
+.revue .cas-bandeau .c1, .revue .cas-bandeau .c2, .revue .cas-bandeau .c4 { border-left: 1px solid rgba(255, 255, 255, .55); }
+.revue .cas-bandeau .badge span { display: inline-block; background: #FFFFFF; border-radius: var(--rayon); padding: .5rem 0; width: 7.25rem; text-align: center;  /* même taille pour tous les régimes */
+  font-style: normal; font-weight: 700; font-size: .95rem; white-space: nowrap; }
+@media (max-width: 960px) {  /* bandeau trop étroit pour 5 colonnes : nom à gauche et régime à droite, puis 2 colonnes */
+  .revue .cas-bandeau .cb { white-space: normal; }
+  .revue .cas-bandeau { grid-template-columns: 1fr 1fr; }
+  .revue .cas-bandeau .c0 { grid-column: 1; grid-row: 1; }
+  .revue .cas-bandeau .badge { grid-column: 2; grid-row: 1; }
+  .revue .cas-bandeau .c1, .revue .cas-bandeau .c4 { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 600px) {  /* téléphone : nom et régime en tête, puis une colonne par bloc */
+  .revue .cas-bandeau { grid-template-columns: 1fr auto; }
+  .revue .cas-bandeau .c1, .revue .cas-bandeau .c2, .revue .cas-bandeau .c4 { grid-column: 1 / -1; border-left: 0; padding-left: 0; }
+}
+/* couleurs du PDF (style.css) : opinion, puis régime GPS */
+.revue .cas-bandeau.op-positive { background: #2FD2A2; } .revue .cas-bandeau.op-positive .badge span { color: #2FD2A2; }
+.revue .cas-bandeau.op-neutre   { background: #E8913A; } .revue .cas-bandeau.op-neutre .badge span   { color: #E8913A; }
+.revue .cas-bandeau.op-prudente { background: #E0533D; } .revue .cas-bandeau.op-prudente .badge span { color: #E0533D; }
+.revue .cas-bandeau.reg-A { background: #00D2A4; } .revue .cas-bandeau.reg-A .badge span { color: #00D2A4; }
+.revue .cas-bandeau.reg-P { background: #3FB0F3; } .revue .cas-bandeau.reg-P .badge span { color: #3FB0F3; }
+.revue .cas-bandeau.reg-C { background: #FFA153; } .revue .cas-bandeau.reg-C .badge span { color: #FFA153; }
+.revue .cas-bandeau.reg-B { background: #F66D67; } .revue .cas-bandeau.reg-B .badge span { color: #F66D67; }
+.revue table.fin th { font-weight: 700; text-align: right; padding: .3rem .4rem .6rem; border-bottom: 1px solid var(--r-ligne); }
+.revue table.fin td { text-align: right; padding: .15rem .4rem; }
+.revue table.fin th.g, .revue table.fin td.g { text-align: left; }
+.revue table.fin tbody tr:first-child td { padding-top: .5rem; }
+.revue p.valo { margin-top: 1rem; }
+.revue .cas-recap { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+.revue .recap { border: 1px solid; border-radius: var(--rayon); padding: .7rem 1rem .4rem; font-size: .9rem; line-height: 1.45; }
+.revue .recap.opp { border-color: #2FD2A2; background: var(--r-opp); }
+.revue .recap.ris { border-color: #E0533D; background: var(--r-ris); }
+.revue .recap-titre { font-weight: 700; padding-bottom: .4rem; margin-bottom: .5rem; border-bottom: 1px solid var(--r-ligne); }
+.revue .recap-titre svg { vertical-align: -2px; margin-right: .3rem; }
+.revue .cas-recap .recap p { margin: 0 0 .4rem; padding-left: .9rem; text-indent: -.9rem; text-align: left; hyphens: manual; }
+.revue .cas-recap .recap p::before { content: "•"; display: inline-block; width: .9rem; text-indent: 0; }
+
+/* ---------- Agenda ---------- */
+.revue .ag-semaine { font-size: 1.2rem; font-weight: 700; color: var(--r-accent); margin: 0 0 1rem; }
+.revue .ag-tetes, .revue .ag-jour { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; margin-bottom: .9rem; }
+.revue .ag-col { min-width: 0; }
+.revue .ag-nom .soc { visibility: hidden; }
+.revue .ag-nom { font-size: 1.05rem; font-weight: 600; color: var(--r-titre); border-bottom: 1px solid var(--r-titre); margin-bottom: .2rem; }
+.revue table.ag { font-size: .8rem; table-layout: fixed; }
+.revue table.ag td { padding: .2rem .25rem; vertical-align: middle; }
+.revue table.ag td.p { font-weight: 700; }
+.revue table.ag td.id { font-size: .7rem; word-break: break-all; color: var(--gris); }
+.revue table.ag td.vide { font-style: italic; color: var(--gris); }
+.revue table.ag tr.ag-cols th { font-size: .7rem; font-weight: 600; color: var(--r-titre); text-align: left; padding: .1rem .25rem .2rem; }
+.revue table.ag.eco col.c-p { width: 7%; } .revue table.ag.eco col.c-id { width: 20%; } .revue table.ag.eco col.c-i { width: 43%; }
+.revue table.ag.eco col.c-d { width: 15%; } .revue table.ag.eco col.c-n { width: 15%; }
+.revue table.ag.soc col.c-p { width: 8%; } .revue table.ag.soc col.c-id { width: 12%; } .revue table.ag.soc col.c-i { width: 38%; }
+.revue table.ag.soc col.c-e { width: 20%; } .revue table.ag.soc col.c-d { width: 22%; }
+.revue .ag-sources { margin-top: -.6rem; }
+
+/* ---------- Avertissements ---------- */
+.revue .avertissements { font-size: .85rem; line-height: 1.5; color: var(--gris); }
+.revue .avertissements h4 { font-style: italic; margin: 1.4rem 0 .5rem; color: var(--texte); }
+.revue .avertissements p { line-height: 1.5; }
+
+/* ---------- Mobile : une colonne, grands tableaux défilant horizontalement ---------- */
+@media (max-width: 800px) {
+  .revue .cv-titre { font-size: 1.8rem; }
+  .revue .cv-droite { align-items: flex-start; }
+  .revue .cv-bandeau { padding: 1.2rem; }
+  .revue .cvb-numero { font-size: 2.4rem; }
+  .revue .cvb-tuiles { grid-template-columns: repeat(2, 1fr); }
+  .revue table.toc tbody { grid-template-columns: 1fr; }
+  .revue .deux, .revue .cas-chiffres, .revue .cas-recap { grid-template-columns: 1fr; }
+  /* agenda : tout l'agenda économique, puis tout l'agenda des sociétés (Mattéo, 20/12/2026) */
+  .revue #agenda { display: flex; flex-direction: column; }
+  .revue .ag-tetes, .revue .ag-jour { display: contents; }
+  .revue .ag-tetes .tt2:first-child, .revue .ag-jour .ag-col:first-child { order: 1; }
+  .revue .ag-tetes .tt2 + .tt2, .revue .ag-jour .ag-col + .ag-col { order: 2; }
+  .revue .ag-tetes .tt2 + .tt2 { margin-top: 1.6rem; }
+  .revue .ag-col { margin-bottom: .9rem; }
+  .revue .ag-nom .soc { visibility: visible; }
+  .revue #agenda > .source { order: 3; }
+  .revue table.data, .revue table.grand, .revue table.ag { display: block; overflow-x: auto; table-layout: auto; }
+  .revue table.grand td, .revue table.data td { white-space: nowrap; }
+  .revue table.grand td.g, .revue table.grand th.g { position: sticky; left: 0; z-index: 1; }  /* nom de la valeur toujours visible */
+  .revue table.ag { min-width: 0; }
+  .revue table.bande td.centre { white-space: normal; }
+}
+
+</style>
+<article class="revue"><div class="entete"><span class="mention"><strong>Revue hebdomadaire</strong> · <strong>Nemeton Intl.</strong></span></div><section class="couverture">
+  <div class="cv-haut">
+    <div class="cv-titre">Revue Hebdomadaire</div>
+    <div class="cv-droite">
+      <div class="cv-mention"><strong>Revue hebdomadaire</strong> · <strong>Nemeton Intl.</strong></div>
+      <div class="cv-date"><time datetime="2027-01-02">Semaine du 28 décembre 2026 au 1 janvier 2027</time></div><a class="cv-pdf" href="Revue_Hebdomadaire_N53_2027-01-02.pdf?v=7809db1d">Télécharger le PDF</a></div>
+  </div>
+  <div class="cv-filet"></div>  <div class="cv-bandeau">
+    <div class="cvb-gauche">
+      <div class="cvb-numero">N°53</div>
+      <div class="cvb-sous">La semaine en chiffres</div>
+    </div>
+    <div class="cvb-tuiles">      <div class="cvb-tuile">
+        <div class="t-nom">CAC 40</div>
+        <div class="t-val">8,377.92</div>
+        <div class="t-var baisse">▼ -0.05% sur la semaine</div>
+      </div>      <div class="cvb-tuile">
+        <div class="t-nom">EUROSTOXX 50</div>
+        <div class="t-val">6,300.81</div>
+        <div class="t-var hausse">▲ +0.70% sur la semaine</div>
+      </div>      <div class="cvb-tuile">
+        <div class="t-nom">DOW 30</div>
+        <div class="t-val">49,520.78</div>
+        <div class="t-var baisse">▼ -2.02% sur la semaine</div>
+      </div>      <div class="cvb-tuile">
+        <div class="t-nom">NASDAQ 100</div>
+        <div class="t-val">27,264.36</div>
+        <div class="t-var baisse">▼ -2.64% sur la semaine</div>
+      </div>      <div class="cvb-tuile">
+        <div class="t-nom">Brent (baril) (USD)</div>
+        <div class="t-val">90.33</div>
+        <div class="t-var hausse">▲ +2.39% sur la semaine</div>
+      </div>      <div class="cvb-tuile">
+        <div class="t-nom">EUR / USD</div>
+        <div class="t-val">1.0597</div>
+        <div class="t-var baisse">▼ -0.73% sur la semaine</div>
+      </div>      <div class="cvb-tuile">
+        <div class="t-nom">Or (once) (USD)</div>
+        <div class="t-val">3,596.70</div>
+        <div class="t-var baisse">▼ -1.37% sur la semaine</div>
+      </div>      <div class="cvb-tuile">
+        <div class="t-nom">Spread France 10 ans (bps)</div>
+        <div class="t-val">137.10</div>
+        <div class="t-var hausse">▲ +3.50 bps sur la semaine</div>
+      </div>    </div>
+  </div>
+  <div class="cv-bas">
+    <div class="cv-gauche">
+      <div class="cv-numero">REVUE HEBDOMADAIRE N°53</div>
+      <h3 class="cv-rubrique">L&#39;essentiel de la semaine</h3>
+      <ul class="carres"><li><strong>Iran</strong> : nouvelles frappes, pétrole sous tension lundi</li><li><strong>Actions</strong> : l'Europe finit 2026 devant Wall Street</li><li><strong>Fed</strong> : une hausse en janvier attendue à 89.6%</li></ul>      <h3 class="cv-rubrique">Focus valeurs</h3>
+      <ul class="carres"><li><strong>Eurofins Scientific</strong> : Accélération</li><li><strong>Chevron</strong> : Accélération</li><li><strong>Cadence Design Systems</strong> : Baisse</li></ul>    </div>
+    <div class="cv-auteurs">      <div class="auteur"><strong>Mattéo Bernard – Analyste</strong><br><span>team@nemeton-intl.fr</span></div>    </div>
+  </div>
+</section><section class="sommaire">
+  <h1>Sommaire</h1>
+  <table class="toc">    <tr><td><a href="#tendance">La tendance</a></td><td class="pg"><a href="#tendance"></a></td></tr>    <tr><td><a href="#gps">Signal GPS – valeurs extrêmes</a></td><td class="pg"><a href="#gps"></a></td></tr>    <tr><td><a href="#macro">Environnement macro-économique</a></td><td class="pg"><a href="#macro"></a></td></tr>    <tr><td><a href="#marches">Cours et valorisation des marchés</a></td><td class="pg"><a href="#marches"></a></td></tr>    <tr><td><a href="#actualites">Actualités Sectorielles</a></td><td class="pg"><a href="#actualites"></a></td></tr>    <tr><td><a href="#cas">Cas d&#39;investissement</a></td><td class="pg"><a href="#cas"></a></td></tr>    <tr><td><a href="#profil-cac40">Profil des valeurs</a></td><td class="pg"><a href="#profil-cac40"></a></td></tr>    <tr><td><a href="#guide-cac40">Guide des valeurs</a></td><td class="pg"><a href="#guide-cac40"></a></td></tr>    <tr><td><a href="#agenda">Agenda de la semaine à venir</a></td><td class="pg"><a href="#agenda"></a></td></tr>    <tr><td><a href="#avertissements">Avertissements et informations importantes</a></td><td class="pg"><a href="#avertissements"></a></td></tr>  </table>
+</section><section class="chapitre" id="tendance"><div class="notes-bas"></div>
+  <h1>La tendance</h1>
+  <h2>Synthèse</h2>  <p class="chapo">Cette semaine, nous revenons sur la reprise des frappes américaines et israéliennes contre l'Iran, lancées alors que les marchés étaient fermés, et sur ses conséquences pour le pétrole. Nous nous intéressons ensuite au bilan boursier de 2026, favorable à l'Europe malgré le retard de Paris, et aux nouveaux droits de douane américains. Enfin, nous abordons les taux d'intérêt, que la Fed s'apprête à relever encore et qui pèsent sur la dette française.</p>  <h2>Iran : la guerre reprend, le pétrole en première ligne</h2>
+  <p class=""><strong>Les États-Unis et Israël ont lancé une nouvelle campagne de bombardements contre l'Iran dans la nuit du 1er au 02/01/2027, alors que les marchés étaient fermés.</strong> Donald Trump a prévenu que <a class="lien" href="https://france24.com/fr/moyen-orient/20270102-%F0%9F%94%B4-en-direct-etats-unis-israel-frappent-nouveau-iran-donald-trump-eisenkot-hezbollah" title="Source : France 24" target="_blank" rel="noopener">les frappes allaient durer, et plus de 27 provinces</a> iraniennes sur 31 auraient été visées. Téhéran a riposté par des missiles et des drones contre Israël, le Koweït, les Émirats arabes unis, le Qatar et l'Arabie saoudite. Les Gardiens de la Révolution menacent aussi de prendre pour cible tout pétrolier qui accosterait aux terminaux du Golfe. Aucun cours de cette revue n'intègre ces événements : les dernières clôtures datent du 31/12 au plus tard.</p><p class=""><strong>Le pétrole avait commencé à anticiper cette escalade.</strong> Le Brent <a class="lien" href="https://www.thenationalnews.com/business/energy/2027/01/01/brent-posts-biggest-annual-gain-in-five-years-as-iran-looms-over-2027/" title="Source : The National" target="_blank" rel="noopener">a bondi de 7.1% le 31/12, à 90.3 USD le baril</a>, après des informations de presse sur un projet de frappes. Il gagne ainsi 2.4% sur la semaine, à contrat identique, et signe en 2026 sa plus forte hausse annuelle depuis 2021, de près de la moitié. Le trafic à Ormuz n'était pas rétabli : <a class="lien" href="https://thenationalnews.com/business/energy/2027/01/02/oil-prices-expected-to-surge-further-after-latest-strikes-on-iran" title="Source : The National" target="_blank" rel="noopener">10.9 Mb/j en moyenne</a> sur les sept jours achevés le 29/12, contre 17.1 Mb/j avant la guerre. Le gaz européen suit la même pente : le contrat TTF est repassé <a class="lien" href="https://serbia-energy.eu/eu-closes-yamal-lngs-last-legal-route-as-ttf-opens-2027-at-nearly-e67-mwh" title="Source : Serbia Energy" target="_blank" rel="noopener">au-dessus de 65.0 EUR le MWh</a> le 31/12, alors que les stocks de l'Union européenne sont remplis à moins de 55.0%.</p><p class="">L'ampleur du choc dépendra de la riposte iranienne. Un Brent proche de 95.0 USD est évoqué pour les prochains jours, et un passage durable au-dessus de 100.0 USD si les oléoducs qui contournent Ormuz, vers Fujaïrah et Yanbu, étaient touchés. À l'inverse, l'Agence internationale de l'énergie table toujours sur un excédent d'environ 2.5 Mb/j en 2027, mais cette prévision suppose un net rétablissement de la production du Golfe. <strong>Nous estimons que la prime de risque va se reconstituer dès la réouverture du 04/01, ce qui soutient l'énergie et pénalise le transport aérien, la chimie et la consommation ; l'excédent attendu en 2027 n'est remis en cause que si le conflit s'installe.</strong></p>  <h2>Actions : l&#39;Europe termine 2026 devant Wall Street</h2>
+  <p class=""><strong>La dernière semaine de 2026 a creusé l'écart entre l'Europe et les États-Unis.</strong> L'Euro Stoxx 50 gagne 0.7% et le STOXX Europe 600 0.6%, tandis que le Dow 30 perd 2.0% et le Nasdaq 100 2.6%. Le S&amp;P 500 <a class="lien" href="https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html" title="Source : CNBC" target="_blank" rel="noopener">a reculé lors des quatre dernières séances</a> et limite son gain annuel à 6.1%, contre 11.9% pour le STOXX Europe 600, qui signe <a class="lien" href="https://www.rte.ie/news/business/2026/1231/1604426-european-shares-end-2026-with-fourth-annual-gain-in-a-row/" title="Source : RTÉ" target="_blank" rel="noopener">sa quatrième année de hausse</a>. Paris reste à la traîne : le CAC 40 finit à 8,377.9 points, stable sur la semaine (-0.1%) et en hausse de 2.8% seulement en 2026, pénalisé par les inquiétudes sur les finances publiques et par l'approche de l'élection présidentielle.</p><p class=""><strong>L'énergie et les matériaux dominent, le luxe et l'automobile décrochent.</strong> Sur la semaine, l'énergie européenne progresse de 2.9%, les matériaux de base de 1.7% et la technologie de 1.2%. À Paris, Thales et TotalEnergies gagnent chacun 2.0%. Kering perd 3.8%, après <a class="lien" href="https://www.boursorama.com/bourse/actualites/la-bourse-de-paris-termine-a-plat-pour-son-avant-derniere-seance-1138c20f317e76fb7edbb13688002341" title="Source : Boursorama" target="_blank" rel="noopener">la polémique née de propos de son directeur général</a>, Luca de Meo, sur ses meilleurs clients ; l'action cède 51.5% en 2026. Stellantis recule de 3.0%, et de 69.3% sur l'année, la plus forte baisse de l'indice.</p><p class="">Washington a aussi durci sa politique commerciale. Les importations de cuivre raffiné sont <a class="lien" href="https://finance.yahoo.com/economy/policy/articles/trump-signs-proclamation-imposing-15-025544416.html" title="Source : Reuters via Yahoo Finance" target="_blank" rel="noopener">taxées à 15.0% depuis le 01/01</a>, puis à 30.0% en 2028, ce qui a fait monter le cours américain du métal d'environ 10.0% le 31/12. Les droits sur les voitures et les pièces canadiennes <a class="lien" href="https://abcnews.com/Politics/trump-raises-tariffs-canadian-cars-auto-parts-35/story?id=139289412" title="Source : ABC News" target="_blank" rel="noopener">passent de 25.0 à 35.0%</a>. Enfin, la loi qui renforce le contrôle des exportations de puces vers la Chine entre en vigueur <a class="lien" href="https://fortune.com/2026/12/28/asian-chip-stocks-slide-trump-export-control-bill/" title="Source : Fortune" target="_blank" rel="noopener">sans la signature de D. Trump</a>, et Pékin promet des contre-mesures. <strong>Nous abordons 2027 avec prudence sur les actions : l'Europe garde l'avantage de valorisations plus basses, mais un pétrole durablement cher la toucherait davantage que les États-Unis.</strong></p>  <h2>Taux : la Fed inquiète, la France paie plus cher</h2>
+  <p class=""><strong>La Fed prépare de nouvelles hausses, et ne s'interdit pas d'aller plus vite.</strong> Le compte rendu de la réunion des 8 et 9/12, publié le 30/12, montre que <a class="lien" href="https://finance.yahoo.com/economy/policy/articles/fed-minutes-detail-debate-over-110136021.html" title="Source : Reuters via Yahoo Finance" target="_blank" rel="noopener">presque tous ses responsables jugent nécessaires d&#x27;autres relèvements</a> en 2027. La plupart estiment que le reflux de l'inflation vers l'objectif de 2.0% est à l'arrêt, et certains se disent prêts à des hausses supérieures à 25 points de base. L'emploi ne justifie pas de pause : les inscriptions hebdomadaires au chômage <a class="lien" href="https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html" title="Source : CNBC" target="_blank" rel="noopener">restent très basses, à 188,000</a>.</p><p class=""><strong>Les marchés ont ajusté leurs attentes.</strong> D'après les contrats à terme, nous calculons une probabilité de 89.6% pour une hausse de 25 points de base le 27/01, contre 85.0% une semaine plus tôt. Pour mars, une seconde hausse est le scénario le plus probable, à 75.1%. Le taux américain à 10 ans, à 5.1% le 30/12, a encore pris plus de 14 points de base le lendemain, sous l'effet du pétrole et des droits de douane. L'euro en souffre : il revient à 1.0597 USD le 31/12, soit un recul de 9.8% en 2026.</p><p class="">En Europe, l'OAT à 10 ans atteint 4.8% le 30/12 et le Bund 3.4% ; l'écart s'élargit à 137 points de base, contre 134 une semaine plus tôt. La loi de finances pour 2027 a pourtant été <a class="lien" href="https://www.legifiscal.fr/actualites-fiscales/4817-loi-finances-2027-conseil-constitutionnel-valide-essentiel-plafond-indemnites-rupture.html" title="Source : LégiFiscal" target="_blank" rel="noopener">validée pour l&#x27;essentiel par le Conseil constitutionnel</a> le 30/12, ce qui donne au pays un budget dès le début de l'année. Deux rendez-vous sont à suivre : l'inflation de la zone euro le 06/01 et <a class="lien" href="https://www.moneyvox.fr/bourse/actualites/111948/cac-40-en-baisse-ce-qui-est-attendu-en-2027-le-journal-de-la-bourse-du-jeudi-31-decembre-2026" title="Source : MoneyVox" target="_blank" rel="noopener">le rapport sur l&#x27;emploi américain le 08/01</a>. <strong>Nous estimons que la Fed relèvera ses taux en janvier, et qu'un nouveau choc pétrolier renforcerait ce scénario ; nous restons prudents sur les obligations longues, françaises en particulier.</strong></p>  <h2>Focus : élections présidentielles françaises</h2>
+  <p>Les cinq candidats en tête du dernier sondage publié (Toluna Harris Interactive, 20/12/2026, avec Gabriel Attal et Édouard Philippe ;
+  3 hypothèses testées), au 1er tour, en % des exprimés. Médiane de tous les instituts
+  du 03/11/2026 au 17/12/2026 (8 instituts) :
+Marine Le Pen 33.0 % · Jean-Luc Mélenchon 18.3 % · David Lisnard 15.0 % · Raphaël Glucksmann 12.0 % · Édouard Philippe 9.3 %.</p>
+  <div class="deux sondages"><div class="col">
+    <table class="bande"><tr><td class="g">Dernier sondage</td><td class="centre">Toluna Harris Interactive</td><td class="d">20/12/2026</td></tr></table>
+    <img class="graph" src="graphiques/sondages_barres.svg?v=7809db1d" alt=""></div>
+    <div class="col">
+    <table class="bande"><tr><td class="g">Historique des sondages</td><td class="centre">Médiane 45J</td><td class="d">17/12/2026</td></tr></table>
+    <img class="graph" src="graphiques/sondages_tendance.svg?v=7809db1d" alt=""></div></div>
+  <div class="leg-focus"><span><i style="background:#003366"></i>M. Le Pen</span><span><i style="background:#0099DB"></i>J.-L. Mélenchon</span><span><i style="background:#7FA9CF"></i>D. Lisnard</span><span><i style="background:#2C3F4F"></i>R. Glucksmann</span><span><i style="background:#A9CFE8"></i>É. Philippe</span><span><i style="background:#CACFD3"></i>Autres</span></div>
+  <div class="source">Source : J&#39;le savais (notices de la Commission des sondages) et Swipe Your President (médiane), via data.gouv.fr. Dernière vague : Toluna Harris Interactive pour M6, RTL et L’Express, publiée le 20/12/2026, terrain du 15/12/2026 au 17/12/2026, 2059 inscrits, notice n° 10442.</div></section><section class="chapitre" id="gps"><div class="notes-bas"></div>
+  <h1>Signal GPS – valeurs extrêmes</h1>
+  <div class="gps-entete">
+    <div class="gps-legende">      <div><strong>GPS</strong> : calculé sur les moyennes mobiles de 10, 20, 50, 100, 150 et 200 séances</div>
+      <div><strong>Régime</strong> : Baisse (B), Controverse (C), Accélération (A) ou Pause (P)</div>
+      <div><strong>Grade</strong> : Compris entre 0 et 100, reflète la performance du titre</div>
+    </div>
+  </div>  <div class="tt1 gps-zone">Valeurs européennes</div>
+  <table class="grand gps">
+    <colgroup><col class="c-val"><col class="c-ind"><col class="c-cours"><col class="c-var"><col class="c-var"><col class="c-var"><col class="c-var"><col class="c-var"><col class="c-var"><col class="c-var"><col class="c-var"></colgroup>
+    <thead><tr><th class="g" rowspan="2">Valeur</th><th rowspan="2">Indice</th><th rowspan="2">Cours au<br>31/12<br>EUR</th><th colspan="2">Variations (%)</th><th colspan="3">Régime</th><th colspan="3">Grade</th></tr>
+      <tr><th>7J</th><th>1M</th><th>31/12</th><th>7J</th><th>1M</th><th>31/12</th><th>7J</th><th>1M</th></tr></thead>
+    <tbody>      <tr><td class="g b">EUROFINS SCIENTIFIC</td><td>CAC 40</td><td>94.7</td><td>+0.6</td><td>+9.1</td><td class="reg reg-A">A</td><td class="reg reg-A">A</td><td class="reg reg-P">P</td><td>91.0</td><td>89.3</td><td>73.1</td></tr>      <tr><td class="g b">THALES</td><td>CAC 40</td><td>288.7</td><td>+2.0</td><td>+21.4</td><td class="reg reg-A">A</td><td class="reg reg-A">A</td><td class="reg reg-P">P</td><td>90.6</td><td>90.8</td><td>50.6</td></tr>      <tr><td class="g b">AXA</td><td>CAC 40, Euro Stoxx 50</td><td>49.0</td><td>+0.6</td><td>+7.2</td><td class="reg reg-A">A</td><td class="reg reg-A">A</td><td class="reg reg-A">A</td><td>87.0</td><td>79.5</td><td>61.6</td></tr>      <tr><td class="g b">BMW</td><td>Euro Stoxx 50</td><td>62.7</td><td>+0.1</td><td>+7.2</td><td class="reg reg-C">C</td><td class="reg reg-C">C</td><td class="reg reg-B">B</td><td>84.8</td><td>81.2</td><td>53.9</td></tr>      <tr><td class="g b">MUNICH RE</td><td>Euro Stoxx 50</td><td>600.0</td><td>+0.7</td><td>+2.8</td><td class="reg reg-A">A</td><td class="reg reg-A">A</td><td class="reg reg-A">A</td><td>84.4</td><td>79.7</td><td>85.6</td></tr>      <tr class="groupe"><td colspan="11">...</td></tr>      <tr><td class="g b">INFINEON</td><td>Euro Stoxx 50</td><td>49.4</td><td>+0.4</td><td>+11.3</td><td class="reg reg-C">C</td><td class="reg reg-C">C</td><td class="reg reg-B">B</td><td>30.9</td><td>28.6</td><td>10.2</td></tr>      <tr><td class="g b">ENI</td><td>Euro Stoxx 50</td><td>25.1</td><td>+2.6</td><td>+1.7</td><td class="reg reg-A">A</td><td class="reg reg-P">P</td><td class="reg reg-P">P</td><td>28.7</td><td>19.4</td><td>18.9</td></tr>      <tr><td class="g b">CARREFOUR</td><td>CAC 40</td><td>13.3</td><td>-0.2</td><td>-3.0</td><td class="reg reg-B">B</td><td class="reg reg-B">B</td><td class="reg reg-B">B</td><td>27.5</td><td>22.4</td><td>26.1</td></tr>      <tr><td class="g b">AB INBEV</td><td>Euro Stoxx 50</td><td>69.6</td><td>-1.2</td><td>-2.4</td><td class="reg reg-P">P</td><td class="reg reg-B">B</td><td class="reg reg-P">P</td><td>25.3</td><td>24.5</td><td>35.2</td></tr>      <tr><td class="g b">KERING</td><td>CAC 40</td><td>145.4</td><td>-3.8</td><td>-15.9</td><td class="reg reg-B">B</td><td class="reg reg-B">B</td><td class="reg reg-B">B</td><td>12.7</td><td>11.2</td><td>24.6</td></tr>    </tbody>
+  </table>  <div class="tt1 gps-zone">Valeurs américaines</div>
+  <table class="grand gps">
+    <colgroup><col class="c-val"><col class="c-ind"><col class="c-cours"><col class="c-var"><col class="c-var"><col class="c-var"><col class="c-var"><col class="c-var"><col class="c-var"><col class="c-var"><col class="c-var"></colgroup>
+    <thead><tr><th class="g" rowspan="2">Valeur</th><th rowspan="2">Indice</th><th rowspan="2">Cours au<br>31/12<br>EUR</th><th colspan="2">Variations (%)</th><th colspan="3">Régime</th><th colspan="3">Grade</th></tr>
+      <tr><th>7J</th><th>1M</th><th>31/12</th><th>7J</th><th>1M</th><th>31/12</th><th>7J</th><th>1M</th></tr></thead>
+    <tbody>      <tr><td class="g b">COPART</td><td>Nasdaq 100</td><td>32.0</td><td>-0.6</td><td>+6.2</td><td class="reg reg-A">A</td><td class="reg reg-A">A</td><td class="reg reg-C">C</td><td>89.2</td><td>91.8</td><td>86.9</td></tr>      <tr><td class="g b">PALO ALTO NETWORKS</td><td>Nasdaq 100</td><td>485.2</td><td>+2.6</td><td>+27.3</td><td class="reg reg-A">A</td><td class="reg reg-A">A</td><td class="reg reg-P">P</td><td>86.9</td><td>81.4</td><td>55.5</td></tr>      <tr><td class="g b">APPLOVIN</td><td>Nasdaq 100</td><td>465.5</td><td>-2.5</td><td>+20.6</td><td class="reg reg-A">A</td><td class="reg reg-A">A</td><td class="reg reg-C">C</td><td>84.1</td><td>84.7</td><td>63.5</td></tr>      <tr><td class="g b">DISNEY</td><td>Dow 30</td><td>125.6</td><td>-2.3</td><td>+3.5</td><td class="reg reg-A">A</td><td class="reg reg-A">A</td><td class="reg reg-A">A</td><td>83.5</td><td>83.4</td><td>96.5</td></tr>      <tr><td class="g b">COMCAST</td><td>Nasdaq 100</td><td>25.7</td><td>-0.3</td><td>+6.6</td><td class="reg reg-A">A</td><td class="reg reg-A">A</td><td class="reg reg-C">C</td><td>82.5</td><td>79.1</td><td>65.0</td></tr>      <tr class="groupe"><td colspan="11">...</td></tr>      <tr><td class="g b">MICRON TECHNOLOGY</td><td>Nasdaq 100</td><td>641.7</td><td>-10.5</td><td>-1.5</td><td class="reg reg-B">B</td><td class="reg reg-A">A</td><td class="reg reg-P">P</td><td>21.3</td><td>31.6</td><td>6.4</td></tr>      <tr><td class="g b">APPLIED MATERIALS</td><td>Nasdaq 100</td><td>270.1</td><td>-3.8</td><td>-13.7</td><td class="reg reg-B">B</td><td class="reg reg-B">B</td><td class="reg reg-B">B</td><td>20.5</td><td>21.7</td><td>15.2</td></tr>      <tr><td class="g b">ROSS STORES</td><td>Nasdaq 100</td><td>184.5</td><td>+0.9</td><td>-9.7</td><td class="reg reg-B">B</td><td class="reg reg-B">B</td><td class="reg reg-P">P</td><td>15.8</td><td>17.8</td><td>14.7</td></tr>      <tr><td class="g b">MERCK &amp; CO.</td><td>Dow 30</td><td>129.6</td><td>-1.1</td><td>-3.4</td><td class="reg reg-P">P</td><td class="reg reg-P">P</td><td class="reg reg-P">P</td><td>15.1</td><td>15.9</td><td>18.3</td></tr>      <tr><td class="g b">CADENCE DESIGN SYSTEMS</td><td>Nasdaq 100</td><td>253.1</td><td>-4.1</td><td>-12.6</td><td class="reg reg-B">B</td><td class="reg reg-B">B</td><td class="reg reg-B">B</td><td>14.7</td><td>29.8</td><td>28.2</td></tr>    </tbody>
+  </table>  <div class="tt1 gps-zone">Valeurs asiatiques</div>
+  <p class="gps-attente">Work in progress</p>
+</section><section class="chapitre" id="macro"><div class="notes-bas"></div>  <h1>Environnement macro-économique</h1>
+  <div class="deux">
+    <div class="col">      <div class="tt2">Croissance du PIB par zone géographique</div>
+      <table class="data">
+  <thead><tr><th class="g">Variation (%)</th><th>2024</th><th>2025E</th><th>2026E</th><th>2027E</th></tr></thead>
+  <tbody><tr><td class="g b">Etats-Unis</td><td>3.00</td><td>2.30</td><td>2.30</td><td>2.30</td></tr><tr><td class="g b">Zone euro</td><td>1.20</td><td>1.20</td><td>1.10</td><td>1.20</td></tr><tr><td class="g b">Royaume-Uni</td><td>1.10</td><td>1.20</td><td>1.30</td><td>1.20</td></tr><tr><td class="g b">Japon</td><td>0.10</td><td>1.20</td><td>0.70</td><td>0.70</td></tr><tr><td class="g b">Chine</td><td>5.00</td><td>5.00</td><td>4.50</td><td>4.00</td></tr><tr><td class="g b">Inde</td><td>7.20</td><td>7.80</td><td>7.00</td><td>7.00</td></tr><tr><td class="g b">Brésil</td><td>3.40</td><td>2.30</td><td>2.20</td><td>1.90</td></tr><tr><td class="g b">Russie</td><td>4.90</td><td>1.00</td><td>0.90</td><td>0.90</td></tr><tr><td class="g b">Monde</td><td>3.50</td><td>3.50</td><td>3.10</td><td>3.40</td></tr></tbody>
+</table><div class="source">Source : FMI (World Economic Outlook)</div>
+    </div>
+    <div class="col">
+      <div class="tt2">Taux d'intérêt</div>
+      <table class="data taux">
+        <thead><tr><th class="g">Taux (%)</th><th>31/12</th><th>7D</th><th>1M</th><th>YTD</th><th>LTM</th></tr></thead>
+        <tbody><tr><td class="g b">Taux directeur UE</td><td class="d">2.75/2.90/3.15</td><td class="d">0.00</td><td class="d">+0.25</td><td class="d">+0.75</td><td class="d">+0.75</td></tr><tr><td class="g b">Taux directeur US</td><td class="d">4.00/4.14/4.25</td><td class="d">0.00</td><td class="d">+0.25</td><td class="d">+0.50</td><td class="d">+0.50</td></tr><tr><td class="g b">€STR (au 30/12)</td><td class="d">2.70</td><td class="d">-0.01</td><td class="d">+0.25</td><td class="d">+0.78</td><td class="d">+0.78</td></tr><tr><td class="g b">SOFR (au 30/12)</td><td class="d">4.20</td><td class="d">-0.02</td><td class="d">+0.17</td><td class="d">+0.33</td><td class="d">+0.33</td></tr><tr><td class="g b">10 ans UE (au 29/12)</td><td class="d">3.95</td><td class="d">+0.05</td><td class="d">+0.07</td><td class="d">+0.63</td><td class="d">+0.63</td></tr><tr><td class="g b">10 ans FR (au 30/12)</td><td class="d">4.75</td><td class="d">+0.10</td><td class="d">+0.10</td><td class="d">+1.19</td><td class="d">+1.19</td></tr><tr><td class="g b">10 ans DE (au 30/12)</td><td class="d">3.38</td><td class="d">+0.06</td><td class="d">+0.04</td><td class="d">+0.44</td><td class="d">+0.44</td></tr><tr><td class="g b">10 ans US (au 30/12)</td><td class="d">5.06</td><td class="d">+0.02</td><td class="d">+0.13</td><td class="d">+0.88</td><td class="d">+0.88</td></tr></tbody>
+      </table><div class="note">Variations en points de pourcentage ; taux directeurs : taux de refinancement BCE, taux effectif Fed funds.</div><div class="source">Source : FRED (Taux directeur UE, Taux directeur US, SOFR, 10 ans US), BCE (€STR, 10 ans UE), Banque de France (10 ans FR), Bundesbank (10 ans DE) ; valeurs au 31/12/2026</div>    </div>
+  </div>
+  <div class="deux">
+    <div class="col">
+      <div class="tt2">Croissance dans la zone euro</div>
+      <table class="data">
+  <thead><tr><th class="g">Variation (%)</th><th>2024</th><th>2025E</th><th>2026E</th><th>2027E</th></tr></thead>
+  <tbody><tr><td class="g b">Allemagne</td><td>0.00</td><td>0.20</td><td>1.30</td><td>1.10</td></tr><tr><td class="g b">France</td><td>1.40</td><td>0.90</td><td>0.40</td><td>0.70</td></tr><tr><td class="g b">Italie</td><td>0.80</td><td>0.50</td><td>0.80</td><td>0.60</td></tr><tr><td class="g b">Espagne</td><td>3.70</td><td>2.60</td><td>2.50</td><td>1.80</td></tr><tr><td class="g b">Pologne</td><td>3.20</td><td>3.70</td><td>3.40</td><td>2.50</td></tr><tr><td class="g b">Portugal</td><td>2.20</td><td>1.90</td><td>2.10</td><td>1.90</td></tr><tr><td class="g b">Zone euro</td><td>1.20</td><td>1.20</td><td>1.10</td><td>1.20</td></tr></tbody>
+</table><div class="source">Source : FMI (World Economic Outlook)</div>
+    </div>
+    <div class="col">
+      <div class="tt2">Prévisions – Taux, change et matières premières</div>
+      <table class="data">        <thead><tr><th class="g">Moyenne annuelle</th><th>2025</th><th>31/12</th><th>2026E</th><th>2027E</th></tr></thead>
+        <tbody><tr><td class="g b">Taux directeur zone euro (%)</td><td>2.42</td><td>2.90</td><td>1.91</td><td>2.67</td></tr><tr><td class="g b">Taux directeur US (%)</td><td>3.64</td><td>4.14</td><td>4.10</td><td>4.60</td></tr><tr><td class="g b">Taux à 10 ans Bund (%)</td><td>2.61</td><td>3.38</td><td>3.11</td><td>3.40</td></tr><tr><td class="g b">Taux à 10 ans OAT (%)</td><td>3.37</td><td>4.75</td><td>3.99</td><td>4.66</td></tr><tr><td class="g b">Taux à 10 ans US (%)</td><td>4.29</td><td>5.06</td><td>4.61</td><td>5.14</td></tr><tr><td class="g b">Inflation zone euro (%)</td><td>2.10</td><td>3.60</td><td>3.00</td><td>2.60</td></tr><tr><td class="g b">Inflation US (%)</td><td>2.70</td><td>3.70</td><td>3.60</td><td>2.80</td></tr><tr><td class="g b">Euro/USD</td><td>1.1121</td><td>1.0597</td><td>1.1912</td><td>1.1564</td></tr><tr><td class="g b">Brent (USD/b)</td><td>69.10</td><td>90.30</td><td>96.20</td><td>85.20</td></tr></tbody>
+      </table><div class="source">Source : FRED, FMI (World Economic Outlook), BCE, EIA (Short-Term Energy Outlook), OCDE (Perspectives économiques) ; actuel : séries du tableau des taux et des graphiques Pétrole et Change, FRED (inflation)</div>    </div>
+  </div>
+  <div class="deux">
+    <div class="col">
+      <table class="bande"><tr><td class="g">Brent (baril)</td><td class="mil">USD</td><td class="val">90.33</td><td class="d">31/12/2026</td></tr></table>
+      <img class="graph" src="graphiques/petrole.svg?v=7809db1d" alt=""><div class="source">Source : Yahoo Finance (BZ=F), clôture quotidienne</div>    </div>
+    <div class="col">
+      <table class="bande"><tr><td class="g">EUR / USD</td><td class="mil"></td><td class="val">1.0597</td><td class="d">31/12/2026</td></tr></table>
+      <img class="graph" src="graphiques/change.svg?v=7809db1d" alt=""><div class="source">Source : Yahoo Finance (EURUSD=X), clôture quotidienne</div>    </div>
+  </div>    <div class="deux">
+      <div class="col">
+        <table class="bande"><tr><td class="g">Or (Once)</td><td class="mil">USD</td><td class="val">3,596.70</td><td class="d">31/12/2026</td></tr></table>        <img class="graph" src="graphiques/or.svg?v=7809db1d" alt="">
+        <div class="source">Source : Yahoo Finance (contrat à terme GC=F, clôtures quotidiennes) ; USD l'once</div>
+      </div>
+      <div class="col">        <table class="bande"><tr><td class="g">Taux directeurs</td><td class="centre">BCE 2.90 % · FED 4.14 %</td><td class="d">31/12/2026</td></tr></table>
+        <img class="graph" src="graphiques/differentiel.svg?v=7809db1d" alt=""><div class="source">Source : FRED (DFEDTARU, ECBMRRFR)</div>      </div>
+    </div>  <section class="macro-suite">
+    <h1>Environnement macro-économique</h1>    <h2>Taux obligataires</h2>  <div class="deux">    <div class="col">      <table class="bande"><tr><td class="g">Courbe de taux français (OAT)</td><td class="d">31/12/2026</td></tr></table>      <img class="graph" src="graphiques/courbe_fr.svg?v=7809db1d" alt="">
+      <div class="source">Source : Banque de France (taux de l&#39;échéance constante) ; taux en %, maturités en années</div>    </div>    <div class="col">      <table class="bande"><tr><td class="g">Courbe de taux américains (TBOND)</td><td class="d">31/12/2026</td></tr></table>      <img class="graph" src="graphiques/courbe_us.svg?v=7809db1d" alt="">
+      <div class="source">Source : FRED (Trésor américain, taux à échéance constante) ; taux en %, maturités en années</div>    </div>  </div>
+    <div class="deux">
+      <div class="col">
+        <table class="bande"><tr><td class="g">Spread 10Y</td><td class="centre serre">FR 137.10 · ES 50.00 · IT 107.70 · PT 38.00</td><td class="d">31/12/2026</td></tr></table>
+        <img class="graph" src="graphiques/spread.svg?v=7809db1d" alt="">
+        <div class="source">Source : Banque de France, Bundesbank, Banco de España, Banque d'Italie, Banco de Portugal (rendements 10 ans) ; points de base ; Espagne : dernière valeur du 28/12/2026 ; Italie : dernière valeur du 30/11/2026 ; Portugal : dernière valeur du 23/12/2026</div>
+      </div>
+      <div class="col">        <table class="bande"><tr><td class="g">Taux 10Y</td><td class="centre">FR - · DE - · US 5.06</td><td class="d">31/12/2026</td></tr></table>
+        <img class="graph" src="graphiques/taux10.svg?v=7809db1d" alt="">
+        <div class="source">Source : Banque de France (TEC 10 ans), Bundesbank (Bund 10 ans), FRED (DGS10) ; taux en %</div>
+      </div>
+    </div>
+    <h2>Anticipations de taux de la Fed</h2>
+    <div class="tt1 fw-entete">Fourchette actuelle : 4.00 – 4.25 %<br>Prochaine réunion du FOMC : 27 janvier 2027</div>
+    <div class="deux">
+      <div class="col">
+        <table class="bande"><tr><td class="g">Taux cible</td><td class="d">31/12/2026</td></tr></table><img class="graph" src="graphiques/fedwatch.svg?v=7809db1d" alt="">        <div class="source">Source : contrats Fed Funds 30 jours (Yahoo Finance) et FRED ; calcul selon la méthode CME FedWatch</div>      </div>
+      <div class="col">
+        <table class="bande"><tr><td class="g">Historique des anticipations</td><td class="d">31/12/2026</td></tr></table><img class="graph" src="graphiques/fedwatch_historique.svg?v=7809db1d" alt="">        <div class="source">Source : contrats Fed Funds 30 jours (Yahoo Finance) et FRED ; calcul selon la méthode CME FedWatch</div>      </div>
+    </div>
+  <div class="tt2 fw-titre">Taux cible par réunion</div>  <table class="data fw">
+    <thead><tr><th class="g">Réunion</th><th>3.75 – 4.00</th><th>4.00 – 4.25</th><th>4.25 – 4.50</th><th>4.50 – 4.75</th><th>4.75 – 5.00</th><th>5.00 – 5.25</th><th>5.25 – 5.50</th><th>5.50 – 5.75</th></tr></thead>
+    <tbody>      <tr><td class="g b">27/01/2027</td><td class="">0.00%</td><td class="p2">10.44%</td><td class="p1">89.56%</td><td class="">0.00%</td><td class="">0.00%</td><td class="">0.00%</td><td class="">0.00%</td><td class="">0.00%</td></tr>      <tr><td class="g b">17/03/2027</td><td class="">0.00%</td><td class="p2">1.68%</td><td class="p2">23.20%</td><td class="p1">75.12%</td><td class="">0.00%</td><td class="">0.00%</td><td class="">0.00%</td><td class="">0.00%</td></tr>      <tr><td class="g b">28/04/2027</td><td class="">0.00%</td><td class="">0.85%</td><td class="p2">12.59%</td><td class="p1">49.53%</td><td class="p2">37.02%</td><td class="">0.00%</td><td class="">0.00%</td><td class="">0.00%</td></tr>      <tr><td class="g b">09/06/2027</td><td class="">0.00%</td><td class="">0.41%</td><td class="">6.56%</td><td class="p2">30.53%</td><td class="p1">43.46%</td><td class="p2">19.04%</td><td class="">0.00%</td><td class="">0.00%</td></tr>      <tr><td class="g b">28/07/2027</td><td class="">0.00%</td><td class="">0.32%</td><td class="">5.20%</td><td class="p2">25.22%</td><td class="p1">40.59%</td><td class="p2">24.45%</td><td class="">4.22%</td><td class="">0.00%</td></tr>      <tr><td class="g b">15/09/2027</td><td class="">0.00%</td><td class="">0.30%</td><td class="">4.81%</td><td class="p2">23.62%</td><td class="p1">39.36%</td><td class="p2">25.74%</td><td class="">5.83%</td><td class="">0.34%</td></tr>      <tr><td class="g b">17/11/2027</td><td class="">0.05%</td><td class="">1.09%</td><td class="">8.13%</td><td class="p2">26.40%</td><td class="p1">36.96%</td><td class="p2">22.23%</td><td class="">4.86%</td><td class="">0.28%</td></tr>    </tbody>
+  </table>
+  <div class="source">Source : contrats Fed Funds 30 jours (Yahoo Finance) et FRED ; calcul selon la méthode CME FedWatch</div>  </section>
+</section><section class="chapitre" id="marches"><div class="notes-bas"></div>  <h1>Cours et valorisation des marchés</h1>  <div class="deux haut">
+    <div class="col">
+      <h2>Europe</h2>      <table class="bande"><tr><td class="g">CAC 40</td><td class="d">8,377.9 points le 31/12/2026</td></tr></table>
+      <img class="graph" src="graphiques/indice_0.svg?v=7809db1d" alt=""><div class="source">Source : Yahoo Finance (clôtures quotidiennes au 31/12/2026)</div>      <table class="bande"><tr><td class="g">EUROSTOXX 50</td><td class="d">6,300.8 points le 31/12/2026</td></tr></table>
+      <img class="graph" src="graphiques/indice_1.svg?v=7809db1d" alt=""><div class="source">Source : Yahoo Finance (clôtures quotidiennes au 31/12/2026)</div>      <div class="tt2 espace">Variations sectorielles du STOXX Europe 600</div>
+      <table class="grand secteurs">
+        <thead><tr><th class="g">Variation (%)</th><th>7D</th><th>1M</th><th>YTD</th><th>LTM</th></tr></thead>
+        <tbody><tr class=""><td class="g">Énergie</td><td>2.9</td><td>6.0</td><td>41.5</td><td>41.5</td></tr><tr class=""><td class="g">Matériaux de base</td><td>1.7</td><td>1.6</td><td>15.8</td><td>15.8</td></tr><tr class=""><td class="g">Technologie</td><td>1.2</td><td>5.4</td><td>17.5</td><td>17.5</td></tr><tr class=""><td class="g">Finance</td><td>0.8</td><td>1.5</td><td>10.7</td><td>10.7</td></tr><tr class="ref"><td class="g">STOXX EUROPE 600</td><td>0.6</td><td>2.9</td><td>11.9</td><td>11.9</td></tr><tr class=""><td class="g">Télécommunications</td><td>0.4</td><td>9.4</td><td>17.3</td><td>17.3</td></tr><tr class=""><td class="g">Industrie</td><td>0.3</td><td>5.3</td><td>8.8</td><td>8.8</td></tr><tr class=""><td class="g">Santé</td><td>0.2</td><td>2.4</td><td>14.2</td><td>14.2</td></tr><tr class=""><td class="g">Consommation de base</td><td>-0.1</td><td>-0.1</td><td>11.4</td><td>11.4</td></tr><tr class=""><td class="g">Services aux collectivités</td><td>-0.2</td><td>2.2</td><td>20.3</td><td>20.3</td></tr><tr class=""><td class="g">Consommation discrétionnaire</td><td>-0.2</td><td>0.2</td><td>-7.4</td><td>-7.4</td></tr><tr class=""><td class="g">Immobilier</td><td>-0.6</td><td>2.6</td><td>1.0</td><td>1.0</td></tr></tbody>
+      </table><div class="source">Source : STOXX (indices de prix officiels des industries ICB, stoxx.com)</div>    </div>
+    <div class="col">
+      <h2>États-Unis</h2>      <table class="bande"><tr><td class="g">DOW 30</td><td class="d">49,520.8 points le 31/12/2026</td></tr></table>
+      <img class="graph" src="graphiques/indice_2.svg?v=7809db1d" alt=""><div class="source">Source : Yahoo Finance (clôtures quotidiennes au 31/12/2026)</div>      <table class="bande"><tr><td class="g">NASDAQ 100</td><td class="d">27,264.4 points le 31/12/2026</td></tr></table>
+      <img class="graph" src="graphiques/indice_3.svg?v=7809db1d" alt=""><div class="source">Source : Yahoo Finance (clôtures quotidiennes au 31/12/2026)</div>      <div class="tt2 espace">Variations sectorielles du S&amp;P 500</div>
+      <table class="grand secteurs">
+        <thead><tr><th class="g">Variation (%)</th><th>7D</th><th>1M</th><th>YTD</th><th>LTM</th></tr></thead>
+        <tbody><tr class=""><td class="g">Énergie</td><td>1.1</td><td>0.8</td><td>40.3</td><td>40.3</td></tr><tr class=""><td class="g">Santé</td><td>-1.0</td><td>-2.0</td><td>16.1</td><td>16.1</td></tr><tr class=""><td class="g">Consommation de base</td><td>-1.3</td><td>-3.6</td><td>13.1</td><td>13.1</td></tr><tr class=""><td class="g">Matériaux</td><td>-1.6</td><td>-5.6</td><td>7.9</td><td>7.9</td></tr><tr class=""><td class="g">Consommation discrétionnaire</td><td>-1.8</td><td>-2.9</td><td>-2.2</td><td>-2.2</td></tr><tr class=""><td class="g">Finance</td><td>-2.1</td><td>-3.5</td><td>0.2</td><td>0.2</td></tr><tr class="ref"><td class="g">S&amp;P 500</td><td>-2.3</td><td>-1.3</td><td>6.1</td><td>6.1</td></tr><tr class=""><td class="g">Services aux collectivités</td><td>-2.5</td><td>-2.2</td><td>-0.2</td><td>-0.2</td></tr><tr class=""><td class="g">Industrie</td><td>-2.5</td><td>-0.9</td><td>6.6</td><td>6.6</td></tr><tr class=""><td class="g">Technologies de l&#39;information</td><td>-2.7</td><td>0.7</td><td>13.2</td><td>13.2</td></tr><tr class=""><td class="g">Immobilier</td><td>-3.2</td><td>0.0</td><td>8.3</td><td>8.3</td></tr><tr class=""><td class="g">Services de communication</td><td>-3.5</td><td>4.3</td><td>-3.2</td><td>-3.2</td></tr></tbody>
+      </table><div class="source">Source : Yahoo Finance, cours des ETF Select Sector SPDR et SPDR S&amp;P 500</div>    </div>
+  </div>  <div class="deux haut">
+    <div class="col">
+      <div class="tt2 espace">Variation des indices</div>
+      <table class="grand var-ind">
+        <thead><tr><th class="g">Variation (%)</th><th>7D</th><th>1M</th><th>YTD</th><th>LTM</th></tr></thead>
+        <tbody><tr><td class="g b">CAC 40</td><td>-0.1</td><td>2.8</td><td>2.8</td><td>2.8</td></tr><tr><td class="g b">SBF 120</td><td>0.0</td><td>3.6</td><td>3.0</td><td>3.0</td></tr><tr><td class="g b">EUROSTOXX 50</td><td>0.7</td><td>3.4</td><td>8.7</td><td>8.7</td></tr><tr><td class="g b">DOW 30</td><td>-2.0</td><td>-2.6</td><td>3.0</td><td>3.0</td></tr><tr><td class="g b">NASDAQ 100</td><td>-2.6</td><td>0.7</td><td>8.0</td><td>8.0</td></tr><tr><td class="g b">NIKKEI 225</td><td>1.4</td><td>1.6</td><td>21.3</td><td>21.3</td></tr><tr><td class="g b">HANG SENG</td><td>0.3</td><td>-0.6</td><td>-11.1</td><td>-11.1</td></tr></tbody>
+      </table><div class="source">Source : Yahoo Finance (clôtures quotidiennes au 31/12/2026) ; Nikkei 225 et Hang Seng en monnaie locale</div>    </div>
+    <div class="col">
+      <div class="tt2 espace">Valorisation des marchés</div>
+      <table class="data valo">
+        <thead><tr><th></th><th>Zone euro<br>(Euro Stoxx 50)</th><th>France<br>(CAC 40)</th><th>Etats-Unis<br>(S&amp;P 500)</th></tr></thead>
+        <tbody>
+          <tr><td class="g it">Indices au 31/12/2026</td><td>6,300.8</td><td>8,377.9</td><td>7,265.6</td></tr>
+          <tr><td class="g b nw">Croissance BPA médiane</td><td></td><td></td><td></td></tr><tr><td class="g ind">2026/2025E</td><td>11.9%</td><td>6.8%</td><td>33.5%</td></tr><tr><td class="g ind">2027/2026E</td><td>10.8%</td><td>10.2%</td><td>16.4%</td></tr>          <tr><td class="g b nw">P/E médian</td><td></td><td></td><td></td></tr><tr><td class="g ind">2025</td><td>16.4</td><td>17.1</td><td>26.4</td></tr><tr><td class="g ind">2026E</td><td>16.0</td><td>14.8</td><td>19.8</td></tr><tr><td class="g ind">2027E</td><td>14.8</td><td>13.6</td><td>17.0</td></tr>        </tbody>
+      </table><div class="source">Source : médianes des valeurs (Euro Stoxx 50 et CAC 40), Yahoo Finance ; S&amp;P 500 : FactSet Earnings Insight du 18/12/2026. P/E sur le cours du 31/12/2026.</div>    </div>
+  </div>
+</section><section class="chapitre" id="actualites"><div class="notes-bas"></div><h1>Actualités Sectorielles</h1>  <div class="deux haut">
+    <div class="col">
+      <div class="boite-secteur">Énergie</div>      <table class="grand actu">
+        <thead><tr><th class="g">Valeurs préférées (%)</th><th>7D</th><th>1M</th><th>YTD</th><th>LTM</th></tr></thead>
+        <tbody><tr><td class="g b">TotalEnergies</td><td>+2.0</td><td>+1.7</td><td>+44.7</td><td>+44.7</td></tr><tr><td class="g b">Eni</td><td>+2.6</td><td>+1.7</td><td>+55.5</td><td>+55.5</td></tr></tbody>
+      </table>      <table class="grand actu">
+        <thead><tr><th class="g">Performance (%)</th><th>7D</th><th>1M</th><th>YTD</th><th>LTM</th></tr></thead>
+        <tbody><tr><td class="g b">Secteur</td><td>+2.9</td><td>+6.0</td><td>+41.5</td><td>+41.5</td></tr><tr><td class="g b">STOXX Europe 600</td><td>+0.6</td><td>+2.9</td><td>+11.9</td><td>+11.9</td></tr><tr><td class="g b">Performance relative</td><td>+2.2</td><td>+3.1</td><td>+29.6</td><td>+29.6</td></tr></tbody>
+      </table>    </div>
+    <div class="col">
+      <img class="graph" src="graphiques/secteur_0.svg?v=7809db1d" alt=""><div class="source">Source : STOXX (indices de prix officiels des industries ICB, stoxx.com)</div>    </div>
+  </div>  <h3 class="accroche">Énergie : premier secteur de 2026, de nouveau au cœur du conflit</h3>
+  <p class="corps"><strong>L'énergie termine 2026 en tête des secteurs européens, et la reprise de la guerre en Iran la replace au centre du jeu.</strong> L'indice STOXX Europe 600 Énergie gagne 41.5% sur l'année, soit 29.6 points de plus que le STOXX Europe 600, et encore 2.9% cette semaine. Le Brent a été porté par le blocage partiel d'Ormuz, puis par la menace de nouvelles frappes, <a class="lien" href="https://france24.com/fr/moyen-orient/20270102-%F0%9F%94%B4-en-direct-etats-unis-israel-frappent-nouveau-iran-donald-trump-eisenkot-hezbollah" title="Source : France 24" target="_blank" rel="noopener">devenues réalité dans la nuit du 1er au 02/01</a>. Avant cette escalade, les prévisions pour 2027 étaient plus sages : l'Agence américaine d'information sur l'énergie attendait <a class="lien" href="https://www.thenationalnews.com/business/energy/2027/01/01/brent-posts-biggest-annual-gain-in-five-years-as-iran-looms-over-2027/" title="Source : The National" target="_blank" rel="noopener">un Brent à 85.0 USD en moyenne</a> et Morgan Stanley un baril proche de 75.0 USD en fin d'année. <strong>Le secteur offre donc une protection contre le risque géopolitique à court terme, mais ses bénéfices de 2026 seront difficiles à égaler si le marché redevient excédentaire.</strong></p><p class="corps">TotalEnergies aborde cette période avec un bilan assaini. Son taux d'endettement est <a class="lien" href="https://www.sec.gov/Archives/edgar/data/0000879764/000110465926119833/tm2628392d1_ex99-1.htm" title="Source : SEC" target="_blank" rel="noopener">tombé à 9.1% à la fin de septembre</a>, contre 17.3% un an plus tôt. Le conflit a deux effets opposés : il soutient les prix, mais il a retiré 5.0% à la production du troisième trimestre sur un an, à 2,474.0 kbep/j, et freine encore les exportations de GNL par Ormuz. Le groupe continue aussi d'ajuster son portefeuille : il a signé le 14/12 <a class="lien" href="https://www.sikafinance.com/marches/congo-totalenergies-cede-a-perenco-sa-participation-de-65-dans-deux-champs-petroliers_66335" title="Source : Sika Finance" target="_blank" rel="noopener">la cession à Perenco de ses 65.0%</a> dans les champs congolais de Yanga et Sendji, qui produisent 6.0 kb/j, et a inauguré le 29/12 à Oman <a class="lien" href="https://lenergeek.com/2026/12/30/totalenergies-oman-327-mw-eolien-solaire-pdo" title="Source : L&#x27;EnerGeek" target="_blank" rel="noopener">327.0 MW d&#x27;éolien et de solaire</a>, détenus à 49.0%. Goldman Sachs attend 8.5 Mds USD de rachats d'actions en 2027. Le titre gagne 2.0% cette semaine et 44.7% en 2026. <strong>Le modèle GPS fait passer TotalEnergies en régime Accélération, mais avec un GRADE de 33.6, encore dans le bas du classement du CAC 40.</strong></p><p class="corps">Eni affiche la plus forte hausse des deux, de 2.6% cette semaine et de 55.5% en 2026. Le groupe a versé en 2026 une rémunération de 1.6 EUR par action, dividende exceptionnel compris, et remplace bien plus que sa production, avec <a class="lien" href="https://it.investing.com/news/stock-market-news/big-oil-europee-goldman-sachs-vede-piu-buyback-nel-2027-ma-eni-frena-3685974" title="Source : Investing.com" target="_blank" rel="noopener">un taux de remplacement des réserves de 251.0%</a>, le meilleur du secteur. La suite est moins généreuse : Goldman Sachs prévoit 3.6 Mds EUR de rachats d'actions en 2027, contre 3.8 Mds EUR en 2026, et aucun dividende exceptionnel, à cause d'un gaz européen attendu en baisse. Une nouvelle flambée du gaz démentirait cette hypothèse. <strong>Le modèle GPS place Eni en régime Accélération, avec un GRADE de 28.7. Trois éléments sont à suivre : 1) le trafic à Ormuz ; 2) les cours du gaz en Europe ; 3) les objectifs de rachats d'actions pour 2027.</strong></p>
+</section><section class="chapitre cas" id="cas"><div class="notes-bas"></div>
+  <h1>Cas d&#39;investissement</h1>  <div class="cas-bandeau reg-A">    <div class="cb c0">Eurofins Scientific</div>    <div class="cb c1">
+      <div>Objectif de cours <strong>78.6 EUR</strong></div>      <div>Cours de clôture <strong>94.7 EUR</strong></div>
+      <div>Potentiel de baisse <strong>17.0%</strong></div>
+    </div>    <div class="cb c2">
+      <div>Secteur <strong>Santé</strong></div>
+      <div>Pays <strong>France</strong></div>
+      <div>Capitalisation <strong>16.2 Mds EUR</strong></div>
+    </div>    <div class="cb c4">
+      <div>Bloomberg <strong>ERF FP</strong></div><div>Yahoo Finance <strong>ERF.PA</strong></div>      <div>ISIN <strong>FR0014000MR3</strong></div>
+    </div>
+    <div class="cb badge"><span>Accélération</span></div>  </div>  <div class="cas-chiffres">
+    <div class="cas-fin">
+    <table class="fin">
+      <thead><tr><th class="g">Au 31/12 (EUR)</th><th>2024</th><th>2025</th><th>2026E</th><th>2027E</th></tr></thead>
+      <tbody>        <tr><td class="g">CA (M)</td><td>6,951.0</td><td>7,296.0</td><td>7,630.0</td><td>8,177.0</td></tr>        <tr><td class="g">REX (M)</td><td>726.0</td><td>818.0</td><td>855.0</td><td>917.0</td></tr>        <tr><td class="g">RNpg publié (M)</td><td>406.0</td><td>475.0</td><td>776.0</td><td>893.0</td></tr>        <tr><td class="g">BPA retraité</td><td>2.1</td><td>3.9</td><td>4.2</td><td>4.8</td></tr>        <tr><td class="g">Dividende net</td><td>1.1</td><td>0.7</td><td>0.8</td><td>0.9</td></tr>        <tr><td class="g">P/E (x)</td><td>23.6</td><td>16.0</td><td>22.8</td><td>19.8</td></tr>        <tr><td class="g">P/Actif net (x)</td><td>3.3</td><td>3.7</td><td>3.2</td><td>2.8</td></tr>        <tr><td class="g">ROE retraité (%)</td><td>7.6%</td><td>10.5%</td><td>15.0%</td><td>15.1%</td></tr>        <tr><td class="g">Dettes fin./FPropres (%)</td><td>44.7%</td><td>70.5%</td><td>-</td><td>-</td></tr>      </tbody>
+    </table>
+    </div>
+    <div class="cas-graph">
+      <img class="graph" src="graphiques/cas_0.svg?v=7809db1d" alt="">
+    </div>
+  </div><div class="bloc-note"><div class="source">Source : Yahoo Finance, cours et capitalisation au 31/12/2026 : comptes publiés, consensus des analystes (CA, BPA), objectif de cours = moyenne de 13 analystes</div><div class="source">Avertissement : REX, RNpg, dividende, ROE, P/Actif net estimés calculés par l&#39;émetteur sur le consensus, faute de consensus publié</div>  </div>  <p class="cas-desc">Eurofins Scientific est un groupe mondial de laboratoires d'analyses. Ses activités sur neuf mois en 2026 : 1. l'alimentation et l'environnement (42.0% du chiffre d'affaires) ; 2. la biopharmacie (28.0%) ; 3. le diagnostic clinique (20.0%) ; 4. les produits de consommation et technologiques (10.0%). L'Europe pèse 52.0% des ventes, l'Amérique du Nord 36.0% et le reste du monde 11.0%.</p>
+  <h3 class="accroche">« Le laboratoire tient sa formule »</h3>
+  <p class="corps"><strong>Les marges progressent plus vite que les ventes.</strong> Au premier semestre 2026, <a class="lien" href="https://cdnmediaassets.eurofins.com/eurofins-corporate/media/fncg3zxz/eurofins-2026-half-year-results-press-release.pdf" title="Source : Eurofins" target="_blank" rel="noopener">le chiffre d&#x27;affaires augmente de 2.5%, à 3,701.0 M EUR</a>, mais le résultat net de 22.4%, à 302.0 M EUR. La marge d'EBITDA ajustée atteint 23.7%, contre 22.4% un an plus tôt, pour un objectif de 24.0% en 2027. Au troisième trimestre, <a class="lien" href="https://cdnmediaassets.eurofins.com/eurofins-corporate/media/r4lkpeor/eurofins-9m-2026-trading-update-press-release-final.pdf" title="Source : Eurofins" target="_blank" rel="noopener">la croissance organique remonte à 3.5%</a>.</p><p class="corps"><strong>Le groupe se recentre sur les sciences de la vie.</strong> Le 1/10, il a acquis <a class="lien" href="https://finance.yahoo.com/healthcare/articles/eurofins-completes-acquisition-element-materials-051500582.html" title="Source : Yahoo Finance" target="_blank" rel="noopener">les 27 laboratoires nord-américains d&#x27;Element</a>, pour 400.0 M USD, et cédé ses tests électriques à UL Solutions, pour 575.0 M EUR. Ce réseau spécialisé, en voie de numérisation, le distingue des concurrents plus diversifiés. Les flux de trésorerie avant achats de sites gagnent 32.6%, à 469.0 M EUR, et financent des rachats d'actions qui réduisent le capital. La dette nette, de 3,854.0 M EUR, représente 2.2 fois l'EBITDA.</p><p class="corps"><strong>La croissance et la gouvernance restent les points faibles.</strong> L'objectif annuel de croissance organique ne sera sans doute pas atteint, certains programmes cliniques n'ayant pas repris ; le groupe vise un retour à un rythme proche de 5.0% en 2027. La réglementation locale l'a aussi conduit à céder une activité clinique déficitaire aux Pays-Bas. La famille Martin détient <a class="lien" href="https://lessentieldeleco.fr/9517-eurofins-les-rachats-dactions-renforcent-la-famille-martin" title="Source : L&#x27;Essentiel de l&#x27;Éco" target="_blank" rel="noopener">36.5% du capital mais 69.7% des droits de vote</a>, et Jefferies reste à « sous-performance ». Le titre est retenu pour son GRADE de 91.0, le plus élevé du classement, en régime Accélération.</p>
+  <p class="corps valo"><strong><u>Côté valorisation</u> :</strong> Après une hausse de 51.7% en 2026, le titre se traite 22.8 fois le BPA attendu pour 2026 et 19.8 fois celui de 2027. L'objectif moyen de 13 analystes, à 78.6 EUR, est inférieur de 17.0% au cours : le marché paie déjà la réussite du plan 2027.</p><div class="cas-recap">
+    <div class="recap opp"><div class="recap-titre"><svg viewBox="0 0 24 24" width="9pt" height="9pt"><path d="M7 10v11H3V10h4zm0 0 4-8c1.7 0 3 1.3 3 3v4h5.4c1.3 0 2.2 1.2 1.9 2.4l-2 7.6c-.2.9-1 1.5-1.9 1.5H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Opportunités</div><p>Recentrage sur les sciences de la vie, avec l'achat des laboratoires d'Element</p><p>Réseau spécialisé et numérisé, face à des concurrents plus diversifiés</p><p>Cession des tests électriques à UL Solutions pour 575.0 M EUR</p><p>Marge d'EBITDA ajustée de 23.7%, proche de l'objectif de 2027</p><p>GRADE GPS le plus élevé du classement, en régime Accélération</p></div>
+    <div class="recap ris"><div class="recap-titre"><svg viewBox="0 0 24 24" width="9pt" height="9pt"><path d="M5 22V3m0 0 14 7-14 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Risques</div><p>Programmes cliniques non repris, croissance organique sous l'objectif</p><p>Gouvernance dominée par la famille Martin, 69.7% des droits de vote</p><p>Contraintes réglementaires locales dans le diagnostic clinique</p><p>Objectif moyen des analystes inférieur de 17.0% au cours</p></div>
+  </div></section><section class="chapitre cas" id="cas-2"><div class="notes-bas"></div>
+  <h1>Cas d&#39;investissement</h1>  <div class="cas-bandeau reg-A">    <div class="cb c0">Chevron</div>    <div class="cb c1">
+      <div>Objectif de cours <strong>241.5 USD</strong></div>      <div>Cours de clôture <strong>215.9 USD</strong></div>
+      <div>Potentiel de hausse <strong>11.9%</strong></div>
+    </div>    <div class="cb c2">
+      <div>Secteur <strong>Énergie</strong></div>
+      <div>Pays <strong>États-Unis</strong></div>
+      <div>Capitalisation <strong>421.2 Mds USD</strong></div>
+    </div>    <div class="cb c4">
+      <div>Bloomberg <strong>CVX US</strong></div><div>Yahoo Finance <strong>CVX</strong></div>      <div>ISIN <strong>US1667641005</strong></div>
+    </div>
+    <div class="cb badge"><span>Accélération</span></div>  </div>  <div class="cas-chiffres">
+    <div class="cas-fin">
+    <table class="fin">
+      <thead><tr><th class="g">Au 31/12 (USD)</th><th>2024</th><th>2025</th><th>2026E</th><th>2027E</th></tr></thead>
+      <tbody>        <tr><td class="g">CA (M)</td><td>193,414.0</td><td>184,432.0</td><td>249,427.0</td><td>236,383.0</td></tr>        <tr><td class="g">REX (M)</td><td>18,917.0</td><td>16,674.0</td><td>53,499.0</td><td>46,216.0</td></tr>        <tr><td class="g">RNpg publié (M)</td><td>17,661.0</td><td>12,299.0</td><td>36,109.0</td><td>31,123.0</td></tr>        <tr><td class="g">BPA retraité</td><td>9.7</td><td>7.3</td><td>18.3</td><td>16.2</td></tr>        <tr><td class="g">Dividende net</td><td>6.5</td><td>6.8</td><td>7.1</td><td>7.1</td></tr>        <tr><td class="g">P/E (x)</td><td>14.9</td><td>20.9</td><td>11.8</td><td>13.3</td></tr>        <tr><td class="g">P/Actif net (x)</td><td>2.5</td><td>2.3</td><td>2.0</td><td>1.9</td></tr>        <tr><td class="g">ROE retraité (%)</td><td>11.6%</td><td>6.6%</td><td>17.3%</td><td>13.8%</td></tr>        <tr><td class="g">Dettes fin./FPropres (%)</td><td>11.3%</td><td>17.7%</td><td>-</td><td>-</td></tr>      </tbody>
+    </table>
+    </div>
+    <div class="cas-graph">
+      <img class="graph" src="graphiques/cas_1.svg?v=7809db1d" alt="">
+    </div>
+  </div><div class="bloc-note"><div class="source">Source : Yahoo Finance, cours et capitalisation au 31/12/2026 : comptes publiés, consensus des analystes (CA, BPA), objectif de cours = moyenne de 25 analystes ; Financial Modeling Prep, consensus des analystes (REX, RNpg estimés)</div><div class="source">Avertissement : dividende estimé = dernier dividende trimestriel (1.78 USD) sur un an ; ROE, P/Actif net estimés calculés par l&#39;émetteur sur le consensus, faute de consensus publié</div>  </div>  <p class="cas-desc">Chevron est une compagnie pétrolière et gazière américaine intégrée. Ses activités au troisième trimestre 2026 : 1. l'exploration et la production (5.7 Mds USD de résultat), avec le bassin permien, le Kazakhstan, l'Australie et la Guyana ; 2. le raffinage et la chimie (4.9 Mds USD). Ses réserves prouvées atteignent 10.6 Mds de barils équivalent pétrole, dont 43.0% aux États-Unis.</p>
+  <h3 class="accroche">« Le baril et la bannière »</h3>
+  <p class="corps"><strong>La guerre dans le Golfe a effacé une année 2025 médiocre.</strong> En 2025, <a class="lien" href="https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm" title="Source : SEC" target="_blank" rel="noopener">le résultat net avait reculé de 30.4%, à 12,299.0 M USD</a>. Au troisième trimestre 2026, <a class="lien" href="https://www.sec.gov/Archives/edgar/data/0000093410/000009341026000196/a09302026ex9918-k.htm" title="Source : SEC" target="_blank" rel="noopener">le résultat ajusté atteint 10.4 Mds USD</a>, contre 3.6 Mds USD un an plus tôt, grâce au raffinage, dont la contribution passe de 1.1 à 4.9 Mds USD. La production recule pourtant de 2.6%, à 3,980.0 kbep/j.</p><p class="corps"><strong>Le rachat de Hess a renforcé sa position en Guyana, et le budget se tourne vers l'étranger.</strong> Chevron y détient 30.0% du bloc Stabroek. En 2027, <a class="lien" href="https://www.ogj.com/general-interest/economics-markets/news/55422818/chevron-sets-2027-capital-spending-budget-at-185-195-billion" title="Source : Oil &amp; Gas Journal (OGJ)" target="_blank" rel="noopener">il investira de 18.5 à 19.5 Mds USD</a>, avec 15.0% de moins dans le schiste américain et 9.0 Mds USD en mer. Ses coentreprises au Venezuela prévoient 7.0 Mds USD sur cinq ans. Les flux de trésorerie libres, de 12.0 Mds USD au troisième trimestre, couvrent 2.5 Mds USD de rachats d'actions et 3.5 Mds USD de dividendes.</p><p class="corps"><strong>La géopolitique est à la fois le moteur et le risque.</strong> <a class="lien" href="https://thenationalnews.com/business/energy/2027/01/02/oil-prices-expected-to-surge-further-after-latest-strikes-on-iran" title="Source : The National" target="_blank" rel="noopener">La reprise des frappes en Iran, le 02/01</a>, devrait soutenir le baril, mais le conflit a déjà réduit la production. Au Venezuela, l'activité dépend des autorisations américaines. La sortie de Hess Midstream <a class="lien" href="https://www.fool.com/investing/2026/10/07/chevron-is-offloading-hess-midstream-and-taking-a-3-billion-to-4-billion-hit-heres-what-it-means-for-cvx-stock/" title="Source : The Motley Fool" target="_blank" rel="noopener">retire 3.7 Mds USD de dette</a>, au prix d'une perte de 3.0 à 4.0 Mds USD. Le titre est retenu pour la plus forte variation de GRADE de la semaine, de 17.7 points, à 44.5, en régime Accélération.</p>
+  <p class="corps valo"><strong><u>Côté valorisation</u> :</strong> Après une hausse de 41.6% en 2026, le titre se traite 11.8 fois le BPA attendu pour 2026 et 13.3 fois celui de 2027, le consensus prévoyant une baisse des bénéfices de 11.1%. Le dividende, de 7.1 USD par an, offre un rendement de 3.3%. L'objectif moyen de 25 analystes, à 241.5 USD, laisse un potentiel de 11.9%.</p><div class="cas-recap">
+    <div class="recap opp"><div class="recap-titre"><svg viewBox="0 0 24 24" width="9pt" height="9pt"><path d="M7 10v11H3V10h4zm0 0 4-8c1.7 0 3 1.3 3 3v4h5.4c1.3 0 2.2 1.2 1.9 2.4l-2 7.6c-.2.9-1 1.5-1.9 1.5H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Opportunités</div><p>Position en Guyana, avec 30.0% du bloc Stabroek</p><p>Développement au Venezuela, 7.0 Mds USD prévus sur cinq ans</p><p>Sortie de Hess Midstream, qui retire 3.7 Mds USD de dette</p><p>Raffinage très rentable, à 4.9 Mds USD sur le trimestre</p><p>GRADE GPS en hausse de 17.7 points sur la semaine</p></div>
+    <div class="recap ris"><div class="recap-titre"><svg viewBox="0 0 24 24" width="9pt" height="9pt"><path d="M5 22V3m0 0 14 7-14 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Risques</div><p>Conflit iranien, qui réduit déjà la production</p><p>Activité au Venezuela soumise aux autorisations américaines</p><p>Perte de 3.0 à 4.0 Mds USD sur la cession de Hess Midstream</p><p>Bénéfices attendus en baisse de 11.1% en 2027</p></div>
+  </div></section><section class="chapitre cas" id="cas-3"><div class="notes-bas"></div>
+  <h1>Cas d&#39;investissement</h1>  <div class="cas-bandeau reg-B">    <div class="cb c0">Cadence Design Systems</div>    <div class="cb c1">
+      <div>Objectif de cours <strong>409.3 USD</strong></div>      <div>Cours de clôture <strong>268.2 USD</strong></div>
+      <div>Potentiel de hausse <strong>52.6%</strong></div>
+    </div>    <div class="cb c2">
+      <div>Secteur <strong>Technologies de l&#39;information</strong></div>
+      <div>Pays <strong>États-Unis</strong></div>
+      <div>Capitalisation <strong>73.6 Mds USD</strong></div>
+    </div>    <div class="cb c4">
+      <div>Bloomberg <strong>CDNS US</strong></div><div>Yahoo Finance <strong>CDNS</strong></div>      <div>ISIN <strong>US1273871087</strong></div>
+    </div>
+    <div class="cb badge"><span>Baisse</span></div>  </div>  <div class="cas-chiffres">
+    <div class="cas-fin">
+    <table class="fin">
+      <thead><tr><th class="g">Au 31/12 (USD)</th><th>2024</th><th>2025</th><th>2026E</th><th>2027E</th></tr></thead>
+      <tbody>        <tr><td class="g">CA (M)</td><td>4,641.0</td><td>5,297.0</td><td>6,408.0</td><td>7,343.0</td></tr>        <tr><td class="g">REX (M)</td><td>1,383.0</td><td>1,650.0</td><td>1,996.0</td><td>2,287.0</td></tr>        <tr><td class="g">RNpg publié (M)</td><td>1,055.0</td><td>1,109.0</td><td>1,328.0</td><td>2,695.0</td></tr>        <tr><td class="g">BPA retraité</td><td>3.9</td><td>4.1</td><td>4.9</td><td>9.9</td></tr>        <tr><td class="g">Dividende net</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>        <tr><td class="g">P/E (x)</td><td>78.0</td><td>77.0</td><td>55.2</td><td>27.2</td></tr>        <tr><td class="g">P/Actif net (x)</td><td>15.7</td><td>13.3</td><td>10.7</td><td>7.7</td></tr>        <tr><td class="g">ROE retraité (%)</td><td>22.6%</td><td>20.3%</td><td>19.5%</td><td>28.4%</td></tr>        <tr><td class="g">Dettes fin./FPropres (%)</td><td>-4.3%</td><td>-9.8%</td><td>-</td><td>-</td></tr>      </tbody>
+    </table>
+    </div>
+    <div class="cas-graph">
+      <img class="graph" src="graphiques/cas_2.svg?v=7809db1d" alt="">
+    </div>
+  </div><div class="bloc-note"><div class="source">Source : Yahoo Finance, cours et capitalisation au 31/12/2026 : comptes publiés, consensus des analystes (CA, BPA), objectif de cours = moyenne de 24 analystes</div><div class="source">Avertissement : BPA 2026 en normes comptables américaines, BPA 2027 ajusté : hausse 2027 surestimée ; REX, RNpg, ROE, P/Actif net estimés calculés par l&#39;émetteur sur le consensus, faute de consensus publié</div>  </div>  <p class="cas-desc">Cadence Design Systems édite les logiciels qui servent à concevoir les puces et les systèmes électroniques. Ses activités en 2025 : 1. la conception de puces, logiciels et matériel d'émulation (70.0% du chiffre d'affaires) ; 2. la simulation de systèmes (16.0%) ; 3. les blocs de propriété intellectuelle (14.0%). Les États-Unis pèsent 44.0% des ventes et la Chine 13.0%.</p>
+  <h3 class="accroche">« Des puces sous embargo »</h3>
+  <p class="corps"><strong>L'activité accélère, mais les acquisitions pèsent sur les marges.</strong> En 2025, <a class="lien" href="https://www.sec.gov/Archives/edgar/data/813672/000081367226000016/cdns-20251231.htm" title="Source : SEC" target="_blank" rel="noopener">le chiffre d&#x27;affaires a progressé de 14.1%, à 5,297.0 M USD</a>, et le bénéfice net de 5.1%, à 1,109.0 M USD. Au troisième trimestre 2026, <a class="lien" href="https://www.sec.gov/Archives/edgar/data/0000813672/000081367226000116/cdns10262026ex9901.htm" title="Source : SEC" target="_blank" rel="noopener">les ventes gagnent 22.0%, à 1,633.0 M USD</a>, quand la marge opérationnelle ajustée revient de 47.6 à 44.1%. Le carnet de commandes atteint un record de 8.2 Mds USD.</p><p class="corps"><strong>Cadence élargit son marché au-delà des puces.</strong> Le rachat de <a class="lien" href="https://www.digitalengineering247.com/article/cadence-finalizes-purchase-of-hexagons-design-and-engineering-business" title="Source : Digital Engineering 24/7" target="_blank" rel="noopener">la division d&#x27;ingénierie de Hexagon, pour 2.7 Mds EUR</a>, ajoute la simulation mécanique, et les ventes de ce pôle augmentent de 30.0%. Face à Synopsys et à Siemens EDA, le groupe mise sur ses agents d'IA, utilisés ou testés dans plus de 100 projets de clients. Il a racheté 400.0 M USD d'actions sur le trimestre et vise une croissance de 21.0% en 2026.</p><p class="corps"><strong>La Chine est le principal risque.</strong> Le titre <a class="lien" href="https://247wallst.com/investing/2026/12/23/cadence-stock-just-had-its-worst-day-since-december-2008/" title="Source : 24/7 Wall St." target="_blank" rel="noopener">a chuté de 13.9% le 22/12, sa pire séance depuis 2008</a>, après le vote de la loi américaine sur les exportations de puces. Le texte ne nomme pas ces logiciels, mais la Chine apporte 16.0% des ventes du trimestre. Le groupe a déjà payé 140.6 M USD en 2025 pour des exportations non autorisées. L'IA d'OpenAI, capable de dessiner un processeur, nourrit aussi la crainte d'une concurrence nouvelle. Le titre est retenu pour son GRADE de 14.7, le plus faible du classement, en régime Baisse.</p>
+  <p class="corps valo"><strong><u>Côté valorisation</u> :</strong> Le titre perd 14.2% en 2026 et se traite 31.9 fois le milieu de la prévision de BPA ajusté du groupe pour 2026, de 8.4 USD, et 27.2 fois le BPA attendu pour 2027. L'objectif moyen de 24 analystes, à 409.3 USD, laisse un potentiel théorique de 52.6%, à prendre avec prudence tant que le risque chinois n'est pas levé.</p><div class="cas-recap">
+    <div class="recap opp"><div class="recap-titre"><svg viewBox="0 0 24 24" width="9pt" height="9pt"><path d="M7 10v11H3V10h4zm0 0 4-8c1.7 0 3 1.3 3 3v4h5.4c1.3 0 2.2 1.2 1.9 2.4l-2 7.6c-.2.9-1 1.5-1.9 1.5H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Opportunités</div><p>Extension à la simulation mécanique avec la division de Hexagon</p><p>Agents d'IA engagés dans plus de 100 projets de clients</p><p>Carnet de commandes record de 8.2 Mds USD</p><p>Croissance de 21.0% visée en 2026</p></div>
+    <div class="recap ris"><div class="recap-titre"><svg viewBox="0 0 24 24" width="9pt" height="9pt"><path d="M5 22V3m0 0 14 7-14 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Risques</div><p>Contrôle américain des exportations, la Chine pesant 16.0% des ventes</p><p>Antécédent de 2025, avec 140.6 M USD de pénalités</p><p>Concurrence de Synopsys, de Siemens EDA et des outils d'IA</p><p>Acquisitions qui pèsent sur la marge, ramenée à 44.1%</p><p>GRADE GPS le plus faible du classement, en régime Baisse</p></div>
+  </div></section><section class="chapitre" id="profil-cac40"><div class="notes-bas"></div>
+  <h1>Profil des valeurs</h1>
+  <div class="tt1 indice-titre">CAC 40</div>
+  <table class="grand guide profil ">    <colgroup><col class="c-val"><col class="c-cours"><col class="c-var"><col class="c-var"><col class="c-var"><col class="c-var"><col class="c-ratio"><col class="c-ratio"><col class="c-ratio"><col class="c-ratio"><col class="c-dd"></colgroup>
+    <thead><tr>
+      <th class="g" rowspan="2">Valeurs</th><th rowspan="2">Cours au<br>31/12<br>EUR</th>
+      <th colspan="4">Variation (%)</th><th colspan="5">Sur 1 an glissant, face au CAC 40</th>
+    </tr><tr>
+      <th>7D</th><th>1M</th><th>YTD</th><th>LTM</th>
+      <th>Alpha (%)</th><th>Sigma (%)</th><th>Bêta</th><th>Sharpe</th><th>Max DD (%)</th>
+    </tr></thead>
+    <tbody>      <tr><td class="g b">ACCOR</td><td>49.59</td><td>-1.76</td><td>1.22</td><td>2.84</td><td>2.84</td><td>-0.21</td><td>29.75</td><td>1.41</td><td>0.02</td><td>-20.65</td></tr>      <tr><td class="g b">AIRBUS</td><td>209.45</td><td>-0.36</td><td>8.22</td><td>5.57</td><td>5.57</td><td>2.44</td><td>30.87</td><td>1.47</td><td>0.11</td><td>-27.71</td></tr>      <tr><td class="g b">AIR LIQUIDE</td><td>185.84</td><td>-0.09</td><td>-3.35</td><td>27.56</td><td>27.56</td><td>24.55</td><td>18.08</td><td>0.61</td><td>1.38</td><td>-9.51</td></tr>      <tr><td class="g b">ARCELORMITTAL</td><td>57.52</td><td>0.28</td><td>4.77</td><td>47.15</td><td>47.15</td><td>42.86</td><td>44.20</td><td>2.05</td><td>1.00</td><td>-26.19</td></tr>      <tr><td class="g b">AXA</td><td>49.02</td><td>0.60</td><td>7.17</td><td>19.68</td><td>19.68</td><td>16.70</td><td>18.94</td><td>0.80</td><td>0.91</td><td>-9.60</td></tr>      <tr><td class="g b">BNP PARIBAS</td><td>96.64</td><td>1.18</td><td>5.80</td><td>19.62</td><td>19.62</td><td>16.21</td><td>27.90</td><td>1.53</td><td>0.61</td><td>-26.80</td></tr>      <tr><td class="g b">BOUYGUES</td><td>47.85</td><td>-1.44</td><td>9.67</td><td>7.89</td><td>7.89</td><td>5.02</td><td>22.20</td><td>0.97</td><td>0.25</td><td>-24.26</td></tr>      <tr><td class="g b">BUREAU VERITAS</td><td>32.82</td><td>0.09</td><td>2.85</td><td>20.75</td><td>20.75</td><td>17.89</td><td>24.53</td><td>0.59</td><td>0.74</td><td>-15.06</td></tr>      <tr><td class="g b">CAPGEMINI</td><td>131.25</td><td>1.16</td><td>9.83</td><td>-7.73</td><td>-7.73</td><td>-9.95</td><td>40.01</td><td>0.31</td><td>-0.24</td><td>-42.95</td></tr>      <tr><td class="g b">CARREFOUR</td><td>13.35</td><td>-0.22</td><td>-2.98</td><td>-4.98</td><td>-4.98</td><td>-7.22</td><td>27.22</td><td>0.27</td><td>-0.26</td><td>-24.62</td></tr>      <tr><td class="g b">CRÉDIT AGRICOLE</td><td>15.90</td><td>1.15</td><td>1.99</td><td>-9.40</td><td>-9.40</td><td>-12.07</td><td>22.36</td><td>1.09</td><td>-0.51</td><td>-26.51</td></tr>      <tr><td class="g b">DANONE</td><td>66.26</td><td>-0.87</td><td>-2.07</td><td>-13.70</td><td>-13.70</td><td>-15.93</td><td>24.15</td><td>0.45</td><td>-0.65</td><td>-25.78</td></tr>      <tr><td class="g b">DASSAULT SYSTÈMES</td><td>23.91</td><td>1.87</td><td>7.36</td><td>0.29</td><td>0.29</td><td>-2.19</td><td>41.07</td><td>0.54</td><td>-0.05</td><td>-35.52</td></tr>      <tr><td class="g b">EIFFAGE</td><td>112.85</td><td>-0.31</td><td>4.15</td><td>-7.80</td><td>-7.80</td><td>-10.50</td><td>24.34</td><td>1.09</td><td>-0.40</td><td>-33.43</td></tr>      <tr><td class="g b">ENGIE</td><td>26.40</td><td>-0.79</td><td>4.51</td><td>17.80</td><td>17.80</td><td>14.96</td><td>22.36</td><td>0.64</td><td>0.69</td><td>-23.74</td></tr>      <tr><td class="g b">ESSILORLUXOTTICA</td><td>156.85</td><td>-1.20</td><td>-6.64</td><td>-41.89</td><td>-41.89</td><td>-44.15</td><td>33.97</td><td>0.99</td><td>-1.28</td><td>-50.71</td></tr>      <tr><td class="g b">EUROFINS SCIENTIFIC</td><td>94.68</td><td>0.57</td><td>9.05</td><td>51.73</td><td>51.73</td><td>48.20</td><td>27.27</td><td>0.65</td><td>1.78</td><td>-21.31</td></tr>      <tr><td class="g b">EURONEXT</td><td>181.20</td><td>0.83</td><td>3.66</td><td>41.56</td><td>41.56</td><td>38.55</td><td>23.35</td><td>0.16</td><td>1.66</td><td>-11.02</td></tr>      <tr><td class="g b">HERMÈS</td><td>1,193.50</td><td>-1.12</td><td>-5.95</td><td>-43.76</td><td>-43.76</td><td>-46.35</td><td>33.08</td><td>1.56</td><td>-1.37</td><td>-48.04</td></tr>      <tr><td class="g b">KERING</td><td>145.42</td><td>-3.78</td><td>-15.94</td><td>-51.49</td><td>-51.49</td><td>-54.06</td><td>44.44</td><td>1.60</td><td>-1.19</td><td>-54.00</td></tr>      <tr><td class="g b">LEGRAND</td><td>138.45</td><td>0.29</td><td>8.16</td><td>8.80</td><td>8.80</td><td>5.73</td><td>32.96</td><td>1.27</td><td>0.20</td><td>-24.27</td></tr>      <tr><td class="g b">L&#39;ORÉAL</td><td>452.50</td><td>-0.77</td><td>1.43</td><td>23.43</td><td>23.43</td><td>20.34</td><td>25.07</td><td>0.88</td><td>0.83</td><td>-14.44</td></tr>      <tr><td class="g b">LVMH</td><td>367.45</td><td>-1.54</td><td>-7.15</td><td>-43.03</td><td>-43.03</td><td>-45.49</td><td>27.75</td><td>1.34</td><td>-1.61</td><td>-45.15</td></tr>      <tr><td class="g b">MICHELIN</td><td>32.80</td><td>-1.03</td><td>5.30</td><td>15.86</td><td>15.86</td><td>12.88</td><td>22.92</td><td>0.92</td><td>0.59</td><td>-17.49</td></tr>      <tr><td class="g b">ORANGE</td><td>17.29</td><td>0.20</td><td>12.75</td><td>21.76</td><td>21.76</td><td>19.14</td><td>24.89</td><td>0.16</td><td>0.77</td><td>-26.87</td></tr>      <tr><td class="g b">PERNOD RICARD</td><td>67.14</td><td>-1.38</td><td>-2.58</td><td>-8.15</td><td>-8.15</td><td>-10.50</td><td>29.85</td><td>0.52</td><td>-0.34</td><td>-33.16</td></tr>      <tr><td class="g b">PUBLICIS</td><td>105.45</td><td>-0.28</td><td>4.05</td><td>18.99</td><td>18.99</td><td>16.18</td><td>28.53</td><td>0.55</td><td>0.58</td><td>-22.84</td></tr>      <tr><td class="g b">RENAULT</td><td>28.73</td><td>-1.61</td><td>-1.88</td><td>-18.89</td><td>-18.89</td><td>-21.38</td><td>35.40</td><td>1.00</td><td>-0.59</td><td>-32.12</td></tr>      <tr><td class="g b">SAFRAN</td><td>328.70</td><td>-0.75</td><td>8.05</td><td>10.52</td><td>10.52</td><td>7.12</td><td>35.74</td><td>1.79</td><td>0.23</td><td>-25.25</td></tr>      <tr><td class="g b">SAINT-GOBAIN</td><td>72.36</td><td>-1.76</td><td>-1.34</td><td>-16.79</td><td>-16.79</td><td>-19.62</td><td>30.00</td><td>1.52</td><td>-0.62</td><td>-28.73</td></tr>      <tr><td class="g b">SANOFI</td><td>100.78</td><td>-0.02</td><td>2.89</td><td>21.83</td><td>21.83</td><td>19.08</td><td>25.89</td><td>0.38</td><td>0.75</td><td>-17.11</td></tr>      <tr><td class="g b">SCHNEIDER ELECTRIC</td><td>237.75</td><td>0.81</td><td>5.50</td><td>1.21</td><td>1.21</td><td>-1.89</td><td>36.55</td><td>1.54</td><td>-0.03</td><td>-30.34</td></tr>      <tr><td class="g b">SOCIÉTÉ GÉNÉRALE</td><td>70.82</td><td>1.20</td><td>9.75</td><td>3.06</td><td>3.06</td><td>-0.28</td><td>35.46</td><td>1.87</td><td>0.02</td><td>-29.17</td></tr>      <tr><td class="g b">STELLANTIS</td><td>2.89</td><td>-3.04</td><td>-15.76</td><td>-69.30</td><td>-69.30</td><td>-71.73</td><td>53.03</td><td>1.41</td><td>-1.34</td><td>-73.45</td></tr>      <tr><td class="g b">STMICROELECTRONICS</td><td>41.81</td><td>-1.55</td><td>8.81</td><td>86.34</td><td>86.34</td><td>81.46</td><td>60.02</td><td>1.53</td><td>1.37</td><td>-50.66</td></tr>      <tr><td class="g b">THALES</td><td>288.70</td><td>1.98</td><td>21.35</td><td>25.63</td><td>25.63</td><td>22.64</td><td>30.35</td><td>0.64</td><td>0.76</td><td>-20.67</td></tr>      <tr><td class="g b">TOTALENERGIES</td><td>80.45</td><td>1.98</td><td>1.66</td><td>44.72</td><td>44.72</td><td>41.89</td><td>24.56</td><td>-0.25</td><td>1.70</td><td>-18.64</td></tr>      <tr><td class="g b">UNIBAIL-RODAMCO-WESTFIELD</td><td>94.82</td><td>-1.39</td><td>2.38</td><td>2.22</td><td>2.22</td><td>-0.47</td><td>19.57</td><td>0.83</td><td>0.00</td><td>-19.31</td></tr>      <tr><td class="g b">VEOLIA</td><td>35.49</td><td>-1.58</td><td>1.11</td><td>19.41</td><td>19.41</td><td>16.47</td><td>19.53</td><td>0.76</td><td>0.87</td><td>-18.82</td></tr>      <tr><td class="g b">VINCI</td><td>115.30</td><td>-1.11</td><td>0.22</td><td>-3.96</td><td>-3.96</td><td>-6.72</td><td>24.11</td><td>1.10</td><td>-0.25</td><td>-25.82</td></tr>      <tr class="stat"><td class="g">Moyenne arithmétique</td><td></td><td>-0.39</td><td>2.70</td><td>5.63</td><td>5.63</td><td>2.74</td><td>30.06</td><td>0.96</td><td>0.18</td><td>-28.29</td></tr>
+      <tr class="stat"><td class="g">Médiane</td><td></td><td>-0.33</td><td>3.28</td><td>6.73</td><td>6.73</td><td>3.73</td><td>27.82</td><td>0.95</td><td>0.15</td><td>-25.80</td></tr>
+      <tr class="stat"><td class="g">Moyenne pondérée</td><td></td><td>-0.16</td><td>2.72</td><td>7.46</td><td>7.46</td><td>4.52</td><td>28.84</td><td>1.01</td><td>0.24</td><td>-26.59</td></tr>
+    </tbody>
+  </table><div class="source">Source : Yahoo Finance (clôtures du 31/12/2026)</div></section><section class="chapitre" id="profil-euro_stoxx_50"><div class="notes-bas"></div>
+  <h1>Profil des valeurs</h1>
+  <div class="tt1 indice-titre">EURO STOXX 50</div>
+  <table class="grand guide profil compact">    <colgroup><col class="c-val"><col class="c-cours"><col class="c-var"><col class="c-var"><col class="c-var"><col class="c-var"><col class="c-ratio"><col class="c-ratio"><col class="c-ratio"><col class="c-ratio"><col class="c-dd"></colgroup>
+    <thead><tr>
+      <th class="g" rowspan="2">Valeurs</th><th rowspan="2">Cours au<br>31/12<br>EUR</th>
+      <th colspan="4">Variation (%)</th><th colspan="5">Sur 1 an glissant, face au EURO STOXX 50</th>
+    </tr><tr>
+      <th>7D</th><th>1M</th><th>YTD</th><th>LTM</th>
+      <th>Alpha (%)</th><th>Sigma (%)</th><th>Bêta</th><th>Sharpe</th><th>Max DD (%)</th>
+    </tr></thead>
+    <tbody>      <tr><td class="g b">AB INBEV</td><td>69.60</td><td>-1.19</td><td>-2.41</td><td>26.78</td><td>26.78</td><td>25.24</td><td>24.41</td><td>0.37</td><td>1.10</td><td>-14.30</td></tr>      <tr><td class="g b">ADIDAS</td><td>165.50</td><td>1.75</td><td>-2.88</td><td>-2.10</td><td>-2.10</td><td>-7.91</td><td>33.01</td><td>0.71</td><td>-0.14</td><td>-24.48</td></tr>      <tr><td class="g b">ADYEN</td><td>848.60</td><td>0.26</td><td>-1.27</td><td>-38.28</td><td>-38.28</td><td>-47.15</td><td>48.44</td><td>0.89</td><td>-0.90</td><td>-46.42</td></tr>      <tr><td class="g b">AHOLD DELHAIZE</td><td>36.41</td><td>-0.30</td><td>2.65</td><td>4.42</td><td>4.42</td><td>3.52</td><td>23.68</td><td>0.08</td><td>0.16</td><td>-28.09</td></tr>      <tr><td class="g b">AIRBUS</td><td>209.45</td><td>-0.36</td><td>8.22</td><td>5.57</td><td>5.57</td><td>-6.58</td><td>30.86</td><td>1.22</td><td>-0.05</td><td>-27.71</td></tr>      <tr><td class="g b">AIR LIQUIDE</td><td>185.84</td><td>-0.09</td><td>-3.35</td><td>27.56</td><td>27.56</td><td>26.45</td><td>17.92</td><td>0.38</td><td>1.57</td><td>-9.51</td></tr>      <tr><td class="g b">ALLIANZ</td><td>486.40</td><td>0.79</td><td>4.20</td><td>24.56</td><td>24.56</td><td>18.72</td><td>19.40</td><td>0.72</td><td>1.13</td><td>-12.35</td></tr>      <tr><td class="g b">ARGENX</td><td>1,097.50</td><td>0.83</td><td>22.27</td><td>53.11</td><td>53.11</td><td>55.97</td><td>42.79</td><td>0.58</td><td>1.36</td><td>-22.67</td></tr>      <tr><td class="g b">ASML</td><td>1,290.20</td><td>1.45</td><td>5.58</td><td>40.03</td><td>40.03</td><td>12.67</td><td>46.05</td><td>1.82</td><td>0.44</td><td>-34.26</td></tr>      <tr><td class="g b">AXA</td><td>49.02</td><td>0.60</td><td>7.17</td><td>19.68</td><td>19.68</td><td>15.24</td><td>19.02</td><td>0.64</td><td>0.94</td><td>-9.60</td></tr>      <tr><td class="g b">BANCO SANTANDER</td><td>10.78</td><td>0.37</td><td>-0.63</td><td>7.05</td><td>7.05</td><td>-4.50</td><td>32.44</td><td>1.60</td><td>0.07</td><td>-22.88</td></tr>      <tr><td class="g b">BASF</td><td>50.84</td><td>1.38</td><td>-0.35</td><td>14.43</td><td>14.43</td><td>12.35</td><td>24.78</td><td>0.33</td><td>0.56</td><td>-14.54</td></tr>      <tr><td class="g b">BAYER</td><td>55.74</td><td>-0.18</td><td>6.01</td><td>50.61</td><td>50.61</td><td>40.87</td><td>39.96</td><td>0.75</td><td>1.11</td><td>-30.85</td></tr>      <tr><td class="g b">BBVA</td><td>21.90</td><td>0.41</td><td>-1.13</td><td>9.23</td><td>9.23</td><td>-1.74</td><td>29.35</td><td>1.38</td><td>0.14</td><td>-19.95</td></tr>      <tr><td class="g b">BMW</td><td>62.74</td><td>0.06</td><td>7.21</td><td>-32.64</td><td>-32.64</td><td>-38.46</td><td>29.37</td><td>0.70</td><td>-1.20</td><td>-44.26</td></tr>      <tr><td class="g b">BNP PARIBAS</td><td>96.64</td><td>1.18</td><td>5.80</td><td>19.62</td><td>19.62</td><td>10.11</td><td>27.99</td><td>1.37</td><td>0.57</td><td>-26.80</td></tr>      <tr><td class="g b">DANONE</td><td>66.26</td><td>-0.87</td><td>-2.07</td><td>-13.70</td><td>-13.70</td><td>-13.96</td><td>24.21</td><td>0.21</td><td>-0.54</td><td>-25.78</td></tr>      <tr><td class="g b">DEUTSCHE BANK</td><td>31.25</td><td>2.39</td><td>2.56</td><td>-5.62</td><td>-5.62</td><td>-16.99</td><td>33.75</td><td>1.62</td><td>-0.29</td><td>-26.77</td></tr>      <tr><td class="g b">DEUTSCHE BÖRSE</td><td>326.30</td><td>0.49</td><td>2.32</td><td>45.86</td><td>45.86</td><td>45.21</td><td>22.54</td><td>-0.01</td><td>2.00</td><td>-10.85</td></tr>      <tr><td class="g b">DEUTSCHE TELEKOM</td><td>29.37</td><td>0.69</td><td>8.50</td><td>6.18</td><td>6.18</td><td>3.52</td><td>29.24</td><td>0.29</td><td>0.16</td><td>-30.04</td></tr>      <tr><td class="g b">DHL GROUP</td><td>59.36</td><td>1.37</td><td>1.82</td><td>27.03</td><td>27.03</td><td>18.95</td><td>25.59</td><td>1.02</td><td>0.92</td><td>-14.33</td></tr>      <tr><td class="g b">ENEL</td><td>10.08</td><td>0.00</td><td>4.24</td><td>13.53</td><td>13.53</td><td>6.25</td><td>21.58</td><td>0.65</td><td>0.42</td><td>-15.68</td></tr>      <tr><td class="g b">ENGIE</td><td>26.40</td><td>-0.79</td><td>4.51</td><td>17.80</td><td>17.80</td><td>10.94</td><td>22.44</td><td>0.52</td><td>0.59</td><td>-23.74</td></tr>      <tr><td class="g b">ENI</td><td>25.10</td><td>2.57</td><td>1.72</td><td>55.51</td><td>55.51</td><td>51.49</td><td>29.58</td><td>-0.44</td><td>1.68</td><td>-19.31</td></tr>      <tr><td class="g b">ESSILORLUXOTTICA</td><td>156.85</td><td>-1.20</td><td>-6.64</td><td>-41.89</td><td>-41.89</td><td>-45.46</td><td>34.15</td><td>0.68</td><td>-1.25</td><td>-50.71</td></tr>      <tr><td class="g b">FERRARI</td><td>388.75</td><td>0.88</td><td>5.21</td><td>21.98</td><td>21.98</td><td>15.96</td><td>29.73</td><td>0.68</td><td>0.64</td><td>-16.73</td></tr>      <tr><td class="g b">HERMÈS</td><td>1,193.50</td><td>-1.12</td><td>-5.95</td><td>-43.76</td><td>-43.76</td><td>-50.61</td><td>33.03</td><td>1.17</td><td>-1.38</td><td>-48.04</td></tr>      <tr><td class="g b">IBERDROLA</td><td>23.75</td><td>-0.63</td><td>1.02</td><td>28.62</td><td>28.62</td><td>23.85</td><td>15.72</td><td>0.37</td><td>1.62</td><td>-9.96</td></tr>      <tr><td class="g b">INDITEX</td><td>59.40</td><td>-0.50</td><td>2.70</td><td>5.43</td><td>5.43</td><td>-0.20</td><td>23.42</td><td>0.88</td><td>0.15</td><td>-16.30</td></tr>      <tr><td class="g b">INFINEON</td><td>49.44</td><td>0.44</td><td>11.29</td><td>31.02</td><td>31.02</td><td>12.48</td><td>57.83</td><td>2.13</td><td>0.38</td><td>-53.53</td></tr>      <tr><td class="g b">ING</td><td>27.71</td><td>1.02</td><td>0.91</td><td>16.24</td><td>16.24</td><td>5.31</td><td>26.36</td><td>1.28</td><td>0.41</td><td>-20.98</td></tr>      <tr><td class="g b">INTESA SANPAOLO</td><td>5.86</td><td>1.28</td><td>2.86</td><td>-1.05</td><td>-1.05</td><td>-10.52</td><td>25.32</td><td>1.20</td><td>-0.20</td><td>-21.57</td></tr>      <tr><td class="g b">L&#39;ORÉAL</td><td>452.50</td><td>-0.77</td><td>1.43</td><td>23.43</td><td>23.43</td><td>20.13</td><td>25.26</td><td>0.54</td><td>0.89</td><td>-14.44</td></tr>      <tr><td class="g b">LVMH</td><td>367.45</td><td>-1.54</td><td>-7.15</td><td>-43.03</td><td>-43.03</td><td>-49.09</td><td>27.81</td><td>0.97</td><td>-1.62</td><td>-45.15</td></tr>      <tr><td class="g b">MERCEDES-BENZ</td><td>39.90</td><td>0.30</td><td>3.76</td><td>-33.58</td><td>-33.58</td><td>-39.66</td><td>25.55</td><td>0.74</td><td>-1.42</td><td>-41.23</td></tr>      <tr><td class="g b">MUNICH RE</td><td>600.00</td><td>0.70</td><td>2.85</td><td>6.72</td><td>6.72</td><td>7.80</td><td>20.35</td><td>0.28</td><td>0.44</td><td>-22.71</td></tr>      <tr><td class="g b">NOKIA</td><td>7.87</td><td>1.60</td><td>7.54</td><td>41.24</td><td>41.24</td><td>33.42</td><td>59.03</td><td>1.48</td><td>0.68</td><td>-56.96</td></tr>      <tr><td class="g b">NORDEA</td><td>16.23</td><td>1.50</td><td>0.65</td><td>0.87</td><td>0.87</td><td>-7.85</td><td>22.61</td><td>0.97</td><td>-0.15</td><td>-16.04</td></tr>      <tr><td class="g b">PROSUS</td><td>34.05</td><td>-1.67</td><td>9.91</td><td>-35.57</td><td>-35.57</td><td>-44.47</td><td>36.28</td><td>1.08</td><td>-1.10</td><td>-47.51</td></tr>      <tr><td class="g b">RHEINMETALL</td><td>863.00</td><td>4.69</td><td>11.44</td><td>-44.71</td><td>-44.71</td><td>-56.92</td><td>49.60</td><td>0.84</td><td>-1.07</td><td>-63.89</td></tr>      <tr><td class="g b">SAFRAN</td><td>328.70</td><td>-0.75</td><td>8.05</td><td>10.52</td><td>10.52</td><td>-3.29</td><td>35.41</td><td>1.48</td><td>0.08</td><td>-25.25</td></tr>      <tr><td class="g b">SAINT-GOBAIN</td><td>72.36</td><td>-1.76</td><td>-1.34</td><td>-16.79</td><td>-16.79</td><td>-22.28</td><td>29.97</td><td>1.19</td><td>-0.58</td><td>-28.73</td></tr>      <tr><td class="g b">SANOFI</td><td>100.78</td><td>-0.02</td><td>2.89</td><td>21.83</td><td>21.83</td><td>21.58</td><td>26.03</td><td>0.09</td><td>0.84</td><td>-17.11</td></tr>      <tr><td class="g b">SAP</td><td>195.50</td><td>3.05</td><td>1.63</td><td>-6.17</td><td>-6.17</td><td>-9.70</td><td>42.15</td><td>0.52</td><td>-0.18</td><td>-39.88</td></tr>      <tr><td class="g b">SCHNEIDER ELECTRIC</td><td>237.75</td><td>0.81</td><td>5.50</td><td>1.21</td><td>1.21</td><td>-9.98</td><td>36.60</td><td>1.54</td><td>-0.10</td><td>-30.34</td></tr>      <tr><td class="g b">SIEMENS</td><td>266.65</td><td>1.18</td><td>5.44</td><td>11.50</td><td>11.50</td><td>-0.19</td><td>33.07</td><td>1.60</td><td>0.21</td><td>-22.16</td></tr>      <tr><td class="g b">SIEMENS ENERGY</td><td>139.96</td><td>2.28</td><td>15.31</td><td>16.25</td><td>16.25</td><td>-1.65</td><td>52.56</td><td>2.09</td><td>0.15</td><td>-40.06</td></tr>      <tr><td class="g b">TOTALENERGIES</td><td>80.45</td><td>1.98</td><td>1.66</td><td>44.72</td><td>44.72</td><td>43.20</td><td>24.70</td><td>-0.27</td><td>1.70</td><td>-18.64</td></tr>      <tr><td class="g b">UNICREDIT</td><td>83.40</td><td>1.99</td><td>9.39</td><td>17.60</td><td>17.60</td><td>7.59</td><td>33.32</td><td>1.62</td><td>0.44</td><td>-24.17</td></tr>      <tr><td class="g b">VINCI</td><td>115.30</td><td>-1.11</td><td>0.22</td><td>-3.96</td><td>-3.96</td><td>-10.83</td><td>24.02</td><td>0.89</td><td>-0.30</td><td>-25.82</td></tr>      <tr class="stat"><td class="g">Moyenne arithmétique</td><td></td><td>0.51</td><td>3.43</td><td>8.10</td><td>8.10</td><td>0.98</td><td>30.97</td><td>0.87</td><td>0.22</td><td>-27.46</td></tr>
+      <tr class="stat"><td class="g">Médiane</td><td></td><td>0.46</td><td>2.78</td><td>11.01</td><td>11.01</td><td>3.52</td><td>29.30</td><td>0.79</td><td>0.18</td><td>-24.33</td></tr>
+      <tr class="stat"><td class="g">Moyenne pondérée</td><td></td><td>0.54</td><td>3.43</td><td>12.36</td><td>12.36</td><td>3.67</td><td>31.22</td><td>0.96</td><td>0.32</td><td>-26.21</td></tr>
+    </tbody>
+  </table><div class="source">Source : Yahoo Finance (clôtures du 31/12/2026)</div></section><section class="chapitre" id="guide-cac40"><div class="notes-bas"></div>
+  <h1>Guide des valeurs</h1>
+  <div class="tt1 indice-titre">CAC 40</div>
+  <table class="grand guide ">
+    <thead><tr>
+      <th class="g" rowspan="2">Valeurs</th><th rowspan="2">Cours au<br>31/12<br>EUR</th><th colspan="2">Capitalisation</th>
+      <th rowspan="2">Croissance<br>BPA (%)<br>2026/2025E</th><th rowspan="2">P/E<br>2026E</th><th rowspan="2">Rdt (%)<br>2026E</th>
+      <th colspan="2">GPS</th>
+    </tr><tr><th>EUR Mds</th><th>Part (%)</th><th>Régime</th><th>Grade</th></tr></thead>
+    <tbody>      <tr><td class="g b">ACCOR</td><td>49.6</td><td>11.2</td><td>0.4</td><td>34.7</td><td>22.9</td><td>2.7</td><td class="op reg-A">Accélération</td><td>69.8</td></tr>      <tr><td class="g b">AIRBUS</td><td>209.4</td><td>165.3</td><td>6.6</td><td>5.2</td><td>28.9</td><td>1.5</td><td class="op reg-A">Accélération</td><td>77.7</td></tr>      <tr><td class="g b">AIR LIQUIDE</td><td>185.8</td><td>117.7</td><td>4.7</td><td>10.2</td><td>29.1</td><td>1.8</td><td class="op reg-A">Accélération</td><td>56.7</td></tr>      <tr><td class="g b">ARCELORMITTAL</td><td>57.5</td><td>43.3</td><td>1.7</td><td>-21.5</td><td>-</td><td>0.9</td><td class="op reg-C">Controverse</td><td>37.5</td></tr>      <tr><td class="g b">AXA</td><td>49.0</td><td>99.7</td><td>4.0</td><td>8.4</td><td>11.7</td><td>4.7</td><td class="op reg-A">Accélération</td><td>87.0</td></tr>      <tr><td class="g b">BNP PARIBAS</td><td>96.6</td><td>105.9</td><td>4.2</td><td>2.5</td><td>8.5</td><td>6.7</td><td class="op reg-A">Accélération</td><td>44.7</td></tr>      <tr><td class="g b">BOUYGUES</td><td>47.9</td><td>18.4</td><td>0.7</td><td>-2.1</td><td>14.7</td><td>4.4</td><td class="op reg-C">Controverse</td><td>64.5</td></tr>      <tr><td class="g b">BUREAU VERITAS</td><td>32.8</td><td>14.5</td><td>0.6</td><td>4.2</td><td>22.2</td><td>2.8</td><td class="op reg-A">Accélération</td><td>79.6</td></tr>      <tr><td class="g b">CAPGEMINI</td><td>131.2</td><td>21.4</td><td>0.9</td><td>-0.5</td><td>10.2</td><td>2.6</td><td class="op reg-A">Accélération</td><td>81.9</td></tr>      <tr><td class="g b">CARREFOUR</td><td>13.3</td><td>9.4</td><td>0.4</td><td>0.3</td><td>8.3</td><td>7.3</td><td class="op reg-B">Baisse</td><td>27.5</td></tr>      <tr><td class="g b">CRÉDIT AGRICOLE</td><td>15.9</td><td>48.1</td><td>1.9</td><td>5.0</td><td>6.9</td><td>10.7</td><td class="op reg-C">Controverse</td><td>43.6</td></tr>      <tr><td class="g b">DANONE</td><td>66.3</td><td>42.5</td><td>1.7</td><td>2.8</td><td>17.0</td><td>3.4</td><td class="op reg-B">Baisse</td><td>64.0</td></tr>      <tr><td class="g b">DASSAULT SYSTÈMES</td><td>23.9</td><td>31.4</td><td>1.3</td><td>3.6</td><td>17.6</td><td>1.1</td><td class="op reg-A">Accélération</td><td>70.8</td></tr>      <tr><td class="g b">EIFFAGE</td><td>112.8</td><td>11.1</td><td>0.4</td><td>-4.1</td><td>10.7</td><td>4.2</td><td class="op reg-C">Controverse</td><td>56.6</td></tr>      <tr><td class="g b">ENGIE</td><td>26.4</td><td>67.1</td><td>2.7</td><td>8.8</td><td>12.5</td><td>5.1</td><td class="op reg-C">Controverse</td><td>49.5</td></tr>      <tr><td class="g b">ESSILORLUXOTTICA</td><td>156.8</td><td>71.8</td><td>2.9</td><td>6.8</td><td>21.6</td><td>2.5</td><td class="op reg-B">Baisse</td><td>66.6</td></tr>      <tr><td class="g b">EUROFINS SCIENTIFIC</td><td>94.7</td><td>16.2</td><td>0.6</td><td>7.1</td><td>22.7</td><td>0.8</td><td class="op reg-A">Accélération</td><td>91.0</td></tr>      <tr><td class="g b">EURONEXT</td><td>181.2</td><td>18.1</td><td>0.7</td><td>20.8</td><td>20.8</td><td>1.8</td><td class="op reg-A">Accélération</td><td>65.4</td></tr>      <tr><td class="g b">HERMÈS</td><td>1,193.5</td><td>124.5</td><td>5.0</td><td>1.0</td><td>27.4</td><td>1.5</td><td class="op reg-B">Baisse</td><td>59.9</td></tr>      <tr><td class="g b">KERING</td><td>145.4</td><td>17.8</td><td>0.7</td><td>35.7</td><td>24.7</td><td>2.1</td><td class="op reg-B">Baisse</td><td>12.7</td></tr>      <tr><td class="g b">LEGRAND</td><td>138.4</td><td>36.3</td><td>1.5</td><td>21.6</td><td>22.3</td><td>1.7</td><td class="op reg-C">Controverse</td><td>57.3</td></tr>      <tr><td class="g b">L&#39;ORÉAL</td><td>452.5</td><td>241.3</td><td>9.7</td><td>8.8</td><td>32.7</td><td>1.6</td><td class="op reg-A">Accélération</td><td>67.5</td></tr>      <tr><td class="g b">LVMH</td><td>367.4</td><td>180.3</td><td>7.2</td><td>-0.1</td><td>16.8</td><td>3.5</td><td class="op reg-B">Baisse</td><td>51.0</td></tr>      <tr><td class="g b">MICHELIN</td><td>32.8</td><td>22.0</td><td>0.9</td><td>18.4</td><td>11.9</td><td>-</td><td class="op reg-A">Accélération</td><td>54.4</td></tr>      <tr><td class="g b">ORANGE</td><td>17.3</td><td>45.8</td><td>1.8</td><td>52.7</td><td>13.2</td><td>4.3</td><td class="op reg-C">Controverse</td><td>69.3</td></tr>      <tr><td class="g b">PERNOD RICARD</td><td>67.1</td><td>17.3</td><td>0.7</td><td>-</td><td>11.5</td><td>7.0</td><td class="op reg-P">Pause</td><td>68.4</td></tr>      <tr><td class="g b">PUBLICIS</td><td>105.5</td><td>26.3</td><td>1.1</td><td>5.0</td><td>13.4</td><td>3.6</td><td class="op reg-A">Accélération</td><td>61.4</td></tr>      <tr><td class="g b">RENAULT</td><td>28.7</td><td>8.3</td><td>0.3</td><td>-</td><td>4.5</td><td>7.7</td><td class="op reg-A">Accélération</td><td>84.2</td></tr>      <tr><td class="g b">SAFRAN</td><td>328.7</td><td>135.8</td><td>5.4</td><td>35.6</td><td>31.9</td><td>1.0</td><td class="op reg-A">Accélération</td><td>58.7</td></tr>      <tr><td class="g b">SAINT-GOBAIN</td><td>72.4</td><td>35.2</td><td>1.4</td><td>-7.5</td><td>11.7</td><td>3.2</td><td class="op reg-B">Baisse</td><td>67.8</td></tr>      <tr><td class="g b">SANOFI</td><td>100.8</td><td>121.0</td><td>4.8</td><td>14.1</td><td>11.3</td><td>4.1</td><td class="op reg-A">Accélération</td><td>79.1</td></tr>      <tr><td class="g b">SCHNEIDER ELECTRIC</td><td>237.8</td><td>139.7</td><td>5.6</td><td>21.2</td><td>22.8</td><td>1.8</td><td class="op reg-C">Controverse</td><td>36.1</td></tr>      <tr><td class="g b">SOCIÉTÉ GÉNÉRALE</td><td>70.8</td><td>50.5</td><td>2.0</td><td>22.3</td><td>8.5</td><td>2.5</td><td class="op reg-A">Accélération</td><td>51.7</td></tr>      <tr><td class="g b">STELLANTIS</td><td>2.9</td><td>8.4</td><td>0.3</td><td>-</td><td>-</td><td>0.0</td><td class="op reg-B">Baisse</td><td>52.0</td></tr>      <tr><td class="g b">STMICROELECTRONICS</td><td>41.8</td><td>37.3</td><td>1.5</td><td>156.4</td><td>-</td><td>0.8</td><td class="op reg-C">Controverse</td><td>39.1</td></tr>      <tr><td class="g b">THALES</td><td>288.7</td><td>59.3</td><td>2.4</td><td>11.0</td><td>26.7</td><td>1.4</td><td class="op reg-A">Accélération</td><td>90.6</td></tr>      <tr><td class="g b">TOTALENERGIES</td><td>80.5</td><td>175.2</td><td>7.0</td><td>89.5</td><td>-</td><td>4.5</td><td class="op reg-A">Accélération</td><td>33.6</td></tr>      <tr><td class="g b">UNIBAIL-RODAMCO-WESTFIELD</td><td>94.8</td><td>13.7</td><td>0.5</td><td>-3.4</td><td>10.2</td><td>4.8</td><td class="op reg-C">Controverse</td><td>47.8</td></tr>      <tr><td class="g b">VEOLIA</td><td>35.5</td><td>26.0</td><td>1.0</td><td>6.2</td><td>14.8</td><td>4.2</td><td class="op reg-A">Accélération</td><td>51.0</td></tr>      <tr><td class="g b">VINCI</td><td>115.3</td><td>63.4</td><td>2.5</td><td>-8.0</td><td>14.4</td><td>4.4</td><td class="op reg-B">Baisse</td><td>49.9</td></tr>      <tr class="stat"><td class="g">Moyenne arithmétique</td><td></td><td>62.5</td><td>2.5</td><td>15.5</td><td>17.1</td><td>3.3</td><td></td><td></td></tr>
+      <tr class="stat"><td class="g">Médiane</td><td></td><td>39.9</td><td>1.6</td><td>6.8</td><td>14.8</td><td>2.8</td><td></td><td></td></tr>
+      <tr class="stat"><td class="g">Moyenne pondérée</td><td></td><td></td><td></td><td>17.6</td><td>20.6</td><td>3.0</td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="source">Source : régime et GRADE : modèle GPS de l&#39;émetteur, calculé sur les clôtures du 31/12/2026 ; estimations : consensus Yahoo Finance au 02/01/2027 (BPA, P/E, rendements) ; capitalisations : clôture du 31/12/2026 × nombre d&#39;actions (Yahoo Finance)</div></section><section class="chapitre" id="guide-euro_stoxx_50"><div class="notes-bas"></div>
+  <h1>Guide des valeurs</h1>
+  <div class="tt1 indice-titre">EURO STOXX 50</div>
+  <table class="grand guide compact">
+    <thead><tr>
+      <th class="g" rowspan="2">Valeurs</th><th rowspan="2">Cours au<br>31/12<br>EUR</th><th colspan="2">Capitalisation</th>
+      <th rowspan="2">Croissance<br>BPA (%)<br>2026/2025E</th><th rowspan="2">P/E<br>2026E</th><th rowspan="2">Rdt (%)<br>2026E</th>
+      <th colspan="2">GPS</th>
+    </tr><tr><th>EUR Mds</th><th>Part (%)</th><th>Régime</th><th>Grade</th></tr></thead>
+    <tbody>      <tr><td class="g b">AB INBEV</td><td>69.6</td><td>121.6</td><td>2.3</td><td>19.4</td><td>-</td><td>2.0</td><td class="op reg-P">Pause</td><td>25.3</td></tr>      <tr><td class="g b">ADIDAS</td><td>165.5</td><td>28.0</td><td>0.5</td><td>28.5</td><td>17.3</td><td>1.7</td><td class="op reg-B">Baisse</td><td>56.0</td></tr>      <tr><td class="g b">ADYEN</td><td>848.6</td><td>26.8</td><td>0.5</td><td>11.9</td><td>22.6</td><td>0.0</td><td class="op reg-B">Baisse</td><td>69.0</td></tr>      <tr><td class="g b">AHOLD DELHAIZE</td><td>36.4</td><td>31.8</td><td>0.6</td><td>-0.2</td><td>13.7</td><td>3.4</td><td class="op reg-A">Accélération</td><td>58.8</td></tr>      <tr><td class="g b">AIRBUS</td><td>209.4</td><td>165.3</td><td>3.1</td><td>5.2</td><td>28.9</td><td>1.5</td><td class="op reg-A">Accélération</td><td>77.7</td></tr>      <tr><td class="g b">AIR LIQUIDE</td><td>185.8</td><td>117.7</td><td>2.2</td><td>10.2</td><td>29.1</td><td>1.8</td><td class="op reg-A">Accélération</td><td>56.7</td></tr>      <tr><td class="g b">ALLIANZ</td><td>486.4</td><td>181.4</td><td>3.4</td><td>9.8</td><td>15.5</td><td>3.5</td><td class="op reg-A">Accélération</td><td>83.1</td></tr>      <tr><td class="g b">ARGENX</td><td>1,097.5</td><td>69.0</td><td>1.3</td><td>46.5</td><td>-</td><td>0.0</td><td class="op reg-A">Accélération</td><td>83.1</td></tr>      <tr><td class="g b">ASML</td><td>1,290.2</td><td>497.3</td><td>9.2</td><td>67.8</td><td>31.1</td><td>0.6</td><td class="op reg-C">Controverse</td><td>31.5</td></tr>      <tr><td class="g b">AXA</td><td>49.0</td><td>99.7</td><td>1.8</td><td>8.4</td><td>11.7</td><td>4.7</td><td class="op reg-A">Accélération</td><td>87.0</td></tr>      <tr><td class="g b">BANCO SANTANDER</td><td>10.8</td><td>155.3</td><td>2.9</td><td>11.1</td><td>10.8</td><td>2.4</td><td class="op reg-P">Pause</td><td>31.9</td></tr>      <tr><td class="g b">BASF</td><td>50.8</td><td>45.0</td><td>0.8</td><td>47.0</td><td>15.4</td><td>4.4</td><td class="op reg-B">Baisse</td><td>32.5</td></tr>      <tr><td class="g b">BAYER</td><td>55.7</td><td>54.8</td><td>1.0</td><td>-7.1</td><td>12.2</td><td>0.2</td><td class="op reg-A">Accélération</td><td>61.9</td></tr>      <tr><td class="g b">BBVA</td><td>21.9</td><td>119.4</td><td>2.2</td><td>18.9</td><td>10.5</td><td>4.4</td><td class="op reg-P">Pause</td><td>32.0</td></tr>      <tr><td class="g b">BMW</td><td>62.7</td><td>34.3</td><td>0.6</td><td>-54.7</td><td>11.6</td><td>7.0</td><td class="op reg-C">Controverse</td><td>84.8</td></tr>      <tr><td class="g b">BNP PARIBAS</td><td>96.6</td><td>105.9</td><td>2.0</td><td>2.5</td><td>8.5</td><td>6.7</td><td class="op reg-A">Accélération</td><td>44.7</td></tr>      <tr><td class="g b">DANONE</td><td>66.3</td><td>42.5</td><td>0.8</td><td>2.8</td><td>17.0</td><td>3.4</td><td class="op reg-B">Baisse</td><td>64.0</td></tr>      <tr><td class="g b">DEUTSCHE BANK</td><td>31.2</td><td>56.8</td><td>1.1</td><td>4.0</td><td>9.4</td><td>3.2</td><td class="op reg-A">Accélération</td><td>64.4</td></tr>      <tr><td class="g b">DEUTSCHE BÖRSE</td><td>326.3</td><td>58.1</td><td>1.1</td><td>18.0</td><td>25.4</td><td>1.3</td><td class="op reg-A">Accélération</td><td>67.9</td></tr>      <tr><td class="g b">DEUTSCHE TELEKOM</td><td>29.4</td><td>140.5</td><td>2.6</td><td>5.9</td><td>14.1</td><td>3.4</td><td class="op reg-A">Accélération</td><td>74.8</td></tr>      <tr><td class="g b">DHL GROUP</td><td>59.4</td><td>66.4</td><td>1.2</td><td>18.7</td><td>16.5</td><td>3.2</td><td class="op reg-A">Accélération</td><td>46.6</td></tr>      <tr><td class="g b">ENEL</td><td>10.1</td><td>100.0</td><td>1.9</td><td>14.1</td><td>13.8</td><td>4.9</td><td class="op reg-A">Accélération</td><td>57.5</td></tr>      <tr><td class="g b">ENGIE</td><td>26.4</td><td>67.1</td><td>1.2</td><td>8.8</td><td>12.5</td><td>5.1</td><td class="op reg-C">Controverse</td><td>49.5</td></tr>      <tr><td class="g b">ENI</td><td>25.1</td><td>71.3</td><td>1.3</td><td>95.7</td><td>8.2</td><td>4.5</td><td class="op reg-A">Accélération</td><td>28.7</td></tr>      <tr><td class="g b">ESSILORLUXOTTICA</td><td>156.8</td><td>71.8</td><td>1.3</td><td>6.8</td><td>21.6</td><td>2.5</td><td class="op reg-B">Baisse</td><td>66.6</td></tr>      <tr><td class="g b">FERRARI</td><td>388.8</td><td>68.0</td><td>1.3</td><td>10.8</td><td>39.1</td><td>0.9</td><td class="op reg-A">Accélération</td><td>79.2</td></tr>      <tr><td class="g b">HERMÈS</td><td>1,193.5</td><td>124.5</td><td>2.3</td><td>1.0</td><td>27.4</td><td>1.5</td><td class="op reg-B">Baisse</td><td>59.9</td></tr>      <tr><td class="g b">IBERDROLA</td><td>23.8</td><td>157.7</td><td>2.9</td><td>12.4</td><td>23.0</td><td>2.9</td><td class="op reg-A">Accélération</td><td>75.1</td></tr>      <tr><td class="g b">INDITEX</td><td>59.4</td><td>185.0</td><td>3.4</td><td>-</td><td>29.7</td><td>2.0</td><td class="op reg-A">Accélération</td><td>66.4</td></tr>      <tr><td class="g b">INFINEON</td><td>49.4</td><td>64.3</td><td>1.2</td><td>-</td><td>28.6</td><td>0.7</td><td class="op reg-C">Controverse</td><td>30.9</td></tr>      <tr><td class="g b">ING</td><td>27.7</td><td>78.3</td><td>1.5</td><td>17.4</td><td>11.1</td><td>4.1</td><td class="op reg-A">Accélération</td><td>34.6</td></tr>      <tr><td class="g b">INTESA SANPAOLO</td><td>5.9</td><td>101.4</td><td>1.9</td><td>12.5</td><td>9.8</td><td>7.5</td><td class="op reg-A">Accélération</td><td>41.1</td></tr>      <tr><td class="g b">L&#39;ORÉAL</td><td>452.5</td><td>241.3</td><td>4.5</td><td>8.8</td><td>32.7</td><td>1.6</td><td class="op reg-A">Accélération</td><td>67.5</td></tr>      <tr><td class="g b">LVMH</td><td>367.4</td><td>180.3</td><td>3.3</td><td>-0.1</td><td>16.8</td><td>3.5</td><td class="op reg-B">Baisse</td><td>51.0</td></tr>      <tr><td class="g b">MERCEDES-BENZ</td><td>39.9</td><td>37.9</td><td>0.7</td><td>-31.0</td><td>7.7</td><td>8.8</td><td class="op reg-C">Controverse</td><td>59.1</td></tr>      <tr><td class="g b">MUNICH RE</td><td>600.0</td><td>75.5</td><td>1.4</td><td>13.0</td><td>11.3</td><td>4.0</td><td class="op reg-A">Accélération</td><td>84.4</td></tr>      <tr><td class="g b">NOKIA</td><td>7.9</td><td>44.5</td><td>0.8</td><td>24.2</td><td>21.9</td><td>1.8</td><td class="op reg-C">Controverse</td><td>33.0</td></tr>      <tr><td class="g b">NORDEA</td><td>16.2</td><td>55.1</td><td>1.0</td><td>2.2</td><td>11.4</td><td>8.0</td><td class="op reg-B">Baisse</td><td>34.5</td></tr>      <tr><td class="g b">PROSUS</td><td>34.0</td><td>70.8</td><td>1.3</td><td>-</td><td>-</td><td>0.8</td><td class="op reg-C">Controverse</td><td>80.6</td></tr>      <tr><td class="g b">RHEINMETALL</td><td>863.0</td><td>40.3</td><td>0.7</td><td>36.2</td><td>25.8</td><td>1.3</td><td class="op reg-C">Controverse</td><td>56.6</td></tr>      <tr><td class="g b">SAFRAN</td><td>328.7</td><td>135.8</td><td>2.5</td><td>35.6</td><td>31.9</td><td>1.0</td><td class="op reg-A">Accélération</td><td>58.7</td></tr>      <tr><td class="g b">SAINT-GOBAIN</td><td>72.4</td><td>35.2</td><td>0.7</td><td>-7.5</td><td>11.7</td><td>3.2</td><td class="op reg-B">Baisse</td><td>67.8</td></tr>      <tr><td class="g b">SANOFI</td><td>100.8</td><td>121.0</td><td>2.2</td><td>14.1</td><td>11.3</td><td>4.1</td><td class="op reg-A">Accélération</td><td>79.1</td></tr>      <tr><td class="g b">SAP</td><td>195.5</td><td>225.6</td><td>4.2</td><td>16.6</td><td>27.3</td><td>1.3</td><td class="op reg-P">Pause</td><td>59.9</td></tr>      <tr><td class="g b">SCHNEIDER ELECTRIC</td><td>237.8</td><td>139.7</td><td>2.6</td><td>21.2</td><td>22.8</td><td>1.8</td><td class="op reg-C">Controverse</td><td>36.1</td></tr>      <tr><td class="g b">SIEMENS</td><td>266.6</td><td>203.8</td><td>3.8</td><td>-</td><td>22.7</td><td>2.1</td><td class="op reg-C">Controverse</td><td>45.0</td></tr>      <tr><td class="g b">SIEMENS ENERGY</td><td>140.0</td><td>117.6</td><td>2.2</td><td>-</td><td>31.0</td><td>0.5</td><td class="op reg-C">Controverse</td><td>47.9</td></tr>      <tr><td class="g b">TOTALENERGIES</td><td>80.5</td><td>175.2</td><td>3.2</td><td>89.5</td><td>-</td><td>4.5</td><td class="op reg-A">Accélération</td><td>33.6</td></tr>      <tr><td class="g b">UNICREDIT</td><td>83.4</td><td>125.0</td><td>2.3</td><td>14.5</td><td>11.2</td><td>7.2</td><td class="op reg-A">Accélération</td><td>61.6</td></tr>      <tr><td class="g b">VINCI</td><td>115.3</td><td>63.4</td><td>1.2</td><td>-8.0</td><td>14.4</td><td>4.4</td><td class="op reg-B">Baisse</td><td>49.9</td></tr>      <tr class="stat"><td class="g">Moyenne arithmétique</td><td></td><td>107.9</td><td>2.0</td><td>15.2</td><td>18.7</td><td>3.1</td><td></td><td></td></tr>
+      <tr class="stat"><td class="g">Médiane</td><td></td><td>89.0</td><td>1.6</td><td>11.9</td><td>16.0</td><td>3.0</td><td></td><td></td></tr>
+      <tr class="stat"><td class="g">Moyenne pondérée</td><td></td><td></td><td></td><td>21.4</td><td>21.1</td><td>2.8</td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="source">Source : régime et GRADE : modèle GPS de l&#39;émetteur, calculé sur les clôtures du 31/12/2026 ; estimations : consensus Yahoo Finance au 02/01/2027 (BPA, P/E, rendements) ; capitalisations : clôture du 31/12/2026 × nombre d&#39;actions (Yahoo Finance)</div></section><section class="chapitre" id="agenda"><div class="notes-bas"></div>  <h1>Agenda de la semaine à venir</h1>
+  <div class="ag-semaine">Semaine du 4 au 8 janvier 2027</div>
+  <div class="ag-tetes"><div class="tt2">Agenda économique</div><div class="tt2">Agenda des sociétés</div></div>  <div class="ag-jour">
+    <div class="ag-col">
+      <div class="ag-nom">Lundi</div>
+      <table class="ag eco"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-d"><col class="c-n"></colgroup>
+        <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Indicateur</th><th class="d">Période</th><th class="n">Importance</th></tr><tr><td class="vide" colspan="5">Aucune publication majeure</td></tr></table>
+    </div>
+    <div class="ag-col">
+      <div class="ag-nom"><span class="soc">Lundi</span></div>      <table class="ag soc"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-e"><col class="c-d"></colgroup>
+        <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Société</th><th class="e">Événement</th><th class="d">Détail</th></tr><tr><td class="vide" colspan="5">Aucun événement majeur</td></tr></table>
+    </div>
+  </div>  <div class="ag-jour">
+    <div class="ag-col">
+      <div class="ag-nom">Mardi</div>
+      <table class="ag eco"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-d"><col class="c-n"></colgroup>
+        <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Indicateur</th><th class="d">Période</th><th class="n">Importance</th></tr><tr><td class="p">FR</td><td class="id">IPC-2025</td><td class="i">Inflation (IPC)</td><td class="d">déc. 2026</td><td class="n">9/10</td></tr></table>
+    </div>
+    <div class="ag-col">
+      <div class="ag-nom"><span class="soc">Mardi</span></div>      <table class="ag soc"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-e"><col class="c-d"></colgroup>
+        <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Société</th><th class="e">Événement</th><th class="d">Détail</th></tr><tr><td class="vide" colspan="5">Aucun événement majeur</td></tr></table>
+    </div>
+  </div>  <div class="ag-jour">
+    <div class="ag-col">
+      <div class="ag-nom">Mercredi</div>
+      <table class="ag eco"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-d"><col class="c-n"></colgroup>
+        <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Indicateur</th><th class="d">Période</th><th class="n">Importance</th></tr><tr><td class="p">EU</td><td class="id">prc_hicp_manr</td><td class="i">Inflation (IPCH), estimation rapide</td><td class="d">déc. 2026</td><td class="n">9/10</td></tr></table>
+    </div>
+    <div class="ag-col">
+      <div class="ag-nom"><span class="soc">Mercredi</span></div>      <table class="ag soc"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-e"><col class="c-d"></colgroup>
+        <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Société</th><th class="e">Événement</th><th class="d">Détail</th></tr><tr><td class="vide" colspan="5">Aucun événement majeur</td></tr></table>
+    </div>
+  </div>  <div class="ag-jour">
+    <div class="ag-col">
+      <div class="ag-nom">Jeudi</div>
+      <table class="ag eco"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-d"><col class="c-n"></colgroup>
+        <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Indicateur</th><th class="d">Période</th><th class="n">Importance</th></tr><tr><td class="p">EU</td><td class="id">une_rt_m</td><td class="i">Taux de chômage</td><td class="d">nov. 2026</td><td class="n">9/10</td></tr><tr><td class="p">FR</td><td class="id">ENQ-CONJ-MENAGES</td><td class="i">Confiance des ménages</td><td class="d">déc. 2026</td><td class="n">8/10</td></tr><tr><td class="p">EU</td><td class="id">sts_inppd_m</td><td class="i">Prix à la production industrielle</td><td class="d">nov. 2026</td><td class="n">8/10</td></tr></table>
+    </div>
+    <div class="ag-col">
+      <div class="ag-nom"><span class="soc">Jeudi</span></div>      <table class="ag soc"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-e"><col class="c-d"></colgroup>
+        <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Société</th><th class="e">Événement</th><th class="d">Détail</th></tr><tr><td class="vide" colspan="5">Aucun événement majeur</td></tr></table>
+    </div>
+  </div>  <div class="ag-jour">
+    <div class="ag-col">
+      <div class="ag-nom">Vendredi</div>
+      <table class="ag eco"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-d"><col class="c-n"></colgroup>
+        <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Indicateur</th><th class="d">Période</th><th class="n">Importance</th></tr><tr><td class="p">FR</td><td class="id">IPI-2021</td><td class="i">Production industrielle</td><td class="d">nov. 2026</td><td class="n">8/10</td></tr><tr><td class="p">FR</td><td class="id">CONSO-MENAGES-2020</td><td class="i">Consommation des ménages en biens</td><td class="d">nov. 2026</td><td class="n">8/10</td></tr><tr><td class="p">US</td><td class="id">TERMCBCCALLNS</td><td class="i">Crédit à la consommation</td><td class="d">sept. 2026</td><td class="n">7/10</td></tr><tr><td class="p">EU</td><td class="id">sts_trtu_m</td><td class="i">Ventes au détail</td><td class="d">nov. 2026</td><td class="n">7/10</td></tr><tr><td class="p">FR</td><td class="id">BDP_FRA</td><td class="i">Balance des paiements</td><td class="d">nov. 2026</td><td class="n">5/10</td></tr></table>
+    </div>
+    <div class="ag-col">
+      <div class="ag-nom"><span class="soc">Vendredi</span></div>      <table class="ag soc"><colgroup><col class="c-p"><col class="c-id"><col class="c-i"><col class="c-e"><col class="c-d"></colgroup>
+        <tr class="ag-cols"><th class="p">Pays</th><th class="id">ID</th><th class="i">Société</th><th class="e">Événement</th><th class="d">Détail</th></tr><tr><td class="vide" colspan="5">Aucun événement majeur</td></tr></table>
+    </div>
+  </div>  <div class="ag-jour ag-sources">    <div class="ag-col"><div class="source">Source : FRED (US), Eurostat (EU), Insee (FR), Banque de France, Webstat (FR), banques centrales, calendriers officiels ; importance : popularité FRED de la série américaine (ou équivalente)</div></div>
+    <div class="ag-col"><div class="source">Source : Yahoo Finance (Europe)</div></div>
+  </div></section><section class="avertissements" id="avertissements"><h1 class="av-titre">Avertissements et informations importantes</h1>  <h4>Avertissements spécifiques en matière d&#39;analyse financière et communications importantes</h4><p><strong><em>Sauf indication contraire, les cours de bourse sont les cours de clôture à la date indiquée sur la fiche valeur ou dans les tableaux.</em></strong></p><p>Les informations figurant dans ce document ont été obtenues à partir de différentes sources accessibles au public qui sont jugées fiables (rapports des sociétés déposés auprès de la SEC ou publiés sur info-financiere.gouv.fr, banques centrales, instituts statistiques, fournisseurs de données de marché, presse financière), mais elles n'ont pas fait l'objet d'une vérification indépendante par Nemeton Intl. Nemeton Intl. ne garantit pas et ne saurait être tenu responsable de l'exhaustivité ni de l'exactitude de ces informations, sans préjudice toutefois de toute disposition légale applicable.</p><p><strong>Cette publication est une synthèse succincte établie à partir de sources publiques et des modèles quantitatifs de Nemeton Intl. ; elle ne prétend pas contenir toutes les informations disponibles sur les thèmes abordés. Elle a été préparée avec l'assistance d'un outil d'intelligence artificielle et relue par Mattéo Bernard avant diffusion. Toute reproduction de cette publication pour une nouvelle publication est interdite.</strong></p><p><strong>Cette publication est uniquement fournie à titre d'information et ne doit pas être considérée comme une offre ou une recommandation personnalisée en vue de la souscription, de l'achat ou de la vente de titres, ni comme une invitation, une incitation ou une intermédiation en vue de la vente, de la souscription ou de l'achat de titres, ou de la participation à toute autre opération, ni comme un conseil en investissement.</strong></p><p>Les opinions, prévisions, projections ou estimations contenues dans cette publication reflètent uniquement l'appréciation de leur auteur à la date de publication et peuvent être modifiées sans préavis. Nemeton Intl. n'est pas tenu d'actualiser, de modifier ou d'amender cette publication ni d'informer ses lecteurs ou destinataires si l'une des opinions, projections, prévisions ou estimations qu'elle contient venait à changer ou devenait inexacte. Les analyses, opinions, projections, prévisions et estimations exprimées dans cette publication n'ont aucunement été affectées ou influencées par les sociétés citées.</p><p>Les placements mentionnés dans cette publication peuvent ne pas être adaptés à tous les destinataires. Il est recommandé aux destinataires de fonder leurs décisions d'investissement sur leurs propres recherches. Toute perte ou autre conséquence découlant de l'utilisation du contenu de cette publication relèvera de la responsabilité exclusive de l'investisseur, et ni Nemeton Intl. ni ses auteurs ne sauraient être tenus responsables d'une telle perte ou conséquence. En cas de doute concernant un investissement, il est recommandé aux destinataires de consulter leurs propres conseillers financiers, juridiques ou fiscaux. Certains des placements mentionnés peuvent ne pas être liquides à court terme et être difficiles à vendre. Les performances passées ne préjugent pas des performances futures. La valeur d'un investissement et le revenu qui en découle peuvent fluctuer à la hausse comme à la baisse, et les investisseurs peuvent ne pas récupérer le montant investi. Certains des placements évoqués peuvent afficher un niveau de volatilité élevé et connaître des baisses de valeur soudaines et importantes. Les investissements à l'étranger comportent des risques liés aux incertitudes politiques et économiques des pays concernés ainsi qu'un risque de change.</p><p>Dans la mesure autorisée par la législation applicable, aucune responsabilité ne sera acceptée pour toute perte ou tout dommage, coût ou préjudice direct ou indirect découlant de l'utilisation de cette publication et de son contenu.</p>  <h4>Mesures pour la prévention et la gestion des conflits d&#39;intérêts</h4><p><em>Nemeton Intl. est une publication indépendante et gratuite. Elle ne perçoit aucune rémunération des sociétés citées et n'entretient avec elles aucune relation d'affaires (mission, partenariat, commande d'étude). Elle ne fournit aucun service d'investissement ni aucun service de banque d'investissement.</em></p><p><em>Nemeton Intl. et ses auteurs peuvent détenir des positions sur les instruments financiers mentionnés dans cette publication. Ils n'effectuent aucune transaction sur ces instruments en amont de la publication.</em></p><p><em>Nemeton Intl. n'informe pas les sociétés citées des opinions avant la publication et la diffusion de cette publication, et ne leur soumet ni cette publication ni aucune de ses parties.</em></p>  <h4>Communications de l&#39;analyste</h4><p><strong>Informations concernant les auteurs :</strong> la fonction de la personne chargée des opinions contenues dans cette publication est Analyste, sauf indication contraire en couverture.</p><p><strong>Certification de l'auteur :</strong> l'auteur dont le nom figure en couverture de cette publication, principalement responsable de sa préparation et de son contenu, certifie que toutes les opinions qui y sont exprimées concernant chaque émetteur ou titre reflètent ses opinions personnelles. Il certifie également qu'aucune rémunération ne lui est versée par les sociétés citées et qu'aucune partie de sa rémunération n'est associée, directement ou indirectement, aux opinions exprimées, et qu'il agit de manière indépendante et impartiale.</p><p><strong>Statut des auteurs :</strong> les auteurs ne sont pas enregistrés ni certifiés en tant qu'analystes financiers auprès d'une autorité de régulation (AMF, FINRA ou autre).</p>  <h4>Définition de la méthodologie des opinions</h4><p>Les opinions sur les valeurs sont issues d'un modèle quantitatif de tendance, le <strong>GPS</strong>, calculé sur les cours de clôture. Il compare la pente (variation sur 5 séances) de trois moyennes mobiles courtes (10, 20 et 50 séances) et de trois moyennes mobiles longues (100, 150 et 200 séances). Une tendance est jugée haussière quand au moins deux de ses trois moyennes montent.</p><p>Quatre régimes en découlent : <strong>Accélération</strong> (tendances courte et longue haussières), opinion <strong>Positive</strong> ; <strong>Baisse</strong> (tendances courte et longue baissières), opinion <strong>Prudente</strong> ; <strong>Controverse</strong> (tendance courte haussière, longue baissière) et <strong>Pause</strong> (tendance courte baissière, longue haussière), opinion <strong>Neutre</strong>. Le <strong>GRADE</strong> (0 à 100) mesure la force de la tendance : moyenne des pentes rapportées à leurs extrêmes des 200 dernières séances.</p><p>Ce modèle repose uniquement sur l'historique des cours : il ne tient compte ni des fondamentaux ni de la valorisation, et ses signaux peuvent changer d'une semaine à l'autre.</p><p>Les opinions sont formulées en termes absolus et non par rapport à un indice de référence. Les objectifs de cours, lorsqu'ils sont mentionnés, ne sont pas établis par Nemeton Intl. : ils correspondent à la moyenne des objectifs des analystes indiquée dans le document (consensus), sur un horizon de 12 mois, et proviennent des sources citées.</p><p><strong>Les opinions sont recalculées chaque semaine sur les cours de clôture du vendredi et peuvent changer d'un numéro à l'autre.</strong></p>  <h4>Informations juridiques et avertissements spécifiques</h4><p>Sauf interprétation contraire imposée par le contexte, « Nemeton Intl. » désigne le projet éditorial personnel de Mattéo Bernard, auteur de cette publication.</p><p><em>Nemeton Intl. n'est ni agréé ni réglementé par l'Autorité des Marchés Financiers ou par l'Autorité de Contrôle Prudentiel et de Résolution, n'est pas enregistré auprès de l'ORIAS et ne fournit aucun service d'investissement au sens du code monétaire et financier, notamment aucun conseil en investissement.</em></p>  <h4>Informations nationales et régionales</h4><p>Cette publication est envoyée gratuitement à ses abonnés. Toute rediffusion est soumise à l'accord préalable de Nemeton Intl. Les lois et réglementations de certains pays peuvent restreindre la distribution de cette publication. Les personnes en possession de ce document doivent s'informer des éventuelles restrictions juridiques et les respecter le cas échéant.</p><p><strong>À TOUTES FINS UTILES, IL EST RAPPELÉ QUE CETTE PUBLICATION EST EXCLUSIVEMENT DESTINÉE AUX RÉSIDENTS FRANÇAIS. SI, TOUTEFOIS, UN NON-RÉSIDENT SE TROUVAIT EN POSSESSION DE CE DOCUMENT, IL LUI APPARTIENDRAIT DE S'INFORMER ET DE SE CONFORMER À TOUTE RESTRICTION QUI LUI SERAIT APPLICABLE.</strong></p><p><strong>EN ACCEPTANT CETTE PUBLICATION, VOUS RECONNAISSEZ ÊTRE ENGAGÉ PAR LES DISPOSITIONS QUI PRÉCÈDENT.</strong></p></section>
+
+</article>
+<hr class="divider">
+<footer class="site-footer">
+<p class="footer-liens"><a href="../../confidentialite/">Politique de confidentialité</a> | <a href="../../mentions-legales/">Mentions légales</a> | <a href="../../plan-du-site/">Plan du site</a></p>
+<p><em>Les publications de Nemeton Intl. sont fournies à titre d'information uniquement et ne constituent pas un conseil en investissement.</em></p>
+</footer>
+<script>
+(function () {
+  var btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav-principale');
+  btn.addEventListener('click', function () {
+    var ouvert = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+  });
+})();
+</script>
+<script>
+(function () {
+  var racine = document.documentElement, bouton = document.querySelector('.theme-btn');
+  function libelle() {
+    var nuit = racine.getAttribute('data-theme') === 'sombre';
+    var txt = nuit ? 'Activer le mode jour' : 'Activer le mode nuit';
+    bouton.setAttribute('aria-label', txt);
+    bouton.setAttribute('title', txt);
+  }
+  bouton.addEventListener('click', function () {
+    var suivant = racine.getAttribute('data-theme') === 'sombre' ? 'clair' : 'sombre';
+    racine.setAttribute('data-theme', suivant);
+    try { localStorage.setItem('theme', suivant); } catch (e) {}
+    libelle();
+  });
+  var media = window.matchMedia('(prefers-color-scheme: dark)');
+  media.addEventListener('change', function (e) {
+    var stocke = null;
+    try { stocke = localStorage.getItem('theme'); } catch (err) {}
+    if (stocke !== 'clair' && stocke !== 'sombre') { racine.setAttribute('data-theme', e.matches ? 'sombre' : 'clair'); libelle(); }
+  });
+  libelle();
+})();
+</script>
+</body></html>
